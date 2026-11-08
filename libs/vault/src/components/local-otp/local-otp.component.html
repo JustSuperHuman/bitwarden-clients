@@ -1,0 +1,38 @@
+@if (canView()) {
+  <bit-form-field>
+    <bit-label>{{ "verificationCodeTotp" | i18n }}</bit-label>
+    <input
+      readonly
+      bitInput
+      type="text"
+      [value]="formattedCode()"
+      aria-readonly="true"
+      data-testid="local-otp-code"
+      class="tw-font-mono tw-tabular-nums"
+    />
+    @if (code()) {
+      <span
+        bitSuffix
+        class="tw-text-muted tw-tabular-nums"
+        aria-hidden="true"
+        data-testid="local-otp-countdown"
+      >
+        {{ remaining() }}s
+      </span>
+    }
+    <button
+      bitIconButton="bwi-clone"
+      bitSuffix
+      type="button"
+      [appCopyClick]="code()"
+      [valueLabel]="'verificationCodeTotp' | i18n"
+      showToast
+      [label]="'copyVerificationCode' | i18n"
+      [disabled]="!code()"
+      data-testid="copy-local-otp"
+    ></button>
+    @if (failed()) {
+      <bit-hint role="alert">{{ "localOtpInvalidKey" | i18n }}</bit-hint>
+    }
+  </bit-form-field>
+}

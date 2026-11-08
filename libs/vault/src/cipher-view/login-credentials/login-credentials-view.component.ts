@@ -20,7 +20,9 @@ import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/pre
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
+import { ClientType } from "@bitwarden/common/enums";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
+import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import {
@@ -32,6 +34,7 @@ import {
   ColorPasswordModule,
 } from "@bitwarden/components";
 
+import { LocalOtpComponent } from "../../components/local-otp/local-otp.component";
 import { BitTotpCountdownComponent } from "../../components/totp-countdown/totp-countdown.component";
 import { ReadOnlyCipherCardComponent } from "../read-only-cipher-card/read-only-cipher-card.component";
 
@@ -54,6 +57,7 @@ type TotpCodeValues = {
     IconButtonModule,
     ColorPasswordModule,
     BitTotpCountdownComponent,
+    LocalOtpComponent,
     ReadOnlyCipherCardComponent,
     LinkModule,
     PremiumBadgeComponent,
@@ -98,6 +102,9 @@ export class LoginCredentialsViewComponent implements OnChanges {
   totpCodeCopyObj: TotpCodeValues;
 
   private datePipe = inject(DatePipe);
+  private readonly platformUtils = inject(PlatformUtilsService);
+  protected readonly useLocalOtp =
+    this.platformUtils.getClientType() === ClientType.Web && this.platformUtils.isSelfHost();
 
   constructor(
     private billingAccountProfileStateService: BillingAccountProfileStateService,

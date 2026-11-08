@@ -1,0 +1,51 @@
+# Self-hosted web vault with local verification codes
+
+Based on upstream `web-v2026.10.1` (`91214c3b978edb5496a32a946451960fe7d44531`).
+
+The self-hosted web client's login item view includes a separately implemented RFC 6238
+generator. It reads the authenticator key already stored in the encrypted login item,
+uses Web Crypto HMAC in the unlocked browser, and shows the code, remaining seconds,
+and a copy button. No key or code is sent to a service or written to browser storage.
+The generator supports Base32 keys and `otpauth://totp` URIs, SHA-1/SHA-256/SHA-512,
+5–10 digits, and configured time periods. It respects the item's password-view permission
+and stops when the view is destroyed or permission is revoked.
+
+This addition is limited to the self-hosted web client. It does not change server account
+entitlements, the upstream generator, login two-step authentication, or other clients.
+
+## Build and check
+
+Use Node 24.17.0 or newer, npm 11, and the committed dependency lockfile:
+
+```sh
+npm ci
+npx jest --config libs/vault/jest.config.js --runInBand --coverage=false \
+  --runTestsByPath \
+  libs/vault/src/components/local-otp/local-otp.spec.ts \
+  libs/vault/src/components/local-otp/local-otp.component.spec.ts \
+  libs/vault/src/cipher-view/login-credentials/login-credentials-view.component.spec.ts
+npm run dist:oss:selfhost --workspace @bitwarden/web-vault
+```
+
+Build a runtime image with this directory's Dockerfile and a context containing the
+compiled `apps/web/build` directory as `build/`:
+
+```sh
+docker build -f deploy/local-otp/Dockerfile --build-arg SOURCE_REVISION="$(git rev-parse HEAD)" \
+  -t justsuperhuman/bitwarden-web:2026.10.1-otp.1 CONTEXT
+```
+
+For the standard self-hosted deployment, set the `web` service's image in
+`bwdata/docker/docker-compose.override.yml` and `pull_policy: never` when the image is
+built locally. Retain all existing volumes, environment files, nginx overrides, and
+published ports. Recreate only `web`, then reload nginx with the running container user:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.override.yml up -d --no-deps --pull never web
+docker exec --user bitwarden bitwarden-nginx nginx -t
+docker exec --user bitwarden bitwarden-nginx nginx -s reload
+```
+
+Keep the prior override file for rollback. The database and encrypted vault records do
+not change when replacing the web image. GPL-3.0 source for the addition is under
+`libs/vault/src/components/local-otp`.

@@ -2873,6 +2873,9 @@
   "verificationCodeTotp": {
     "message": "Verification code (TOTP)"
   },
+  "localOtpInvalidKey": {
+    "message": "Cannot generate this code. Edit the item and check the authenticator key."
+  },
   "copyVerificationCode": {
     "message": "Copy verification code"
   },

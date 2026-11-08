@@ -7,6 +7,7 @@ import { BehaviorSubject } from "rxjs";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
+import { ClientType } from "@bitwarden/common/enums";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
@@ -24,6 +25,8 @@ import {
   CopyClickDirective,
   ToastService,
 } from "@bitwarden/components";
+
+import { LOCAL_OTP_FACTORY } from "../../components/local-otp/local-otp.component";
 
 import { LoginCredentialsViewComponent } from "./login-credentials-view.component";
 
@@ -77,6 +80,10 @@ describe("LoginCredentialsViewComponent", () => {
         { provide: ToastService, useValue: mock<ToastService>() },
         { provide: I18nService, useValue: { t: (...keys: string[]) => keys.join(" ") } },
         { provide: ConfigService, useValue: mock<ConfigService>() },
+        {
+          provide: LOCAL_OTP_FACTORY,
+          useValue: async () => ({ period: 30, codeAt: async () => "123456" }),
+        },
       ],
     }).compileComponents();
 
@@ -230,6 +237,39 @@ describe("LoginCredentialsViewComponent", () => {
       const fido2Input = fido2Field.query(By.css("input")).nativeElement;
 
       expect(fido2Input.value).toBe("dateCreated 2/2/24 6:00PM");
+    });
+  });
+
+  describe("self-hosted web verification codes", () => {
+    afterEach(() => {
+      cipher.login.totp = undefined;
+      hasPremiumFromAnySource$.next(true);
+      jest.restoreAllMocks();
+    });
+
+    function openSelfHostedItem(canView: boolean) {
+      const platform = TestBed.inject(PlatformUtilsService);
+      jest.spyOn(platform, "getClientType").mockReturnValue(ClientType.Web);
+      jest.spyOn(platform, "isSelfHost").mockReturnValue(true);
+      hasPremiumFromAnySource$.next(false);
+      fixture.destroy();
+      fixture = TestBed.createComponent(LoginCredentialsViewComponent);
+      component = fixture.componentInstance;
+      component.cipher = Object.assign(new CipherView(), cipher, { viewPassword: canView });
+      component.cipher.login.totp = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+      fixture.detectChanges();
+    }
+
+    it("uses the independent generator without changing the account entitlement", () => {
+      openSelfHostedItem(true);
+      expect(fixture.nativeElement.querySelector("bit-local-otp")).not.toBeNull();
+      expect(fixture.nativeElement.querySelector("app-premium-badge")).toBeNull();
+      expect(hasPremiumFromAnySource$.value).toBe(false);
+    });
+
+    it("does not reveal verification codes when view permission is denied", () => {
+      openSelfHostedItem(false);
+      expect(fixture.nativeElement.querySelector('[data-testid="local-otp-code"]')).toBeNull();
     });
   });
 });
