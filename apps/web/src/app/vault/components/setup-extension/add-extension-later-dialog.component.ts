@@ -11,6 +11,8 @@ import {
   TypographyModule,
 } from "@bitwarden/components";
 
+import { justVaultExtension } from "../just-vault-extension/just-vault-extension";
+
 export type AddExtensionLaterDialogData = {
   /** Method invoked when the dialog is dismissed */
   onDismiss: () => void;
@@ -31,7 +33,8 @@ export class AddExtensionLaterDialogComponent implements OnInit {
   protected webStoreUrl: string = "";
 
   ngOnInit(): void {
-    this.webStoreUrl = getWebStoreUrl(this.platformUtilsService.getDevice());
+    this.webStoreUrl =
+      justVaultExtension()?.downloadUrl ?? getWebStoreUrl(this.platformUtilsService.getDevice());
   }
 
   async dismissExtensionPage() {

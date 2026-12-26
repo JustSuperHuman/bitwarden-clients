@@ -2,6 +2,7 @@
 /* eslint-disable @bitwarden/components/enforce-readonly-angular-properties */
 import { CommonModule } from "@angular/common";
 import { Component, ChangeDetectionStrategy, OnInit } from "@angular/core";
+import { RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
 import { ExtensionMockLogin } from "@bitwarden/assets/svg";
@@ -20,11 +21,23 @@ import {
 import { I18nPipe } from "@bitwarden/ui-common";
 
 import { WebVaultExtensionPromptService } from "../../services/web-vault-extension-prompt.service";
+import {
+  JUST_VAULT_EXTENSION_ROUTE,
+  justVaultExtension,
+} from "../just-vault-extension/just-vault-extension";
 
 @Component({
   selector: "web-vault-extension-prompt-dialog",
   templateUrl: "./web-vault-extension-prompt-dialog.component.html",
-  imports: [CommonModule, ButtonModule, DialogModule, I18nPipe, IconComponent, SvgComponent],
+  imports: [
+    CommonModule,
+    ButtonModule,
+    DialogModule,
+    I18nPipe,
+    IconComponent,
+    RouterLink,
+    SvgComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WebVaultExtensionPromptDialogComponent implements OnInit {
@@ -39,6 +52,8 @@ export class WebVaultExtensionPromptDialogComponent implements OnInit {
   protected webStoreUrl: string = "";
 
   protected extensionMockLogin = ExtensionMockLogin;
+  protected readonly justVaultExtension = justVaultExtension();
+  protected readonly justVaultExtensionRoute = JUST_VAULT_EXTENSION_ROUTE;
 
   ngOnInit(): void {
     this.webStoreUrl = getWebStoreUrl(this.platformUtilsService.getDevice());

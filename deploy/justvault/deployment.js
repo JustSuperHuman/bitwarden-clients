@@ -20,4 +20,7 @@ function justVaultOrigin() {
   return configured ? new URL(configured).origin : "";
 }
 
-module.exports = { justVaultOrigin };
+/** Version of the JustVault extension: the upstream browser release plus our own build number. */
+const extensionVersion = "2026.11.2.2";
+
+module.exports = { extensionVersion, justVaultOrigin };

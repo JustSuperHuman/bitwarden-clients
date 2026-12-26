@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { provideRouter } from "@angular/router";
+import { provideRouter, Router } from "@angular/router";
 import { mock, MockProxy } from "jest-mock-extended";
 import { Subject, of } from "rxjs";
 
@@ -180,6 +180,28 @@ describe("VaultOnboardingComponent", () => {
       await component.getMessages({ data: { command: VaultMessages.HasBwInstalled } });
 
       expect((component as any).showOnboarding()).toBe(false);
+    });
+  });
+
+  describe("in a JustVault build", () => {
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      process.env.JUST_VAULT_EXTENSION_VERSION = "2026.1.2.3";
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      delete process.env.JUST_VAULT_EXTENSION_VERSION;
+    });
+
+    it("opens the vault's own extension page", () => {
+      const navigate = jest.spyOn(TestBed.inject(Router), "navigate").mockResolvedValue(true);
+      const open = jest.spyOn(window, "open").mockReturnValue(null);
+
+      component.navigateToExtension();
+
+      expect(navigate).toHaveBeenCalledWith(["/tools/browser-extension"]);
+      expect(open).not.toHaveBeenCalled();
     });
   });
 });

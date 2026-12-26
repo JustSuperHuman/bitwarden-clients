@@ -11,6 +11,7 @@ import {
   BrowserExtensionPromptService,
   BrowserPromptState,
 } from "../../services/browser-extension-prompt.service";
+import { justVaultExtension } from "../just-vault-extension/just-vault-extension";
 
 /** Device specific Urls for the extension  */
 const WebStoreUrls: Partial<Record<DeviceType, string>> = {
@@ -60,7 +61,10 @@ export class BrowserExtensionPromptInstallComponent implements OnInit {
   /** If available, set web store specific URL for the extension */
   private setBrowserStoreLink(): void {
     const deviceType = this.platformService.getDevice();
-    const platformSpecificUrl = WebStoreUrls[deviceType];
+    // This page is open to signed-out people, and so is the setup page.
+    const platformSpecificUrl = justVaultExtension()
+      ? "/#/setup-extension"
+      : WebStoreUrls[deviceType];
 
     if (platformSpecificUrl) {
       this.webStoreUrl = platformSpecificUrl;

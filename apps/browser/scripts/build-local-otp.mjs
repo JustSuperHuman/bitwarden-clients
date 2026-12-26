@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const { justVaultOrigin } = createRequire(import.meta.url)(
+const { extensionVersion, justVaultOrigin } = createRequire(import.meta.url)(
   "../../../deploy/justvault/deployment.js",
 );
 const vaultOrigin = justVaultOrigin();
@@ -43,7 +43,7 @@ const manifestPath = new URL("../build/manifest.json", import.meta.url);
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 manifest.name = "JustVault";
 manifest.short_name = "JustVault";
-manifest.version = "2026.11.2.1";
+manifest.version = extensionVersion;
 manifest.description =
   "Passwords, passkeys and verification codes from your own JustVault server, filled in wherever you sign in. Based on Bitwarden.";
 manifest.author = "Just Superhuman (based on Bitwarden, GPL-3.0)";

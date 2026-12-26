@@ -22070,5 +22070,50 @@
   },
   "localOtpInvalidKey": {
     "message": "Cannot generate this code. Edit the item and check the authenticator key."
+  },
+  "browserExtension": {
+    "message": "Browser extension"
+  },
+  "justVaultExtensionTitle": {
+    "message": "JustVault for your browser"
+  },
+  "justVaultExtensionVersion": {
+    "message": "Version $VERSION$ for Chrome, Edge, Brave and Opera",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "2026.11.2.2"
+      }
+    }
+  },
+  "justVaultExtensionUnzip": {
+    "message": "Unzip the download"
+  },
+  "justVaultExtensionUnzipDesc": {
+    "message": "Put the JustVault folder somewhere it can stay. Your browser runs the extension from there."
+  },
+  "justVaultExtensionOpenPage": {
+    "message": "Open your browser's extensions page"
+  },
+  "justVaultExtensionOpenPageDesc": {
+    "message": "Paste this into the address bar, then turn on Developer mode."
+  },
+  "justVaultExtensionLoad": {
+    "message": "Choose Load unpacked"
+  },
+  "justVaultExtensionLoadDesc": {
+    "message": "Select the JustVault folder you unzipped."
+  },
+  "justVaultExtensionPin": {
+    "message": "Pin JustVault and log in"
+  },
+  "justVaultExtensionPinDesc": {
+    "message": "Your server is already set. Use the same email and master password as here."
+  },
+  "justVaultExtensionUpdate": {
+    "message": "Already have it?"
+  },
+  "justVaultExtensionUpdateDesc": {
+    "message": "Replace the files in your JustVault folder with the new ones, then press Reload on JustVault in the extensions page."
   }
 }

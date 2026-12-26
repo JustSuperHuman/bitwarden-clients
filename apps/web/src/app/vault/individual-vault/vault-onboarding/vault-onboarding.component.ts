@@ -10,6 +10,7 @@ import {
   signal,
   untracked,
 } from "@angular/core";
+import { Router } from "@angular/router";
 import { Subject, takeUntil, Observable, firstValueFrom, fromEvent, switchMap } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
@@ -19,6 +20,10 @@ import { VaultMessages } from "@bitwarden/common/vault/enums/vault-messages.enum
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { I18nPipe } from "@bitwarden/ui-common";
 
+import {
+  JUST_VAULT_EXTENSION_ROUTE,
+  justVaultExtension,
+} from "../../components/just-vault-extension/just-vault-extension";
 import { OnboardingTaskComponent } from "../../components/onboarding/onboarding-task.component";
 import { OnboardingComponent } from "../../components/onboarding/onboarding.component";
 
@@ -41,6 +46,7 @@ export class VaultOnboardingComponent implements OnInit, OnDestroy {
   protected readonly platformUtilsService = inject(PlatformUtilsService);
   private readonly vaultOnboardingService = inject(VaultOnboardingServiceAbstraction);
   private readonly accountService = inject(AccountService);
+  private readonly router = inject(Router);
 
   readonly ciphers = input<CipherViewLike[]>();
 
@@ -185,6 +191,10 @@ export class VaultOnboardingComponent implements OnInit, OnDestroy {
   }
 
   navigateToExtension() {
+    if (justVaultExtension()) {
+      void this.router.navigate([JUST_VAULT_EXTENSION_ROUTE]);
+      return;
+    }
     window.open(this.extensionUrl(), "_blank");
   }
 }

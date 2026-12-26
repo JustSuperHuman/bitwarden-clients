@@ -31,6 +31,7 @@ import { BulkDeleteDialogWebAdapter } from "@bitwarden/web-vault/app/vault/indiv
 import { CollectionWebDialogAdapter } from "@bitwarden/web-vault/app/vault/individual-vault/shared-folders/collection-web-dialog.adapter";
 
 import { PamUserNavSlotComponent } from "../pam/user-nav-slot/pam-user-nav-slot.component";
+import { justVaultExtension } from "../vault/components/just-vault-extension/just-vault-extension";
 
 import { WebLayoutModule } from "./web-layout.module";
 
@@ -64,6 +65,7 @@ export class UserLayoutComponent implements OnInit {
   private readonly premiumSubscriptionRoutingService = inject(PremiumSubscriptionRoutingService);
 
   protected readonly logo = PasswordManagerLogo;
+  protected readonly justVaultExtension = justVaultExtension();
   protected readonly showEmergencyAccess = toSignal(
     this.accountService.activeAccount$.pipe(
       getUserId,

@@ -53,4 +53,24 @@ describe("AddExtensionLaterDialogComponent", () => {
 
     expect(onDismiss).toHaveBeenCalled();
   });
+
+  describe("in a JustVault build", () => {
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      process.env.JUST_VAULT_EXTENSION_VERSION = "2026.1.2.3";
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      delete process.env.JUST_VAULT_EXTENSION_VERSION;
+    });
+
+    it("downloads the packaged extension", () => {
+      const justVaultFixture = TestBed.createComponent(AddExtensionLaterDialogComponent);
+      justVaultFixture.detectChanges();
+
+      const link = justVaultFixture.debugElement.queryAll(By.css("a[bitButton]"))[0];
+      expect(link.nativeElement.getAttribute("href")).toBe("/downloads/JustVault.zip?v=2026.1.2.3");
+    });
+  });
 });

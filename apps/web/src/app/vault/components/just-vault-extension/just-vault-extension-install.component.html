@@ -1,0 +1,118 @@
+@if (extension) {
+  <section
+    class="tw-max-w-2xl tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border-base tw-bg-background tw-text-start tw-shadow-sm"
+  >
+    <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-p-5">
+      <bit-svg
+        [content]="icon"
+        class="tw-block tw-size-12 tw-shrink-0 [&_svg]:tw-block [&_svg]:tw-size-full"
+      ></bit-svg>
+      <div class="tw-min-w-48 tw-flex-1">
+        <h2 bitTypography="h4" class="tw-mb-0.5">{{ "justVaultExtensionTitle" | i18n }}</h2>
+        <p bitTypography="body2" class="tw-mb-0 tw-text-muted">
+          {{ "justVaultExtensionVersion" | i18n: extension.version }}
+        </p>
+      </div>
+      <a
+        bitButton
+        buttonType="primary"
+        startIcon="bwi-download"
+        [href]="extension.downloadUrl"
+        download
+        data-testid="download-extension"
+      >
+        {{ "downloadExtension" | i18n }}
+      </a>
+    </div>
+
+    <ol
+      class="tw-m-0 tw-flex tw-list-none tw-flex-col tw-gap-5 tw-border-0 tw-border-t tw-border-solid tw-border-border-base tw-p-5 [&>li]:tw-flex [&>li]:tw-gap-3"
+    >
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="stepNumber"
+          [ngTemplateOutletContext]="{ $implicit: 1 }"
+        />
+        <div>
+          <h3 bitTypography="body1" class="tw-mb-0.5 tw-font-medium">
+            {{ "justVaultExtensionUnzip" | i18n }}
+          </h3>
+          <p bitTypography="body2" class="tw-mb-0 tw-text-muted">
+            {{ "justVaultExtensionUnzipDesc" | i18n }}
+          </p>
+        </div>
+      </li>
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="stepNumber"
+          [ngTemplateOutletContext]="{ $implicit: 2 }"
+        />
+        <div>
+          <h3 bitTypography="body1" class="tw-mb-0.5 tw-font-medium">
+            {{ "justVaultExtensionOpenPage" | i18n }}
+          </h3>
+          <p bitTypography="body2" class="tw-mb-2 tw-text-muted">
+            {{ "justVaultExtensionOpenPageDesc" | i18n }}
+          </p>
+          <span
+            class="tw-inline-flex tw-items-center tw-gap-1 tw-rounded-lg tw-border tw-border-solid tw-border-border-base tw-bg-background-alt tw-py-0.5 tw-pe-0.5 tw-ps-2 sm:tw-ps-3"
+          >
+            <code class="tw-text-xs tw-text-main sm:tw-text-sm">{{ extensionsPage }}</code>
+            <button
+              type="button"
+              bitIconButton="bwi-copy"
+              size="small"
+              [label]="'copy' | i18n"
+              [appCopyClick]="extensionsPage"
+              showToast
+            ></button>
+          </span>
+        </div>
+      </li>
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="stepNumber"
+          [ngTemplateOutletContext]="{ $implicit: 3 }"
+        />
+        <div>
+          <h3 bitTypography="body1" class="tw-mb-0.5 tw-font-medium">
+            {{ "justVaultExtensionLoad" | i18n }}
+          </h3>
+          <p bitTypography="body2" class="tw-mb-0 tw-text-muted">
+            {{ "justVaultExtensionLoadDesc" | i18n }}
+          </p>
+        </div>
+      </li>
+      <li>
+        <ng-container
+          [ngTemplateOutlet]="stepNumber"
+          [ngTemplateOutletContext]="{ $implicit: 4 }"
+        />
+        <div>
+          <h3 bitTypography="body1" class="tw-mb-0.5 tw-font-medium">
+            {{ "justVaultExtensionPin" | i18n }}
+          </h3>
+          <p bitTypography="body2" class="tw-mb-0 tw-text-muted">
+            {{ "justVaultExtensionPinDesc" | i18n }}
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <p
+      bitTypography="body2"
+      class="tw-mb-0 tw-border-0 tw-border-t tw-border-solid tw-border-border-base tw-bg-background-alt tw-px-5 tw-py-4 tw-text-muted"
+    >
+      <span class="tw-font-medium tw-text-main">{{ "justVaultExtensionUpdate" | i18n }}</span>
+      {{ "justVaultExtensionUpdateDesc" | i18n }}
+    </p>
+  </section>
+}
+
+<ng-template #stepNumber let-number>
+  <span
+    class="tw-flex tw-size-7 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-bg-bg-quaternary tw-text-sm tw-font-medium tw-text-main"
+    aria-hidden="true"
+    >{{ number }}</span
+  >
+</ng-template>

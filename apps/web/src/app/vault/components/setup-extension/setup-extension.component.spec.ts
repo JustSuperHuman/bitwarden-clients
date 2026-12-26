@@ -131,4 +131,40 @@ describe("SetupExtensionComponent", () => {
       }));
     });
   });
+
+  describe("in a JustVault build", () => {
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      process.env.JUST_VAULT_EXTENSION_VERSION = "2026.1.2.3";
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      delete process.env.JUST_VAULT_EXTENSION_VERSION;
+    });
+
+    it("offers the packaged extension instead of a browser store", () => {
+      extensionInstalled$.next(null);
+      const justVaultFixture = TestBed.createComponent(SetupExtensionComponent);
+      justVaultFixture.componentInstance["state"] = SetupExtensionState.NeedsExtension;
+      justVaultFixture.detectChanges();
+
+      const links = justVaultFixture.debugElement
+        .queryAll(By.css("a"))
+        .map((link) => link.nativeElement.getAttribute("href"));
+      expect(links).toEqual(["/downloads/JustVault.zip?v=2026.1.2.3"]);
+    });
+
+    it("still offers the download when an extension is already installed", () => {
+      extensionInstalled$.next(null);
+      const justVaultFixture = TestBed.createComponent(SetupExtensionComponent);
+      justVaultFixture.componentInstance["state"] = SetupExtensionState.AlreadyInstalled;
+      justVaultFixture.detectChanges();
+
+      const links = justVaultFixture.debugElement
+        .queryAll(By.css("a"))
+        .map((link) => link.nativeElement.getAttribute("href"));
+      expect(links).toContain("/tools/browser-extension");
+    });
+  });
 });

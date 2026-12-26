@@ -40,6 +40,11 @@ export default class BrowserInitialInstallService {
    * install type supports it.
    */
   async displayWelcomePage() {
+    // JustVault is installed from its own web vault, so Bitwarden's welcome page does not apply.
+    if (process.env.LOCAL_OTP_VAULT) {
+      return;
+    }
+
     // We use the install type here because it is available at install time, versus
     // specific MDM-delivered settings, which are eventually consistent on extension load.
     const installType = await BrowserApi.getInstallType();

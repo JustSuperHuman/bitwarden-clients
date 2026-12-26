@@ -9,7 +9,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const webpack = require("webpack");
 
-const { justVaultOrigin } = require("../../deploy/justvault/deployment");
+const { extensionVersion, justVaultOrigin } = require("../../deploy/justvault/deployment");
 
 const config = require(path.resolve(__dirname, "config.js"));
 const pjson = require(path.resolve(__dirname, "package.json"));
@@ -224,6 +224,7 @@ module.exports.buildConfig = function buildConfig(params) {
       DEV_FLAGS: NODE_ENV === "development" ? envConfig["devFlags"] : {},
       ADDITIONAL_REGIONS: envConfig["additionalRegions"] ?? [],
       LOCAL_OTP_VAULT: justVaultOrigin(),
+      JUST_VAULT_EXTENSION_VERSION: extensionVersion,
     }),
     new AngularWebpackPlugin({
       tsconfig: params.tsConfig,

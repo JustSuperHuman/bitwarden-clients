@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideNoopAnimations } from "@angular/platform-browser/animations";
+import { provideRouter } from "@angular/router";
 import { mock, MockProxy } from "jest-mock-extended";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
@@ -36,6 +37,7 @@ describe("WebVaultExtensionPromptDialogComponent", () => {
       imports: [WebVaultExtensionPromptDialogComponent],
       providers: [
         provideNoopAnimations(),
+        provideRouter([]),
         {
           provide: PlatformUtilsService,
           useValue: { getDevice },
@@ -81,6 +83,26 @@ describe("WebVaultExtensionPromptDialogComponent", () => {
       await component.dismissPrompt();
 
       expect(mockDialogRef.close).toHaveBeenCalled();
+    });
+  });
+
+  describe("in a JustVault build", () => {
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      process.env.JUST_VAULT_EXTENSION_VERSION = "2026.1.2.3";
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      delete process.env.JUST_VAULT_EXTENSION_VERSION;
+    });
+
+    it("opens the vault's own extension page", () => {
+      const justVaultFixture = TestBed.createComponent(WebVaultExtensionPromptDialogComponent);
+      justVaultFixture.detectChanges();
+
+      const link = justVaultFixture.nativeElement.querySelector("a");
+      expect(link.getAttribute("href")).toBe("/tools/browser-extension");
     });
   });
 });

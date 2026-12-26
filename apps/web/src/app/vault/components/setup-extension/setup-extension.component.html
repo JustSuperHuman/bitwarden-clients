@@ -14,17 +14,25 @@
     <h2 class="tw-text-sm tw-text-main tw-mb-6 tw-font-normal sm:tw-text-base">
       {{ "setupExtensionPageDescription" | i18n }}
     </h2>
-    <vault-add-extension-videos></vault-add-extension-videos>
+    @if (justVaultExtension) {
+      <app-just-vault-extension-install
+        class="tw-mx-auto tw-mb-6 tw-block tw-max-w-2xl"
+      ></app-just-vault-extension-install>
+    } @else {
+      <vault-add-extension-videos></vault-add-extension-videos>
+    }
     <div class="tw-flex tw-flex-col tw-gap-4 tw-items-center">
-      <a
-        bitButton
-        buttonType="primary"
-        [href]="webStoreUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {{ "getTheExtension" | i18n }}
-      </a>
+      @if (!justVaultExtension) {
+        <a
+          bitButton
+          buttonType="primary"
+          [href]="webStoreUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ "getTheExtension" | i18n }}
+        </a>
+      }
       <button type="button" bitLink (click)="addItLater()">
         {{ "addItLater" | i18n }}
       </button>
@@ -63,6 +71,12 @@
       <a bitButton buttonType="secondary" routerLink="/vault">
         {{ "skipToWebApp" | i18n }}
       </a>
+      @if (justVaultExtension) {
+        <!-- The stock extension also counts as installed, and older versions update from here. -->
+        <a bitLink [routerLink]="justVaultExtensionRoute" class="tw-mt-4">
+          {{ "downloadExtension" | i18n }}
+        </a>
+      }
       @if (state === SetupExtensionState.ManualOpen) {
         <div aria-live="polite" class="tw-text-center tw-mt-4">
           <vault-manually-open-extension></vault-manually-open-extension>

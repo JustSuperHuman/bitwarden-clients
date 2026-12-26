@@ -18,17 +18,28 @@
         {{ "skip" | i18n }}
       </button>
 
-      <a
-        bitButton
-        buttonType="primary"
-        [href]="webStoreUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        (click)="dismissPrompt()"
-      >
-        {{ "downloadExtension" | i18n }}
-        <bit-icon name="bwi-external-link" class="tw-ml-[0.42rem]"></bit-icon>
-      </a>
+      @if (justVaultExtension) {
+        <a
+          bitButton
+          buttonType="primary"
+          [routerLink]="justVaultExtensionRoute"
+          (click)="dismissPrompt()"
+        >
+          {{ "getTheExtension" | i18n }}
+        </a>
+      } @else {
+        <a
+          bitButton
+          buttonType="primary"
+          [href]="webStoreUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="dismissPrompt()"
+        >
+          {{ "downloadExtension" | i18n }}
+          <bit-icon name="bwi-external-link" class="tw-ml-[0.42rem]"></bit-icon>
+        </a>
+      }
     </div>
   </div>
 </div>

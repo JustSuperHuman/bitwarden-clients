@@ -55,6 +55,19 @@ describe("BrowserInitialInstallService", () => {
       expect(createNewTabSpy).toHaveBeenCalledWith("https://bitwarden.com/browser-start/");
     });
 
+    it("does not open Bitwarden's welcome page in a JustVault build", async () => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      getInstallTypeSpy.mockResolvedValue(ExtensionInstallType.Development);
+
+      try {
+        await service.displayWelcomePage();
+      } finally {
+        delete process.env.LOCAL_OTP_VAULT;
+      }
+
+      expect(createNewTabSpy).not.toHaveBeenCalled();
+    });
+
     it.each([
       ["Admin", ExtensionInstallType.Admin],
       ["Sideload", ExtensionInstallType.Sideload],

@@ -1,5 +1,8 @@
 # JustVault browser extension
 
+`2026.11.2.2` (2026-12-26) carries the Archway icon and no longer opens Bitwarden's welcome page
+after installing. The web vault now offers it as a download under **Tools → Browser extension**.
+
 `2026.11.2.1` (2026-12-26) moves to upstream `browser-v2026.11.2` and carries the JustUI design
 through the popup, startup screen, in-page menu and save-login bar, in light and dark.
 
@@ -12,7 +15,7 @@ The web vault shipped the same changes as image `justsuperhuman/bitwarden-web:20
 
 This Chromium Manifest V3 fork of Bitwarden 2026.11.2 connects to
 the server named in `deploy/justvault/deployment.local.json`. Its extension name is
-**JustVault** and its version is `2026.11.2.1`.
+**JustVault** and its version is `2026.11.2.2`.
 
 The extension keeps Bitwarden's encrypted vault, credential capture/save flow,
 locking, URL matching, and reprompt checks. It uses the independently implemented
@@ -25,15 +28,20 @@ From the repository root with Node 24 and npm 11:
 
 ```sh
 npm ci
-node apps/browser/scripts/build-local-otp.mjs
+node deploy/justvault/build.mjs
 ```
 
-The unpacked extension is in `apps/browser/build`.
+The unpacked extension is in `apps/browser/build`, and the download for the web vault is in
+`apps/web/build/downloads`. To build only the unpacked extension, run
+`node apps/browser/scripts/build-local-otp.mjs`.
 
 ## Install and connect
 
-1. Open `edge://extensions` or `chrome://extensions` and enable Developer mode.
-2. Choose **Load unpacked** and select `F:\bitwarden-clients\apps\browser\build`.
+Download it from the web vault under **Tools → Browser extension**, which shows the same steps.
+
+1. Unzip `JustVault.zip` and keep the folder: the browser runs the extension from it.
+2. Open `edge://extensions` or `chrome://extensions`, enable Developer mode, choose
+   **Load unpacked** and select the folder.
 3. Pin **JustVault** and sign in inside its popup. The self-hosted URL is preconfigured.
 4. Disable the stock Bitwarden extension while testing to avoid competing menus
    and keyboard shortcuts. Existing server vault items remain available.
@@ -44,8 +52,9 @@ Logging into the web vault does not log into the browser extension. In the stock
 extension, select **Self-hosted** on its login screen and enter the server's base
 URL above (without `/#/setup-extension`), then sign in separately.
 
-For an existing unpacked install, click **Reload** on JustVault's card in the
-extensions manager after updating its files. Confirm version `2026.11.2.1`.
+To update, replace the files in the same folder and click **Reload** on JustVault's card in
+the extensions manager. A different folder counts as a new extension and needs a new sign-in.
+Confirm version `2026.11.2.2`.
 The popup now shows a starting message and a safe error category if startup fails.
 You can also use **Details → Extension options** (or right-click the toolbar icon
 and choose **Options**) to open the client in a full tab.

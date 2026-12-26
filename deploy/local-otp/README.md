@@ -36,8 +36,15 @@ npx jest --config libs/vault/jest.config.js --runInBand --coverage=false \
   libs/vault/src/components/local-otp/local-otp.spec.ts \
   libs/vault/src/components/local-otp/local-otp.component.spec.ts \
   libs/vault/src/cipher-view/login-credentials/login-credentials-view.component.spec.ts
-npm run dist:oss:selfhost --workspace @bitwarden/web-vault
+node deploy/justvault/build.mjs
 ```
+
+The last command builds the web vault and the browser extension together, then packages the
+extension as `apps/web/build/downloads/JustVault.zip`. The web vault offers that file under
+**Tools → Browser extension**, on the setup page for new accounts, and wherever upstream links
+to a browser store. The extension's version comes from `deploy/justvault/deployment.js`; raise
+it for every extension release. The archive contains the server's address, so it belongs only
+in the deployed image and never in this repository.
 
 Build a runtime image with this directory's Dockerfile and a context containing the
 compiled `apps/web/build` directory as `build/`:

@@ -113,6 +113,7 @@ import { AccessComponent, SendAccessExplainerComponent } from "./tools/send/send
 import { SendComponent } from "./tools/send/send.component";
 import { BrowserExtensionPromptInstallComponent } from "./vault/components/browser-extension-prompt/browser-extension-prompt-install.component";
 import { BrowserExtensionPromptComponent } from "./vault/components/browser-extension-prompt/browser-extension-prompt.component";
+import { justVaultExtension } from "./vault/components/just-vault-extension/just-vault-extension";
 import { SetupExtensionComponent } from "./vault/components/setup-extension/setup-extension.component";
 import { setupExtensionRedirectGuard } from "./vault/guards/setup-extension-redirect.guard";
 import { VaultModule } from "./vault/individual-vault/vault.module";
@@ -919,6 +920,15 @@ const routes: Routes = [
             path: "generator",
             component: CredentialGeneratorComponent,
             data: { titleId: "generator" } satisfies RouteDataProperties,
+          },
+          {
+            path: "browser-extension",
+            canMatch: [() => justVaultExtension() != null],
+            loadComponent: () =>
+              import("./vault/components/just-vault-extension/just-vault-extension-page.component").then(
+                (mod) => mod.JustVaultExtensionPageComponent,
+              ),
+            data: { titleId: "browserExtension" } satisfies RouteDataProperties,
           },
         ],
       },

@@ -142,4 +142,26 @@ describe("BrowserExtensionInstallComponent", () => {
       );
     });
   });
+
+  describe("in a JustVault build", () => {
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = "https://vault.example.test";
+      process.env.JUST_VAULT_EXTENSION_VERSION = "2026.1.2.3";
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      delete process.env.JUST_VAULT_EXTENSION_VERSION;
+    });
+
+    it("links to the setup page instead of a browser store", () => {
+      getDevice.mockReturnValue(DeviceType.ChromeBrowser);
+      pageState$.next(BrowserPromptState.Error);
+      component.ngOnInit();
+      fixture.detectChanges();
+
+      const link = fixture.debugElement.query(By.css("a")).nativeElement;
+      expect(link.getAttribute("href")).toBe("/#/setup-extension");
+    });
+  });
 });

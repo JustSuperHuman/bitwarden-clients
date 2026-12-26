@@ -25,6 +25,13 @@
           [text]="'generator' | i18n"
           route="tools/generator"
         ></bit-nav-item>
+        @if (justVaultExtension) {
+          <bit-nav-item
+            icon="bwi-puzzle"
+            [text]="'browserExtension' | i18n"
+            route="tools/browser-extension"
+          ></bit-nav-item>
+        }
       </bit-nav-section>
 
       <bit-nav-section [label]="'manage' | i18n">
@@ -73,6 +80,12 @@
         ></bit-nav-item>
         <vault-coachmark #importCoachmark stepId="importData" />
         <bit-nav-item [text]="'exportNoun' | i18n" [route]="exportRoute()"></bit-nav-item>
+        @if (justVaultExtension) {
+          <bit-nav-item
+            [text]="'browserExtension' | i18n"
+            route="tools/browser-extension"
+          ></bit-nav-item>
+        }
       </bit-nav-group>
       <bit-nav-item
         icon="bwi-sliders"

@@ -23,6 +23,11 @@ import {
 
 import { SETUP_EXTENSION_DISMISSED } from "../../guards/setup-extension-redirect.guard";
 import { WebBrowserInteractionService } from "../../services/web-browser-interaction.service";
+import {
+  JUST_VAULT_EXTENSION_ROUTE,
+  justVaultExtension,
+} from "../just-vault-extension/just-vault-extension";
+import { JustVaultExtensionInstallComponent } from "../just-vault-extension/just-vault-extension-install.component";
 import { ManuallyOpenExtensionComponent } from "../manually-open-extension/manually-open-extension.component";
 
 import {
@@ -54,6 +59,7 @@ type SetupExtensionState = UnionOfValues<typeof SetupExtensionState>;
     RouterModule,
     AddExtensionVideosComponent,
     ManuallyOpenExtensionComponent,
+    JustVaultExtensionInstallComponent,
   ],
 })
 export class SetupExtensionComponent implements OnInit, OnDestroy {
@@ -68,6 +74,8 @@ export class SetupExtensionComponent implements OnInit, OnDestroy {
 
   protected SetupExtensionState = SetupExtensionState;
   protected PartyIcon = Party;
+  protected readonly justVaultExtension = justVaultExtension();
+  protected readonly justVaultExtensionRoute = JUST_VAULT_EXTENSION_ROUTE;
 
   /** The current state of the setup extension component. */
   protected state: SetupExtensionState = SetupExtensionState.Loading;
