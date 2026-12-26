@@ -15,62 +15,36 @@ exports[`AutofillInlineMenuButton initAutofillInlineMenuButton creates the butto
     width="16"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect
-      fill="#2f5bff"
-      height="64"
-      rx="17"
-      width="64"
+    <path
+      d="M21.76 0H42.24C57.88 0 64 6.12 64 21.76V42.24C64 57.88 57.88 64 42.24 64H21.76C6.12 64 0 57.88 0 42.24V21.76C0 6.12 6.12 0 21.76 0Z"
+      fill="#1a2250"
     />
-    <g
+    <path
+      d="M9.25 21.2L9.25 56L17.25 56L17.25 25.8L32 17.25L46.75 25.8L46.75 56L54.75 56L54.75 21.2L32 8L9.25 21.2Z"
+      fill="#fff"
+    />
+    <path
+      d="M36 32.25L36 56L28 56L28 32.25L36 32.25Z"
+      fill="#f7c95c"
+    />
+    <circle
+      cx="47"
+      cy="47"
+      fill="#0b0d10"
+      r="15.5"
+      stroke="#fff"
+      stroke-width="3"
+    />
+    <path
+      d="M39.5 45.5h15v10h-15z"
+      fill="#fff"
+    />
+    <path
+      d="M42.7 46v-2.8a4.3 4.3 0 0 1 8.6 0V46"
       fill="none"
       stroke="#fff"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="6.4"
-    >
-      <rect
-        height="34"
-        rx="8"
-        width="34"
-        x="15"
-        y="15"
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="6.2"
-      />
-    </g>
-    <g
-      transform="translate(-6 -6) scale(1.2)"
-    >
-      <circle
-        cx="50"
-        cy="50"
-        fill="#0b0d10"
-        r="15"
-        stroke="#fff"
-        stroke-width="3"
-      />
-      <g
-        fill="none"
-        stroke="#fff"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="3"
-      >
-        <rect
-          height="9.5"
-          rx="2"
-          width="13"
-          x="43.5"
-          y="48"
-        />
-        <path
-          d="M46.5 48v-3a3.5 3.5 0 0 1 7 0v3"
-        />
-      </g>
-    </g>
+      stroke-width="3"
+    />
   </svg>
 </button>
 `;
@@ -90,32 +64,18 @@ exports[`AutofillInlineMenuButton initAutofillInlineMenuButton creates the butto
     width="14"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect
-      fill="#2f5bff"
-      height="64"
-      rx="17"
-      width="64"
+    <path
+      d="M21.76 0H42.24C57.88 0 64 6.12 64 21.76V42.24C64 57.88 57.88 64 42.24 64H21.76C6.12 64 0 57.88 0 42.24V21.76C0 6.12 6.12 0 21.76 0Z"
+      fill="#1a2250"
     />
-    <g
-      fill="none"
-      stroke="#fff"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="6.4"
-    >
-      <rect
-        height="34"
-        rx="8"
-        width="34"
-        x="15"
-        y="15"
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="6.2"
-      />
-    </g>
+    <path
+      d="M9.25 21.2L9.25 56L17.25 56L17.25 25.8L32 17.25L46.75 25.8L46.75 56L54.75 56L54.75 21.2L32 8L9.25 21.2Z"
+      fill="#fff"
+    />
+    <path
+      d="M36 32.25L36 56L28 56L28 32.25L36 32.25Z"
+      fill="#f7c95c"
+    />
   </svg>
 </button>
 `;

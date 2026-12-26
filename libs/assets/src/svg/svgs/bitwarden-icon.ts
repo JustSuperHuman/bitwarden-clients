@@ -2,5 +2,5 @@ import { svg } from "../svg";
 
 // JustVault brand mark (generated, see deploy/justvault/brand).
 export const BitwardenIcon = svg`
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="20" height="20"><rect width="64" height="64" rx="17" fill="var(--color-bg-brand)"/><g fill="none" stroke="var(--color-fg-white)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="13" width="38" height="38" rx="8.5"/><circle cx="33.2" cy="32" r="6.6"/><path d="M33.2 25.4L33.2 19.4M38.92 35.3L44.11 38.3M27.48 35.3L22.29 38.3M14 22.5h-3M14 41.5h-3"/></g></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="20" height="20"><path fill="var(--jv-mark-tile)" d="M21.76 0H42.24C57.88 0 64 6.12 64 21.76V42.24C64 57.88 57.88 64 42.24 64H21.76C6.12 64 0 57.88 0 42.24V21.76C0 6.12 6.12 0 21.76 0Z"/><path fill="var(--jv-mark-arch)" d="M9.25 21.2L9.25 56L17.25 56L17.25 25.8L32 17.25L46.75 25.8L46.75 56L54.75 56L54.75 21.2L32 8L9.25 21.2Z"/><path fill="var(--jv-mark-brass)" d="M36 32.25L36 56L28 56L28 32.25L36 32.25Z"/></svg>
 `;

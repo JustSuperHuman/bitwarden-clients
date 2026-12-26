@@ -47,6 +47,11 @@
   --jv-radius-lg: 12px;
   --jv-radius-xl: 16px;
 
+  /* The Archway mark keeps its own colors in both themes */
+  --jv-mark-tile: #1a2250;
+  --jv-mark-arch: #ffffff;
+  --jv-mark-brass: #f7c95c;
+
   /* ---- Legacy colors (RGB triplets) ---- */
   --color-transparent-hover: rgb(11 13 16 / 0.03);
   --color-shadow: 11 13 16;
