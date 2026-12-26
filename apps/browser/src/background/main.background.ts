@@ -1370,6 +1370,7 @@ export default class MainBackground {
       this.messageListener,
       this.animationControlService,
       this.autofillLifecycleService,
+      this.environmentService,
     );
     this.autofillOrchestrator = new DefaultAutofillOrchestrator(
       this.autofillLifecycleService,
@@ -1380,6 +1381,8 @@ export default class MainBackground {
       this.platformUtilsService,
       () => this.updateOverlayCiphers(),
       this.logService,
+      undefined,
+      this.authService,
     );
     this.auditService = new AuditService(
       this.cryptoFunctionService,

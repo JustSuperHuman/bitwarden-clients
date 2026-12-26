@@ -52,6 +52,7 @@ import { LoginUriView } from "@bitwarden/common/vault/models/view/login-uri.view
 import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 import { SshKeyView } from "@bitwarden/common/vault/models/view/ssh-key.view";
 import { TotpService } from "@bitwarden/common/vault/services/totp.service";
+import * as localOtp from "@bitwarden/vault/local-otp";
 
 import { BrowserApi } from "../../platform/browser/browser-api";
 import { BrowserScriptInjectorService } from "../../platform/services/browser-script-injector.service";
@@ -1108,6 +1109,49 @@ describe("AutofillService", () => {
       expect(autofillService.getShouldAutoCopyTotp).not.toHaveBeenCalled();
       expect(totpService.getCode$).not.toHaveBeenCalled();
       expect(autofillResult).toEqual({ outcome: AutofillOutcome.Filled });
+    });
+
+    it("uses the independent generator for the configured local vault without changing entitlement", async () => {
+      autofillSettingsService.autoCopyTotp$ = of(false);
+      const fillScript = jest.spyOn(autofillService as any, "generateFillScript");
+      autofillOptions.cipher.login.totp = "test-seed";
+      autofillOptions.cipher.organizationUseTotp = false;
+      billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
+      const enabled = jest.spyOn(autofillService, "localOtpEnabled").mockResolvedValue(true);
+      const generator = jest.spyOn(localOtp, "createLocalOtpGenerator").mockResolvedValue({
+        period: 30,
+        codeAt: jest.fn().mockResolvedValue("287082"),
+      });
+      try {
+        const result = await autofillService.doAutoFill(autofillOptions);
+        expect(result).toMatchObject({ outcome: AutofillOutcome.Filled, totp: "287082" });
+        expect(generator).toHaveBeenCalledWith("test-seed");
+        expect(totpService.getCode$).not.toHaveBeenCalled();
+        expect(fillScript).toHaveBeenCalledWith(
+          expect.anything(),
+          expect.objectContaining({ canAccessTotp: true }),
+        );
+      } finally {
+        enabled.mockRestore();
+        generator.mockRestore();
+      }
+    });
+
+    it("still fills the password when a local authenticator key is malformed", async () => {
+      autofillSettingsService.autoCopyTotp$ = of(false);
+      autofillOptions.cipher.login.totp = "invalid-key";
+      const enabled = jest.spyOn(autofillService, "localOtpEnabled").mockResolvedValue(true);
+      const generator = jest
+        .spyOn(localOtp, "createLocalOtpGenerator")
+        .mockRejectedValue(new Error("Invalid authenticator key"));
+      try {
+        const result = await autofillService.doAutoFill(autofillOptions);
+        expect(result).toMatchObject({ outcome: AutofillOutcome.Filled });
+        expect(result).not.toHaveProperty("totp", expect.any(String));
+      } finally {
+        enabled.mockRestore();
+        generator.mockRestore();
+      }
     });
 
     it("leaves the passed cipher's TOTP seed intact when the user does not have premium features", async () => {

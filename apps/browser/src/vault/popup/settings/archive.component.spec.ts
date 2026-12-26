@@ -38,7 +38,7 @@ describe("ArchiveComponent", () => {
   let decryptedCollections$: jest.Mock;
   let navigate: jest.Mock;
   let showPasswordPrompt: jest.Mock;
-  let userHasPremium$: jest.Mock;
+  let userCanArchive$: jest.Mock;
   let archivedCiphers$: jest.Mock;
   let vfo1Enabled$: BehaviorSubject<boolean>;
 
@@ -47,7 +47,7 @@ describe("ArchiveComponent", () => {
     showPasswordPrompt = jest.fn().mockResolvedValue(true);
     hasOrganizations = jest.fn().mockReturnValue(of(false));
     decryptedCollections$ = jest.fn().mockReturnValue(of([]));
-    userHasPremium$ = jest.fn().mockReturnValue(of(false));
+    userCanArchive$ = jest.fn().mockReturnValue(of(true));
     archivedCiphers$ = jest.fn().mockReturnValue(of([{ id: "cipher-1" }]));
     vfo1Enabled$ = new BehaviorSubject<boolean>(false);
 
@@ -70,9 +70,8 @@ describe("ArchiveComponent", () => {
         {
           provide: CipherArchiveService,
           useValue: {
-            userHasPremium$,
             archivedCiphers$,
-            userCanArchive$: jest.fn().mockReturnValue(of(true)),
+            userCanArchive$,
             showSubscriptionEndedMessaging$: jest.fn().mockReturnValue(of(false)),
           },
         },
@@ -224,8 +223,8 @@ describe("ArchiveComponent", () => {
   describe("clone menu option", () => {
     const getBitMenuPanel = () => document.querySelector(".bit-menu-panel");
 
-    it("is shown when user has premium", async () => {
-      userHasPremium$.mockReturnValue(of(true));
+    it("is shown when archiving is included", async () => {
+      userCanArchive$.mockReturnValue(of(true));
 
       const testFixture = TestBed.createComponent(ArchiveComponent);
       testFixture.detectChanges();
@@ -247,8 +246,8 @@ describe("ArchiveComponent", () => {
       expect(cloneButtonFound).toBe(true);
     });
 
-    it("is not shown when user does not have premium", async () => {
-      userHasPremium$.mockReturnValue(of(false));
+    it("is not shown when archive access is unavailable", async () => {
+      userCanArchive$.mockReturnValue(of(false));
 
       const testFixture = TestBed.createComponent(ArchiveComponent);
       testFixture.detectChanges();

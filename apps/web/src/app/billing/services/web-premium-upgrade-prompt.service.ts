@@ -29,12 +29,17 @@ export class WebVaultPremiumUpgradePromptService implements PremiumUpgradePrompt
     private router: Router,
     @Optional() private dialog?: DialogRef<VaultItemDialogResult>,
   ) {}
+  private readonly upgradePromptDisabled: boolean = true;
   private readonly subscriptionPageRoute = "settings/subscription/premium";
 
   /**
    * Prompts the user for a premium upgrade.
    */
   async promptForPremium(organizationId?: OrganizationId) {
+    // JustVault: no premium upgrade flow on this deployment.
+    if (this.upgradePromptDisabled) {
+      return;
+    }
     const account = await firstValueFrom(this.accountService.activeAccount$);
     if (!account) {
       return;

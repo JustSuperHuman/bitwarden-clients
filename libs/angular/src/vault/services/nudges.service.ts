@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { combineLatest, map, Observable } from "rxjs";
+import { Observable, of } from "rxjs";
 
 import { UserKeyDefinition, NUDGES_DISK } from "@bitwarden/common/platform/state";
 import { UserId } from "@bitwarden/common/types/guid";
@@ -118,9 +118,8 @@ export class NudgesService {
    * @param userId
    */
   showNudgeSpotlight$(nudge: NudgeType, userId: UserId): Observable<boolean> {
-    return this.getNudgeService(nudge)
-      .nudgeStatus$(nudge, userId)
-      .pipe(map((nudgeStatus) => !nudgeStatus.hasSpotlightDismissed));
+    // JustVault: promotional nudges and spotlights are never shown.
+    return of(false);
   }
 
   /**
@@ -129,9 +128,7 @@ export class NudgesService {
    * @param userId
    */
   showNudgeBadge$(nudge: NudgeType, userId: UserId): Observable<boolean> {
-    return this.getNudgeService(nudge)
-      .nudgeStatus$(nudge, userId)
-      .pipe(map((nudgeStatus) => !nudgeStatus.hasBadgeDismissed));
+    return of(false);
   }
 
   /**
@@ -139,8 +136,8 @@ export class NudgesService {
    * @param nudge
    * @param userId
    */
-  showNudgeStatus$(nudge: NudgeType, userId: UserId) {
-    return this.getNudgeService(nudge).nudgeStatus$(nudge, userId);
+  showNudgeStatus$(nudge: NudgeType, userId: UserId): Observable<NudgeStatus> {
+    return of({ hasBadgeDismissed: true, hasSpotlightDismissed: true });
   }
 
   /**
@@ -160,22 +157,6 @@ export class NudgesService {
    * @param userId
    */
   hasActiveBadges$(userId: UserId): Observable<boolean> {
-    // Add more nudge types here if they have the settings badge feature
-    const nudgeTypes = [
-      NudgeType.EmptyVaultNudge,
-      NudgeType.DownloadBitwarden,
-      NudgeType.AutofillNudge,
-      NudgeType.AutoConfirmNudge,
-    ];
-
-    const nudgeTypesWithBadge$ = nudgeTypes.map((nudge) => {
-      return this.getNudgeService(nudge)
-        .nudgeStatus$(nudge, userId)
-        .pipe(map((status) => !status?.hasBadgeDismissed));
-    });
-
-    return combineLatest(nudgeTypesWithBadge$).pipe(
-      map((results) => results.some((result) => result === true)),
-    );
+    return of(false);
   }
 }

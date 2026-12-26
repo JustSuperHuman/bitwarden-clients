@@ -130,7 +130,7 @@ export default class BrowserPopupUtils {
    * Identifies if the background page needs to be initialized.
    */
   static backgroundInitializationRequired() {
-    return !BrowserApi.getBackgroundPage() || BrowserApi.isManifestVersion(3);
+    return BrowserApi.isManifestVersion(3) || !BrowserApi.getBackgroundPage();
   }
 
   /**

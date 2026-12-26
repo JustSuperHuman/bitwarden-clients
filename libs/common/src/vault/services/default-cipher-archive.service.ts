@@ -1,8 +1,10 @@
-import { combineLatest, filter, firstValueFrom, map, Observable, shareReplay } from "rxjs";
+import { combineLatest, filter, firstValueFrom, map, Observable, of, shareReplay } from "rxjs";
 
 import { ApiService } from "../../abstractions/api.service";
 import { BillingAccountProfileStateService } from "../../billing/abstractions";
 import { ListResponse } from "../../models/response/list.response";
+import { EnvironmentService } from "../../platform/abstractions/environment.service";
+import { isJustVaultEnvironment } from "../../platform/misc/just-vault-environment";
 import { CipherId, UserId } from "../../types/guid";
 import { CipherArchiveService } from "../abstractions/cipher-archive.service";
 import { CipherService } from "../abstractions/cipher.service";
@@ -19,6 +21,7 @@ export class DefaultCipherArchiveService implements CipherArchiveService {
     private cipherService: CipherService,
     private apiService: ApiService,
     private billingAccountProfileStateService: BillingAccountProfileStateService,
+    private environmentService?: EnvironmentService,
   ) {}
 
   /**
@@ -38,12 +41,18 @@ export class DefaultCipherArchiveService implements CipherArchiveService {
 
   /**
    * User can archive items if:
-   * User has premium from any source (personal or organization)
+   * User has premium from any source (personal or organization), or the account
+   * belongs to the JustVault deployment where archiving is included.
    */
   userCanArchive$(userId: UserId): Observable<boolean> {
-    return this.billingAccountProfileStateService
-      .hasPremiumFromAnySource$(userId)
-      .pipe(shareReplay({ refCount: true, bufferSize: 1 }));
+    const deploymentIncludesArchive$ = this.environmentService
+      ? this.environmentService.getEnvironment$(userId).pipe(map(isJustVaultEnvironment))
+      : of(false);
+
+    return combineLatest([this.userHasPremium$(userId), deploymentIncludesArchive$]).pipe(
+      map(([hasPremium, deploymentIncludesArchive]) => hasPremium || deploymentIncludesArchive),
+      shareReplay({ refCount: true, bufferSize: 1 }),
+    );
   }
 
   /** Returns true when the user has premium from any means. */
@@ -55,8 +64,8 @@ export class DefaultCipherArchiveService implements CipherArchiveService {
 
   /** Returns true when the user has previously archived ciphers but lost their premium membership. */
   showSubscriptionEndedMessaging$(userId: UserId): Observable<boolean> {
-    return combineLatest([this.archivedCiphers$(userId), this.userHasPremium$(userId)]).pipe(
-      map(([archivedCiphers, hasPremium]) => archivedCiphers.length > 0 && !hasPremium),
+    return combineLatest([this.archivedCiphers$(userId), this.userCanArchive$(userId)]).pipe(
+      map(([archivedCiphers, canArchive]) => archivedCiphers.length > 0 && !canArchive),
       shareReplay({ refCount: true, bufferSize: 1 }),
     );
   }

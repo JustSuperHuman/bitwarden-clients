@@ -289,12 +289,11 @@ describe("UserLayoutComponent", () => {
       });
     });
 
-    it("renders Add plan after Appearance and before Domain rules", () => {
+    it("does not render Add plan or Subscription upsell items (JustVault)", () => {
       const children = childText(expandGroup("settings"));
 
-      expect(children).toContain("addPlan");
-      expect(children.indexOf("appearance")).toBeLessThan(children.indexOf("addPlan"));
-      expect(children.indexOf("addPlan")).toBeLessThan(children.indexOf("domainRules"));
+      expect(children).not.toContain("addPlan");
+      expect(children).not.toContain("subscription");
     });
   });
 });

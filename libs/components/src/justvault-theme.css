@@ -1,0 +1,685 @@
+/**
+ * JustVault theme: the JustUI design language applied to the Bitwarden component library.
+ *
+ * Loaded by tw-theme-preflight.css straight after tw-theme.css, so every rule here wins over the
+ * stock palette at equal specificity. It only overrides CSS variables and adds a small set of
+ * targeted rules; no component is forked, so upstream merges stay a one-file concern.
+ *
+ * Source of truth for the palette, shape and depth: the JustUI kit (superhuman.css).
+ * Variable formats follow the file they replace: legacy tokens are space separated RGB triplets,
+ * everything else is hex. Fonts: Geist and Geist Mono (SIL OFL, see ./fonts/OFL.txt).
+ */
+
+/* ========================================
+ * Fonts
+ * ======================================== */
+
+@font-face {
+  font-family: Geist;
+  src: url("~@bitwarden/components/src/fonts/Geist-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("~@bitwarden/components/src/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+/* ========================================
+ * Light theme (default)
+ * ======================================== */
+
+:root {
+  --font-sans:
+    Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* JustUI tokens (hex), the single place the palette lives */
+  --jv-bg: #f7f8fa;
+  --jv-surface: #ffffff;
+  --jv-surface-2: #f1f3f6;
+  --jv-surface-3: #e9ecf1;
+  --jv-ink: #0b0d10;
+  --jv-ink-2: #363d47;
+  --jv-muted: #68707d;
+  --jv-faint: #9aa1ad;
+  --jv-line: #e4e7ec;
+  --jv-line-strong: #d2d7df;
+  --jv-accent: #2f5bff;
+  --jv-accent-hover: #2349e6;
+  --jv-accent-soft: #e9eeff;
+  --jv-accent-text: #2547d9;
+  --jv-ok: #138a4a;
+  --jv-ok-soft: #e5f5ec;
+  --jv-warn: #a66700;
+  --jv-warn-soft: #fdf2dc;
+  --jv-danger: #cc2f27;
+  --jv-danger-soft: #fdeceb;
+  --jv-focus: 0 0 0 3px rgba(47, 91, 255, 0.32);
+  --jv-shadow-sm: 0 1px 2px rgba(11, 13, 16, 0.06);
+  --jv-shadow: 0 1px 2px rgba(11, 13, 16, 0.05), 0 4px 14px rgba(11, 13, 16, 0.06);
+  --jv-shadow-lg: 0 2px 6px rgba(11, 13, 16, 0.06), 0 18px 48px rgba(11, 13, 16, 0.16);
+  --jv-radius-sm: 6px;
+  --jv-radius: 8px;
+  --jv-radius-lg: 12px;
+  --jv-radius-xl: 16px;
+
+  /* ---- Legacy colors (RGB triplets) ---- */
+  --color-transparent-hover: rgb(11 13 16 / 0.03);
+  --color-shadow: 11 13 16;
+
+  --color-background: 255 255 255;
+  --color-background-alt: 247 248 250;
+  --color-background-alt2: 47 91 255;
+  --color-background-alt3: 35 73 230;
+  --color-background-alt4: 19 31 92;
+
+  --color-primary-100: 233 238 255;
+  --color-primary-300: 163 181 255;
+  --color-primary-600: 47 91 255;
+  --color-primary-700: 35 73 230;
+
+  --color-secondary-100: 233 236 241;
+  --color-secondary-300: 210 215 223;
+  --color-secondary-500: 104 112 125;
+  --color-secondary-600: 74 81 92;
+  --color-secondary-700: 54 61 71;
+
+  --color-info-100: 233 238 255;
+  --color-info-600: 124 147 255;
+  --color-info-700: 37 71 217;
+
+  --color-warning-100: 253 242 220;
+  --color-warning-600: 240 176 60;
+  --color-warning-700: 166 103 0;
+
+  --color-danger-100: 253 236 235;
+  --color-danger-600: 204 47 39;
+  --color-danger-700: 160 31 26;
+
+  --color-success-100: 229 245 236;
+  --color-success-600: 19 138 74;
+  --color-success-700: 11 90 48;
+
+  --color-text-main: 11 13 16;
+  --color-text-muted: 104 112 125;
+  --color-text-contrast: 255 255 255;
+  --color-text-alt2: 255 255 255;
+  --color-text-code: 37 71 217;
+
+  --color-hover-default: rgb(47 91 255 / 0.08);
+  --color-hover-contrast: rgb(255 255 255 / 0.15);
+
+  --color-marketing-logo: 47 91 255;
+  --color-bw-blue: 47 91 255;
+
+  --tw-ring-offset-color: #ffffff;
+
+  /* ---- Primitive ramps (hex) ---- */
+
+  --color-brand-050: #f2f5ff;
+  --color-brand-100: #e9eeff;
+  --color-brand-200: #cdd8ff;
+  --color-brand-300: #a3b5ff;
+  --color-brand-400: #7c93ff;
+  --color-brand-500: #5b7bff;
+  --color-brand-600: #4d72ff;
+  --color-brand-700: #2f5bff;
+  --color-brand-700-rgb: 47, 91, 255;
+  --color-brand-800: #2349e6;
+  --color-brand-900: #1c3bb8;
+  --color-brand-950: #131f5c;
+  --color-brand-800-rgb: 35, 73, 230;
+  --color-brand-950-rgb: 19, 31, 92;
+
+  --color-gray-050: #f7f8fa;
+  --color-gray-100: #f1f3f6;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d2d7df;
+  --color-gray-400: #9aa1ad;
+  --color-gray-400-rgb: 154, 161, 173;
+  --color-gray-500: #68707d;
+  --color-gray-600: #4a515c;
+  --color-gray-700: #363d47;
+  --color-gray-700-rgb: 54, 61, 71;
+  --color-gray-800: #1a1d23;
+  --color-gray-800-rgb: 26, 29, 35;
+  --color-gray-900: #121419;
+  --color-gray-950: #0b0d10;
+  --color-gray-950-rgb: 11, 13, 16;
+
+  --color-red-050: #fdeceb;
+  --color-red-100: #fbdad8;
+  --color-red-200: #f6b9b5;
+  --color-red-300: #f08a84;
+  --color-red-400: #ff6b63;
+  --color-red-500: #e5483f;
+  --color-red-600: #d6362e;
+  --color-red-700: #cc2f27;
+  --color-red-800: #a82520;
+  --color-red-900: #5e1a16;
+  --color-red-950: #33130f;
+
+  --color-orange-050: #fdf2dc;
+  --color-orange-100: #fae6bd;
+  --color-orange-200: #f3d08a;
+  --color-orange-300: #f0b03c;
+  --color-orange-400: #f0b03c;
+  --color-orange-500: #d9921a;
+  --color-orange-600: #a66700;
+  --color-orange-700: #8a5600;
+  --color-orange-800: #6b4300;
+  --color-orange-900: #4a3000;
+  --color-orange-950: #2e2209;
+
+  --color-green-050: #e5f5ec;
+  --color-green-100: #d3efe0;
+  --color-green-200: #b0e2c8;
+  --color-green-300: #7be0a8;
+  --color-green-400: #3ccf7e;
+  --color-green-500: #22b866;
+  --color-green-600: #19a05a;
+  --color-green-700: #138a4a;
+  --color-green-800: #0f6e3b;
+  --color-green-900: #144a2f;
+  --color-green-950: #0f2a1b;
+
+  /* ---- Semantic: light ---- */
+  --color-fg-dark: var(--jv-ink);
+  --color-fg-heading: var(--jv-ink);
+  --color-fg-body: var(--jv-ink-2);
+  --color-fg-body-subtle: var(--jv-muted);
+  --color-fg-inactive: var(--jv-faint);
+  --color-fg-contrast-strong: var(--jv-line-strong);
+
+  --color-fg-brand-soft: #a3b5ff;
+  --color-fg-brand: var(--jv-accent-text);
+  --color-fg-brand-strong: #1c3bb8;
+
+  --color-fg-success: var(--jv-ok);
+  --color-fg-success-strong: #0f6e3b;
+  --color-fg-danger: var(--jv-danger);
+  --color-fg-danger-strong: #a82520;
+  --color-fg-warning: var(--jv-warn);
+  --color-fg-warning-strong: #8a5600;
+
+  --color-bg-primary: var(--jv-surface);
+  --color-bg-secondary: var(--jv-bg);
+  --color-bg-tertiary: var(--jv-bg);
+  --color-bg-quaternary: var(--jv-surface-2);
+  --color-bg-inactive: var(--jv-surface-2);
+
+  --color-bg-gray: var(--jv-faint);
+  --color-bg-gray-strong: var(--jv-muted);
+
+  --color-bg-brand-softer: #f2f5ff;
+  --color-bg-brand-soft: var(--jv-accent-soft);
+  --color-bg-brand-medium: #cdd8ff;
+  --color-bg-brand: var(--jv-accent);
+  --color-bg-brand-strong: var(--jv-accent-hover);
+  --color-bg-brand-stronger: #1c3bb8;
+
+  --color-bg-success: var(--jv-ok);
+  --color-bg-danger: var(--jv-danger);
+  --color-bg-warning: var(--jv-warn);
+
+  --color-bg-hover: rgba(11, 13, 16, 0.04);
+  --color-bg-overlay: rgba(11, 13, 16, 0.42);
+
+  --color-border-muted: var(--jv-bg);
+  --color-border-light: var(--jv-surface-2);
+  --color-border-base: var(--jv-line);
+  --color-border-strong: var(--jv-line-strong);
+  --color-border-stronger: var(--jv-muted);
+
+  --color-border-brand-soft: #cdd8ff;
+  --color-border-brand: var(--jv-accent);
+  --color-border-brand-strong: var(--jv-accent-hover);
+
+  --color-border-success: var(--jv-ok);
+  --color-border-danger: var(--jv-danger);
+  --color-border-warning: var(--jv-warn);
+
+  --color-border-focus: var(--jv-accent);
+
+  /* ---- Side nav: a JustUI sidebar (surface-2, ink-2 items, raised chip for the current one) ----
+   * The "brand" and "admin" families, and the original default variant, all resolve to the same
+   * neutral sidebar, so nothing in the product switcher or admin console keeps a dark blue nav. */
+  --color-nav-border: var(--jv-line);
+  --color-nav-fg-body: var(--jv-ink-2);
+  --color-nav-fg-heading: var(--jv-faint);
+  --color-nav-border-focus: var(--jv-accent);
+
+  --color-nav-bg-brand: var(--jv-surface-2);
+  --color-nav-bg-brand-soft: var(--jv-surface);
+  --color-nav-bg-brand-hover: rgba(11, 13, 16, 0.045);
+  --color-nav-bg-admin: var(--jv-surface-2);
+  --color-nav-bg-admin-soft: var(--jv-surface);
+  --color-nav-bg-admin-hover: rgba(11, 13, 16, 0.045);
+
+  --color-nav-fg-primary: var(--jv-ink-2);
+  --color-nav-fg-secondary: var(--jv-ink-2);
+  --color-nav-bg-primary: var(--jv-surface-2);
+  --color-nav-bg-secondary: var(--jv-surface-2);
+  --color-nav-bg-primary-strong: var(--jv-surface);
+  --color-nav-bg-secondary-strong: var(--jv-surface);
+  --color-nav-bg-primary-hover: rgba(11, 13, 16, 0.045);
+  --color-nav-bg-secondary-hover: rgba(11, 13, 16, 0.045);
+  --color-nav-bg-primary-hover-strong: rgba(11, 13, 16, 0.07);
+  --color-nav-bg-secondary-hover-strong: rgba(11, 13, 16, 0.07);
+  --color-nav-border-primary: var(--jv-line);
+  --color-nav-border-secondary: var(--jv-line);
+  --color-nav-border-primary-focus: var(--jv-accent);
+  --color-nav-border-secondary-focus: var(--jv-accent);
+}
+
+/* ========================================
+ * Dark theme
+ * ======================================== */
+
+.theme_dark {
+  --jv-bg: #0b0d10;
+  --jv-surface: #121419;
+  --jv-surface-2: #0f1114;
+  --jv-surface-3: #1a1d23;
+  --jv-ink: #eef0f4;
+  --jv-ink-2: #c5cad3;
+  --jv-muted: #8b93a1;
+  --jv-faint: #5c6370;
+  --jv-line: #22262d;
+  --jv-line-strong: #2f343c;
+  --jv-accent: #4d72ff;
+  --jv-accent-hover: #6a89ff;
+  --jv-accent-soft: #18204a;
+  --jv-accent-text: #8fa4ff;
+  --jv-ok: #3ccf7e;
+  --jv-ok-soft: #0f2a1b;
+  --jv-warn: #f0b03c;
+  --jv-warn-soft: #2e2209;
+  --jv-danger: #ff6b63;
+  --jv-danger-soft: #33130f;
+  --jv-focus: 0 0 0 3px rgba(91, 124, 255, 0.45);
+  --jv-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --jv-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --jv-shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --color-transparent-hover: rgb(255 255 255 / 0.03);
+  --color-shadow: 0 0 0;
+
+  --color-background: 18 20 25;
+  --color-background-alt: 11 13 16;
+  --color-background-alt2: 26 29 35;
+  --color-background-alt3: 34 38 45;
+  --color-background-alt4: 15 17 20;
+
+  --color-primary-100: 24 32 74;
+  --color-primary-300: 47 91 255;
+  --color-primary-600: 143 164 255;
+  --color-primary-700: 106 137 255;
+
+  --color-secondary-100: 26 29 35;
+  --color-secondary-300: 47 52 60;
+  --color-secondary-500: 92 99 112;
+  --color-secondary-600: 139 147 161;
+  --color-secondary-700: 197 202 211;
+
+  --color-success-100: 15 42 27;
+  --color-success-600: 60 207 126;
+  --color-success-700: 190 240 214;
+
+  --color-danger-100: 51 19 15;
+  --color-danger-600: 255 107 99;
+  --color-danger-700: 255 214 211;
+
+  --color-warning-100: 46 34 9;
+  --color-warning-600: 240 176 60;
+  --color-warning-700: 253 233 190;
+
+  --color-info-100: 24 32 74;
+  --color-info-600: 143 164 255;
+  --color-info-700: 207 216 255;
+
+  --color-text-main: 238 240 244;
+  --color-text-muted: 139 147 161;
+  --color-text-contrast: 11 13 16;
+  --color-text-alt2: 255 255 255;
+  --color-text-code: 143 164 255;
+
+  --color-hover-default: rgb(143 164 255 / 0.1);
+  --color-hover-contrast: rgb(0 0 0 / 0.15);
+
+  --color-marketing-logo: 255 255 255;
+  --color-bw-blue: 77 114 255;
+
+  --tw-ring-offset-color: #121419;
+
+  /* ---- Semantic: dark ---- */
+  --color-fg-contrast: #0b0d10;
+  --color-fg-contrast-strong: #5c6370;
+  --color-fg-heading: var(--jv-ink);
+  --color-fg-body: var(--jv-ink-2);
+  --color-fg-body-subtle: var(--jv-muted);
+  --color-fg-inactive: var(--jv-faint);
+
+  --color-fg-brand-soft: #6a89ff;
+  --color-fg-brand: var(--jv-accent-text);
+  --color-fg-brand-strong: #cdd8ff;
+
+  --color-fg-success: var(--jv-ok);
+  --color-fg-success-strong: #b0e2c8;
+  --color-fg-danger: var(--jv-danger);
+  --color-fg-danger-strong: #f6b9b5;
+  --color-fg-warning: var(--jv-warn);
+  --color-fg-warning-strong: #f3d08a;
+
+  --color-bg-primary: var(--jv-surface);
+  --color-bg-secondary: var(--jv-surface-2);
+  --color-bg-tertiary: var(--jv-bg);
+  --color-bg-quaternary: var(--jv-surface-3);
+  --color-bg-inactive: var(--jv-surface-2);
+
+  --color-bg-gray: var(--jv-faint);
+  --color-bg-gray-strong: var(--jv-muted);
+
+  --color-bg-contrast-soft: #c5cad3;
+  --color-bg-contrast: #eef0f4;
+  --color-bg-contrast-strong: #ffffff;
+
+  --color-bg-brand-softer: #121838;
+  --color-bg-brand-soft: var(--jv-accent-soft);
+  --color-bg-brand-medium: #22307a;
+  --color-bg-brand: var(--jv-accent);
+  --color-bg-brand-strong: var(--jv-accent-hover);
+  --color-bg-brand-stronger: #8fa4ff;
+
+  --color-bg-success-soft: var(--jv-ok-soft);
+  --color-bg-success-medium: #144a2f;
+  --color-bg-success: var(--jv-ok);
+  --color-bg-success-strong: #b0e2c8;
+  --color-bg-danger-soft: var(--jv-danger-soft);
+  --color-bg-danger-medium: #5e1a16;
+  --color-bg-danger: var(--jv-danger);
+  --color-bg-danger-strong: #f6b9b5;
+  --color-bg-warning-soft: var(--jv-warn-soft);
+  --color-bg-warning-medium: #4a3000;
+  --color-bg-warning: var(--jv-warn);
+  --color-bg-warning-strong: #f3d08a;
+
+  --color-bg-hover: rgba(255, 255, 255, 0.05);
+  --color-bg-hover-contrast: rgba(11, 13, 16, 0.05);
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  --color-border-muted: var(--jv-surface-2);
+  --color-border-light: var(--jv-surface-3);
+  --color-border-base: var(--jv-line);
+  --color-border-strong: var(--jv-line-strong);
+  --color-border-stronger: var(--jv-faint);
+  --color-border-buffer: var(--jv-bg);
+
+  --color-border-brand-soft: #22307a;
+  --color-border-brand: var(--jv-accent);
+  --color-border-brand-strong: var(--jv-accent-hover);
+
+  --color-border-success-soft: #144a2f;
+  --color-border-success: var(--jv-ok);
+  --color-border-danger-soft: #7a2822;
+  --color-border-danger: var(--jv-danger);
+  --color-border-warning-soft: #6b4300;
+  --color-border-warning: var(--jv-warn);
+
+  --color-border-focus: var(--jv-accent);
+  --color-border-focus-contrast: #0b0d10;
+
+  /* Decorative tiles: neutral and brand follow the palette, the categorical hues stay as shipped */
+  --color-bg-decorative-brand: var(--jv-accent-soft);
+  --color-fg-decorative-brand: var(--jv-accent-text);
+  --color-border-decorative-brand: #22307a;
+  --color-bg-decorative-brand-bold: var(--jv-accent);
+  --color-border-decorative-brand-bold: var(--jv-accent-hover);
+  --color-bg-decorative-gray: var(--jv-surface-3);
+  --color-fg-decorative-gray: var(--jv-ink-2);
+  --color-border-decorative-gray: var(--jv-line-strong);
+  --color-bg-decorative-gray-bold: #4a515c;
+  --color-border-decorative-gray-bold: var(--jv-muted);
+
+  --color-nav-border: var(--jv-line);
+  --color-nav-fg-body: var(--jv-ink-2);
+  --color-nav-fg-heading: var(--jv-faint);
+  --color-nav-border-focus: var(--jv-accent);
+
+  --color-nav-bg-brand: var(--jv-surface-2);
+  --color-nav-bg-brand-soft: var(--jv-surface);
+  --color-nav-bg-brand-hover: rgba(255, 255, 255, 0.05);
+  --color-nav-bg-admin: var(--jv-surface-2);
+  --color-nav-bg-admin-soft: var(--jv-surface);
+  --color-nav-bg-admin-hover: rgba(255, 255, 255, 0.05);
+
+  --color-nav-fg-primary: var(--jv-ink-2);
+  --color-nav-fg-secondary: var(--jv-ink-2);
+  --color-nav-bg-primary: var(--jv-surface-2);
+  --color-nav-bg-secondary: var(--jv-surface-2);
+  --color-nav-bg-primary-strong: var(--jv-surface);
+  --color-nav-bg-secondary-strong: var(--jv-surface);
+  --color-nav-bg-primary-hover: rgba(255, 255, 255, 0.05);
+  --color-nav-bg-secondary-hover: rgba(255, 255, 255, 0.05);
+  --color-nav-bg-primary-hover-strong: rgba(255, 255, 255, 0.08);
+  --color-nav-bg-secondary-hover-strong: rgba(255, 255, 255, 0.08);
+  --color-nav-border-primary: var(--jv-line);
+  --color-nav-border-secondary: var(--jv-line);
+  --color-nav-border-primary-focus: var(--jv-accent);
+  --color-nav-border-secondary-focus: var(--jv-accent);
+}
+
+/* ========================================
+ * Targeted rules
+ * `:root` is prefixed so these beat Tailwind utilities (which are emitted after this file) at
+ * equal weight, without resorting to !important.
+ * ======================================== */
+
+:root body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scale: 12 / 13 / 14 (body) / 16. Stock "base" is 16px, JustUI body is 14px. */
+:root .tw-text-base {
+  font-size: 14px;
+}
+:root .tw-text-sm {
+  font-size: 13px;
+}
+
+:root h1,
+:root h2,
+:root h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Everything that holds code, keys or displayed passwords. */
+:root code,
+:root kbd,
+:root pre,
+:root samp {
+  font-family: var(--font-mono);
+}
+
+/* ---- Depth: hairlines first, shadows whisper ---- */
+:root .tw-shadow-sm,
+:root .tw-shadow {
+  --tw-shadow: var(--jv-shadow-sm);
+  --tw-shadow-colored: var(--jv-shadow-sm);
+}
+:root .tw-shadow-md {
+  --tw-shadow: var(--jv-shadow);
+  --tw-shadow-colored: var(--jv-shadow);
+}
+:root .tw-shadow-lg,
+:root .tw-shadow-xl,
+:root .tw-shadow-2xl {
+  --tw-shadow: var(--jv-shadow-lg);
+  --tw-shadow-colored: var(--jv-shadow-lg);
+}
+
+/* ---- Focus: 3px accent ring at 32% alpha, as a box-shadow, keyboard only ---- */
+:root
+  :is(button, a, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible:not(
+    bit-form-field :is(input, select, textarea)
+  ) {
+  outline: none;
+  box-shadow: var(--jv-focus);
+}
+:root [class*="has-[:focus-visible]:tw-ring"]:has(:focus-visible),
+:root [class*="has-[.tw-test-focus-visible]:tw-ring"]:has(.tw-test-focus-visible) {
+  box-shadow: var(--jv-focus);
+}
+:root :is(input, textarea, select):focus:not(bit-form-field *) {
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: var(--jv-focus);
+}
+/* Borderless inputs inside a form field: the field box carries the ring instead. */
+:root bit-form-field :is(input, textarea, select):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---- Buttons: 8px, 500 weight, hairline-friendly ---- */
+:root button[bitButton],
+:root a[bitButton] {
+  border-radius: var(--jv-radius);
+  font-weight: 500;
+}
+:root button[bitIconButton],
+:root a[bitIconButton] {
+  border-radius: var(--jv-radius);
+}
+:root button[bitButton]:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+/* ---- Form fields: 8px, surface fill, strong hairline ---- */
+:root bit-form-field [class*="tw-group/form-field"] {
+  border-radius: var(--jv-radius);
+  background-color: var(--color-bg-primary);
+  box-shadow: var(--jv-shadow-sm);
+}
+:root bit-form-field [class*="tw-group/form-field"]:has(:is(input, textarea, select):focus) {
+  border-color: var(--jv-accent);
+  box-shadow: var(--jv-focus);
+}
+:root input[bitInput],
+:root textarea[bitInput],
+:root select[bitInput] {
+  font-family: var(--font-sans);
+}
+
+/* ---- Sections and cards: 12px, 1px hairline ---- */
+:root bit-card,
+:root bit-section bit-card {
+  border-radius: var(--jv-radius-lg);
+}
+:root bit-section-header h2 {
+  letter-spacing: 0;
+}
+
+/* ---- Items: hairline border, 8px, hover is a background step ---- */
+:root bit-item {
+  border-color: var(--color-border-base);
+  box-shadow: none;
+}
+
+/* ---- Dialogs: 16px, floating shadow ---- */
+:root bit-dialog > section:not(.tw-h-full) {
+  border-radius: var(--jv-radius-xl);
+  border-color: var(--color-border-base);
+}
+@media (max-width: 767px) {
+  :root bit-dialog > section:not(.tw-h-full) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+:root bit-dialog > section header {
+  border-color: var(--color-border-base);
+}
+:root .cdk-overlay-backdrop.cdk-overlay-dark-backdrop,
+:root .cdk-overlay-backdrop-showing {
+  backdrop-filter: blur(2px);
+}
+
+/* ---- Menus and popovers: 12px, hairline, floating shadow ---- */
+:root .cdk-overlay-pane > bit-menu-panel > div,
+:root .cdk-overlay-pane [role="menu"] {
+  border-radius: var(--jv-radius-lg);
+}
+
+/* ---- Browser popup: neutral header and footer, hairline rules ---- */
+:root popup-header > header {
+  border-bottom-color: var(--color-border-base);
+}
+:root popup-header [data-testid="app-bar"] {
+  border-bottom: 1px solid var(--color-border-base);
+}
+:root popup-footer > footer {
+  border-top-color: var(--color-border-base);
+  background-color: color-mix(in srgb, var(--jv-bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+/* ---- Web side nav: surface-2 sidebar, raised white chip for the current item ---- */
+:root bit-side-nav #bit-side-nav {
+  border-right: 1px solid var(--color-nav-border);
+}
+:root bit-side-nav [data-testid="nav-item-container"] {
+  border-radius: var(--jv-radius);
+  border: 1px solid transparent;
+  transition:
+    background-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The current item is the only container that carries an inline nav-bg override */
+:root bit-side-nav [data-testid="nav-item-container"][style*="--color-nav-bg-brand"] {
+  border-color: var(--color-border-base);
+  box-shadow: var(--jv-shadow-sm);
+}
+:root
+  bit-side-nav
+  [data-testid="nav-item-container"][style*="--color-nav-bg-brand"]
+  [data-testid="nav-item-interactive"] {
+  color: var(--jv-ink) !important;
+  font-weight: 550;
+}
+:root
+  bit-side-nav
+  [data-testid="nav-item-container"][style*="--color-nav-bg-brand"]
+  :is(bit-icon, .bwi) {
+  color: var(--jv-accent);
+}
+:root bit-side-nav [data-testid="nav-item-container"] [data-testid="nav-item-interactive"] {
+  font-weight: 450;
+}
+
+/* ---- Text selection follows the accent ---- */
+:root ::selection {
+  background-color: var(--jv-accent-soft);
+  color: var(--jv-ink);
+}
+
+/* ---- Text on accent fills is white in both themes ---- */
+.theme_dark .tw-bg-bg-brand.tw-text-fg-contrast,
+.theme_dark .tw-bg-bg-brand .tw-text-fg-contrast,
+.theme_dark [class*="tw-bg-bg-brand"][bitButton] {
+  color: #ffffff;
+}
+
+/* ---- Calm sign-in pages: no decorative background illustrations ---- */
+bit-landing-layout .md\:tw-block:has(> bit-svg) {
+  display: none;
+}

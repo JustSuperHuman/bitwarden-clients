@@ -32,6 +32,7 @@ import {
   UriMatchStrategy,
 } from "@bitwarden/common/models/domain/domain-service";
 import { AnimationControlService } from "@bitwarden/common/platform/abstractions/animation-control.service";
+import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { MessageListener } from "@bitwarden/common/platform/messaging";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
@@ -44,6 +45,8 @@ import { CardView } from "@bitwarden/common/vault/models/view/card.view";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
 import { IdentityView } from "@bitwarden/common/vault/models/view/identity.view";
+import { createLocalOtpGenerator } from "@bitwarden/vault/local-otp";
+import { isLocalOtpEnvironment } from "@bitwarden/vault/local-otp-environment";
 
 import { BrowserApi } from "../../platform/browser/browser-api";
 import { ScriptInjectorService } from "../../platform/services/abstractions/script-injector.service";
@@ -119,6 +122,7 @@ export default class AutofillService implements AutofillServiceInterface {
     private messageListener: MessageListener,
     private animationControlService: AnimationControlService,
     private autofillLifecycleService: AutofillLifecycleService,
+    private environmentService?: EnvironmentService,
   ) {
     this.enableInlineMenuAnimation$ = this.animationControlService.enableInlineMenuAnimation$;
     this.enableNotificationAnimation$ = this.animationControlService.enableNotificationAnimation$;
@@ -464,9 +468,28 @@ export default class AutofillService implements AutofillServiceInterface {
     }
 
     const canAutoCopyTotp = await this.getShouldAutoCopyTotp();
-    const totp = (await firstValueFrom(this.totpService.getCode$(cipher.login.totp))).code;
+    const totp = (await this.getTotpCode(cipher.login.totp)).code;
 
     return Object.freeze({ outcome, totp: totp ?? undefined, canAutoCopyTotp });
+  }
+
+  async localOtpEnabled(): Promise<boolean> {
+    return this.environmentService
+      ? isLocalOtpEnvironment(await firstValueFrom(this.environmentService.environment$))
+      : false;
+  }
+
+  private async getTotpCode(seed: string) {
+    if (!(await this.localOtpEnabled())) {
+      return firstValueFrom(this.totpService.getCode$(seed));
+    }
+    // A malformed key must not prevent a valid username/password from being filled.
+    try {
+      const generator = await createLocalOtpGenerator(seed);
+      return { code: await generator.codeAt(Date.now()), period: generator.period };
+    } catch {
+      return { code: null, period: 30 };
+    }
   }
 
   /**
@@ -495,7 +518,8 @@ export default class AutofillService implements AutofillServiceInterface {
     const defaultUriMatch = await this.getDefaultUriMatchStrategy();
 
     // check for premium subscription entitlement or organizational policy
-    const canUseTotp = canAccessPremium || options.cipher.organizationUseTotp;
+    const canUseTotp =
+      canAccessPremium || options.cipher.organizationUseTotp || (await this.localOtpEnabled());
 
     const outcomes = await Promise.all(
       options.pageDetails.map(async (pd): Promise<AutofillOutcome> => {
@@ -1293,6 +1317,7 @@ export default class AutofillService implements AutofillServiceInterface {
     }
 
     if (typeof totpToFill === "string") {
+      const totpResponse = totps.length ? await this.getTotpCode(totpToFill) : undefined;
       await Promise.all(
         totps.map(async (t, i) => {
           if (t.opid == null) {
@@ -1305,8 +1330,7 @@ export default class AutofillService implements AutofillServiceInterface {
 
           filledFields[t.opid] = t;
 
-          const totpResponse = await firstValueFrom(this.totpService.getCode$(totpToFill));
-          const totpValue = totpResponse.code;
+          const totpValue = totpResponse?.code;
           if (totpValue == null) {
             return;
           }

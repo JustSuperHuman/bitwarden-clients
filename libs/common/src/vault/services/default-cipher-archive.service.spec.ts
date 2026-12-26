@@ -3,12 +3,17 @@
  * @jest-environment ../../libs/shared/test.environment.ts
  */
 import { mock } from "jest-mock-extended";
-import { of, firstValueFrom } from "rxjs";
+import { BehaviorSubject, of, firstValueFrom } from "rxjs";
 
 import { CipherListView } from "@bitwarden/sdk-internal";
 
 import { ApiService } from "../../abstractions/api.service";
 import { BillingAccountProfileStateService } from "../../billing/abstractions";
+import {
+  Environment,
+  EnvironmentService,
+  Region,
+} from "../../platform/abstractions/environment.service";
 import { CipherId, UserId } from "../../types/guid";
 import { CipherService } from "../abstractions/cipher.service";
 import {
@@ -122,6 +127,78 @@ describe("DefaultCipherArchiveService", () => {
       const result = await firstValueFrom(service.userHasPremium$(userId));
 
       expect(result).toBe(false);
+    });
+  });
+
+  describe("JustVault archive access", () => {
+    const JUST_VAULT_ORIGIN = "https://vault.example.test:10001";
+    let environmentService: jest.Mocked<EnvironmentService>;
+    let environment: jest.Mocked<Environment>;
+    let environment$: BehaviorSubject<Environment>;
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+    });
+
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = JUST_VAULT_ORIGIN;
+      environment = mock<Environment>();
+      environment.getRegion.mockReturnValue(Region.SelfHosted);
+      environment.getWebVaultUrl.mockReturnValue(JUST_VAULT_ORIGIN);
+      environment.getApiUrl.mockReturnValue(`${JUST_VAULT_ORIGIN}/api`);
+      environment.getIdentityUrl.mockReturnValue(`${JUST_VAULT_ORIGIN}/identity`);
+      environment$ = new BehaviorSubject<Environment>(environment);
+      environmentService = mock<EnvironmentService>();
+      environmentService.getEnvironment$.mockReturnValue(environment$);
+      mockBillingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
+      mockCipherService.cipherListViews$.mockReturnValue(
+        of([
+          {
+            id: cipherId,
+            type: "identity",
+            archivedDate: "2026-11-10T10:00:00Z",
+          } as unknown as CipherListView,
+        ]),
+      );
+      service = new DefaultCipherArchiveService(
+        mockCipherService,
+        mockApiService,
+        mockBillingAccountProfileStateService,
+        environmentService,
+      );
+    });
+
+    it("includes archiving for the account's deployment without changing Premium", async () => {
+      expect(await firstValueFrom(service.userCanArchive$(userId))).toBe(true);
+      expect(await firstValueFrom(service.userHasPremium$(userId))).toBe(false);
+      expect(await firstValueFrom(service.showSubscriptionEndedMessaging$(userId))).toBe(false);
+      expect(environmentService.getEnvironment$).toHaveBeenCalledWith(userId);
+    });
+
+    it("does not grant archive access to a cloud account", async () => {
+      environment.getRegion.mockReturnValue(Region.US);
+
+      expect(await firstValueFrom(service.userCanArchive$(userId))).toBe(false);
+      expect(await firstValueFrom(service.showSubscriptionEndedMessaging$(userId))).toBe(true);
+    });
+
+    it("updates access when the account's endpoints change", () => {
+      const results: boolean[] = [];
+      const subscription = service
+        .userCanArchive$(userId)
+        .subscribe((value) => results.push(value));
+      environment.getIdentityUrl.mockReturnValue("https://other.example/identity");
+      environment$.next(environment);
+      subscription.unsubscribe();
+
+      expect(results).toEqual([true, false]);
+    });
+
+    it("retains Premium archive access on other deployments", async () => {
+      environment.getApiUrl.mockReturnValue("https://other.example/api");
+      mockBillingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(true));
+
+      expect(await firstValueFrom(service.userCanArchive$(userId))).toBe(true);
     });
   });
 

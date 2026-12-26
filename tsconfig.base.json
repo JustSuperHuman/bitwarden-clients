@@ -76,6 +76,10 @@
       "@bitwarden/user-core": ["./libs/user-core/src/index.ts"],
       "@bitwarden/user-crypto-management": ["./libs/user-crypto-management/src/index.ts"],
       "@bitwarden/vault": ["./libs/vault/src"],
+      "@bitwarden/vault/local-otp": ["./libs/vault/src/components/local-otp/local-otp.ts"],
+      "@bitwarden/vault/local-otp-environment": [
+        "./libs/vault/src/components/local-otp/local-otp-environment.ts"
+      ],
       "@bitwarden/vault-export-core": ["./libs/tools/export-vault-core/src"],
       "@bitwarden/vault-export-ui": ["./libs/tools/export-vault-ui/src"],
       "@bitwarden/web-vault/*": ["./apps/web/src/*"],

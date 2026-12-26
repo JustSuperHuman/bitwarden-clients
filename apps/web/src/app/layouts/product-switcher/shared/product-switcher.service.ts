@@ -139,16 +139,8 @@ export class ProductSwitcherService {
     FeatureFlag.VFO1Foundation,
   );
 
-  shouldShowPremiumUpgradeButton$: Observable<boolean> = this.accountService.activeAccount$.pipe(
-    switchMap((account) => {
-      if (!account) {
-        return of(false);
-      }
-      return this.billingAccountProfileStateService
-        .hasPremiumFromAnySource$(account.id)
-        .pipe(map((hasPremium) => !hasPremium));
-    }),
-  );
+  // JustVault: no premium upgrade button.
+  shouldShowPremiumUpgradeButton$: Observable<boolean> = of(false);
 
   products$: Observable<{
     bento: ProductSwitcherItem[];
@@ -298,9 +290,11 @@ export class ProductSwitcherService {
           bento.push(products.provider);
         }
 
+        // JustVault: the "More from Bitwarden" marketing entries are never shown.
+        void other;
         return {
           bento,
-          other,
+          other: [] as ProductSwitcherItem[],
         };
       },
     ),

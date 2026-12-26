@@ -3,12 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bitwarden</title>
+    <title><%= htmlWebpackPlugin.options.localVault ? "JustVault" : "JustVault" %></title>
     <base href="" />
+    <% if (htmlWebpackPlugin.options.localVault) { %>
+    <script src="../popup/startup-status.js"></script>
+    <% } %>
   </head>
   <body>
     <app-root>
-      <div id="loading"><i class="bwi bwi-spinner bwi-spin bwi-3x" aria-hidden="true"></i></div>
+      <div id="loading" role="status" aria-live="polite">
+        <% if (htmlWebpackPlugin.options.localVault) { %>Starting JustVault…<% } else { %><i
+          class="bwi bwi-spinner bwi-spin bwi-3x"
+          aria-hidden="true"
+        ></i
+        ><% } %>
+      </div>
     </app-root>
   </body>
 </html>

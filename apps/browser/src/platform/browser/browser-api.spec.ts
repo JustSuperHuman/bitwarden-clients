@@ -383,6 +383,15 @@ describe("BrowserApi", () => {
   });
 
   describe("getBackgroundPage", () => {
+    it("returns null when the legacy extension namespace is absent", () => {
+      const extension = chrome.extension;
+      try {
+        (chrome as any).extension = undefined;
+        expect(BrowserApi.getBackgroundPage()).toBeNull();
+      } finally {
+        (chrome as any).extension = extension;
+      }
+    });
     it("returns a null value if the `getBackgroundPage` method is not available", () => {
       chrome.extension.getBackgroundPage = undefined;
 
@@ -425,6 +434,15 @@ describe("BrowserApi", () => {
   });
 
   describe("getExtensionViews", () => {
+    it("returns no views when the legacy extension namespace is absent", () => {
+      const extension = chrome.extension;
+      try {
+        (chrome as any).extension = undefined;
+        expect(BrowserApi.getExtensionViews()).toEqual([]);
+      } finally {
+        (chrome as any).extension = extension;
+      }
+    });
     it("returns an empty array if the `getViews` method is not available", () => {
       chrome.extension.getViews = undefined;
 

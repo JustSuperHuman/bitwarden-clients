@@ -2188,7 +2188,12 @@ const safeProviders: SafeProvider[] = [
   safeProvider({
     provide: CipherArchiveService,
     useClass: DefaultCipherArchiveService,
-    deps: [CipherServiceAbstraction, ApiServiceAbstraction, BillingAccountProfileStateService],
+    deps: [
+      CipherServiceAbstraction,
+      ApiServiceAbstraction,
+      BillingAccountProfileStateService,
+      EnvironmentService,
+    ],
   }),
   safeProvider({
     provide: RotateableKeySetService,

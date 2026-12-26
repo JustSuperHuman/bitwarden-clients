@@ -53,6 +53,7 @@ describe("VaultFilterComponent", () => {
   let cipherService: MockProxy<CipherService>;
   let restrictedSubject: BehaviorSubject<RestrictedCipherType[]>;
   let policyService: MockProxy<PolicyService>;
+  let cipherArchiveService: MockProxy<CipherArchiveService>;
   let vfo1Enabled: jest.Mock<boolean, []>;
 
   beforeEach(async () => {
@@ -90,6 +91,7 @@ describe("VaultFilterComponent", () => {
 
     cipherService = mock<CipherService>();
     cipherService.cipherListViewsWithPartials$.mockReturnValue(of([]));
+    cipherArchiveService = mock<CipherArchiveService>();
 
     restrictedSubject = new BehaviorSubject<RestrictedCipherType[]>([]);
 
@@ -112,7 +114,7 @@ describe("VaultFilterComponent", () => {
           useValue: { restricted$: restrictedSubject.asObservable() },
         },
         { provide: CipherService, useValue: cipherService },
-        { provide: CipherArchiveService, useValue: mock<CipherArchiveService>() },
+        { provide: CipherArchiveService, useValue: cipherArchiveService },
         { provide: PremiumUpgradePromptService, useValue: mock<PremiumUpgradePromptService>() },
         { provide: OrganizationWarningsService, useValue: mock<OrganizationWarningsService>() },
         { provide: Vfo1TerminologyService, useValue: { enabled: vfo1Enabled } },
@@ -284,6 +286,39 @@ describe("VaultFilterComponent", () => {
 
         expect(ids).not.toContain("card");
       });
+    });
+  });
+
+  describe("addArchiveFilter", () => {
+    it("opens an empty archive without an upgrade prompt when archiving is included", async () => {
+      cipherArchiveService.archivedCiphers$.mockReturnValue(of([]));
+      cipherArchiveService.userCanArchive$.mockReturnValue(of(true));
+
+      const section = await component["addArchiveFilter"](USER_ID);
+
+      expect(section.premiumOptions?.blockFilterAction).toBeUndefined();
+      expect(section.premiumOptions?.showBadgeForNonPremium).toBeUndefined();
+    });
+
+    it("retains the upgrade prompt when the account cannot archive", async () => {
+      cipherArchiveService.archivedCiphers$.mockReturnValue(of([]));
+      cipherArchiveService.userCanArchive$.mockReturnValue(of(false));
+
+      const section = await component["addArchiveFilter"](USER_ID);
+
+      expect(section.premiumOptions?.blockFilterAction).toEqual(expect.any(Function));
+      expect(section.premiumOptions?.showBadgeForNonPremium).toBe(true);
+    });
+
+    it("keeps existing archived items accessible after archive access ends", async () => {
+      cipherArchiveService.archivedCiphers$.mockReturnValue(
+        of([cipherStub({ type: CipherType.Login })]),
+      );
+      cipherArchiveService.userCanArchive$.mockReturnValue(of(false));
+
+      const section = await component["addArchiveFilter"](USER_ID);
+
+      expect(section.premiumOptions?.blockFilterAction).toBeUndefined();
     });
   });
 

@@ -484,6 +484,7 @@ const safeProviders: SafeProvider[] = [
       MessageListener,
       AnimationControlService,
       AutofillLifecycleService,
+      EnvironmentService,
     ],
   }),
   safeProvider({
@@ -872,7 +873,7 @@ const safeProviders: SafeProvider[] = [
   safeProvider({
     provide: CipherArchiveService,
     useClass: DefaultCipherArchiveService,
-    deps: [CipherService, ApiService, BillingAccountProfileStateService],
+    deps: [CipherService, ApiService, BillingAccountProfileStateService, EnvironmentService],
   }),
   safeProvider({
     provide: NewDeviceVerificationComponentService,

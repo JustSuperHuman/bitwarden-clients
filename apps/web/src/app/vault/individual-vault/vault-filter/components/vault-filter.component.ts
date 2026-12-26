@@ -403,16 +403,16 @@ export class VaultFilterComponent implements OnInit, OnDestroy {
   }
 
   protected async addArchiveFilter(userId: UserId): Promise<VaultFilterSection> {
-    const [hasArchivedCiphers, userHasPremium] = await firstValueFrom(
+    const [hasArchivedCiphers, userCanArchive] = await firstValueFrom(
       combineLatest([
         this.cipherArchiveService
           .archivedCiphers$(userId)
           .pipe(map((archivedCiphers) => archivedCiphers.length > 0)),
-        this.cipherArchiveService.userHasPremium$(userId),
+        this.cipherArchiveService.userCanArchive$(userId),
       ]),
     );
 
-    const promptForPremiumOnFilter = !userHasPremium && !hasArchivedCiphers;
+    const promptForPremiumOnFilter = !userCanArchive && !hasArchivedCiphers;
 
     const archiveFilterSection: VaultFilterSection = {
       data$: this.vaultFilterService.buildTypeTree(
@@ -437,7 +437,7 @@ export class VaultFilterComponent implements OnInit, OnDestroy {
       },
       action: this.applyTypeFilter as (filterNode: TreeNode<VaultFilterType>) => Promise<void>,
       premiumOptions: {
-        showBadgeForNonPremium: true,
+        showBadgeForNonPremium: userCanArchive ? undefined : true,
         blockFilterAction: promptForPremiumOnFilter
           ? async () => await this.premiumUpgradePromptService.promptForPremium()
           : undefined,

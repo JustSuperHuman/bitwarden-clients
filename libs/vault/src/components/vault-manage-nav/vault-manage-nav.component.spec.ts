@@ -166,13 +166,13 @@ describe("VaultManageNavComponent", () => {
       expect(premiumUpgradePromptService.promptForPremium).not.toHaveBeenCalled();
     });
 
-    it("badges Archive for a non-premium user", () => {
+    it("never badges Archive with an upgrade chip (JustVault)", () => {
       expect(fixture.nativeElement.querySelector("button[bit-chip-action]")).toBeNull();
 
       canArchive$.next(false);
       fixture.detectChanges();
 
-      expect(fixture.nativeElement.querySelector("button[bit-chip-action]")).not.toBeNull();
+      expect(fixture.nativeElement.querySelector("button[bit-chip-action]")).toBeNull();
     });
   });
 

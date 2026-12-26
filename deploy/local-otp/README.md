@@ -1,4 +1,4 @@
-# Self-hosted web vault with local verification codes
+# JustVault web vault (self-hosted Bitwarden fork)
 
 Based on upstream `web-v2026.10.1` (`91214c3b978edb5496a32a946451960fe7d44531`).
 
@@ -10,8 +10,15 @@ The generator supports Base32 keys and `otpauth://totp` URIs, SHA-1/SHA-256/SHA-
 5–10 digits, and configured time periods. It respects the item's password-view permission
 and stops when the view is destroyed or permission is revoked.
 
-This addition is limited to the self-hosted web client. It does not change server account
-entitlements, the upstream generator, login two-step authentication, or other clients.
+Archiving is included for accounts whose web vault, API, and identity URLs all belong
+to the server named in `deploy/justvault/deployment.local.json`. The clients use the
+server's existing archive/unarchive endpoints and archive dates, retaining encrypted
+records, synchronization, normal filtering, and password reprompts. The web Archive
+view uses archive access rather than subscription status when opening an empty archive.
+
+These additions do not change server account entitlements, the upstream generator,
+or login two-step authentication. The JustVault browser build shares the same
+deployment scope and archiving capability.
 
 ## Build and check
 
@@ -32,7 +39,7 @@ compiled `apps/web/build` directory as `build/`:
 
 ```sh
 docker build -f deploy/local-otp/Dockerfile --build-arg SOURCE_REVISION="$(git rev-parse HEAD)" \
-  -t justsuperhuman/bitwarden-web:2026.10.1-otp.1 CONTEXT
+  -t justsuperhuman/bitwarden-web:2026.10.1-justvault.1 CONTEXT
 ```
 
 For the standard self-hosted deployment, set the `web` service's image in

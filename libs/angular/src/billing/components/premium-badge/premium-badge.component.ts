@@ -1,38 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
-import { BitIconButtonComponent, ChipActionComponent } from "@bitwarden/components";
-import { I18nPipe } from "@bitwarden/ui-common";
-
-import { NotPremiumDirective } from "../../directives/not-premium.directive";
 
 @Component({
   selector: "app-premium-badge",
-  template: `
-    @if (iconOnly()) {
-      <button
-        type="button"
-        buttonType="side-nav"
-        size="xsmall"
-        *appNotPremium
-        bitIconButton="bwi-premium"
-        [label]="'upgradeToPremium' | i18n"
-        (click)="promptForPremium($event)"
-      ></button>
-    } @else {
-      <button
-        type="button"
-        *appNotPremium
-        bit-chip-action
-        startIcon="bwi-premium"
-        [variant]="'accent-primary'"
-        (click)="promptForPremium($event)"
-        [label]="'upgrade' | i18n"
-      ></button>
-    }
-  `,
+  // JustVault: no premium tier on this deployment, so the upgrade badge never renders.
+  template: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [I18nPipe, BitIconButtonComponent, ChipActionComponent, NotPremiumDirective],
+  imports: [],
 })
 export class PremiumBadgeComponent {
   readonly organizationId = input<string>();
