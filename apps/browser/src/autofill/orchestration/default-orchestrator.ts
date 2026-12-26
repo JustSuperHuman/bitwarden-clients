@@ -1,6 +1,7 @@
 import {
   concatMap,
   debounceTime,
+  distinctUntilChanged,
   filter,
   firstValueFrom,
   groupBy,
@@ -14,6 +15,8 @@ import {
 } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { getOptionalUserId } from "@bitwarden/common/auth/services/account.service";
 import { AutofillSettingsServiceAbstraction } from "@bitwarden/common/autofill/services/autofill-settings.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
@@ -23,6 +26,7 @@ import { UserId } from "@bitwarden/common/types/guid";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { CipherRepromptType } from "@bitwarden/common/vault/enums/cipher-reprompt-type";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
+import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 
 import { BrowserApi } from "../../platform/browser/browser-api";
 import { AutofillOutcome } from "../enums/autofill-outcome.enum";
@@ -35,10 +39,11 @@ import {
   AutofillService,
   PageDetail,
 } from "../services/abstractions/autofill.service";
-import { FillCipherPolicy } from "../services/abstractions/fill-cipher-policy";
+import { CipherUse, FillCipherPolicy } from "../services/abstractions/fill-cipher-policy";
 import { AutofillTriageResponse } from "../types/autofill-triage";
 
 import { AutofillOrchestrator } from "./abstractions";
+import { isLocalOtpField, LocalOtpContinuation } from "./local-otp-continuation";
 import type { FillResult } from "./types";
 import { AUTOFILL_ABSENT, AUTOFILL_DENIED, shouldAutoCopyTotp } from "./utils";
 
@@ -146,6 +151,7 @@ type CommitOverrides = { [requireActiveTab]?: boolean };
 export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
   /** Serialized-core input; public methods and the page-load subscription feed it. */
   private readonly fillRequest$ = new Subject<FillRequest>();
+  private readonly otpContinuation = new LocalOtpContinuation(() => this.now());
 
   constructor(
     private lifecycleService: AutofillLifecycleService,
@@ -158,9 +164,17 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     private fillCipherPolicy: FillCipherPolicy,
     /** Injected wall-clock source (epoch ms), overridable so time-dependent selection is testable. */
     private now: () => number = () => Date.now(),
+    private authService?: AuthService,
   ) {}
 
   init() {
+    this.accountService.activeAccount$
+      .pipe(getOptionalUserId, distinctUntilChanged())
+      .subscribe(() => this.otpContinuation.clear());
+    this.authService?.activeAccountStatus$
+      .pipe(filter((status) => status !== AuthenticationStatus.Unlocked))
+      .subscribe(() => this.otpContinuation.clear());
+
     // sequence and dispatch fill requests through a common pipe to prevent dispatch
     // calls from interleaving async collections and fills.
     this.fillRequest$
@@ -196,7 +210,10 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     this.lifecycleService.pageTransitionResolved$
       .pipe(
         withLatestFrom(this.autofillSettingsService.autofillOnPageLoad$),
-        filter(([, autofillOnPageLoad]) => autofillOnPageLoad),
+        filter(
+          ([opportunity, autofillOnPageLoad]) =>
+            autofillOnPageLoad || this.otpContinuation.has(opportunity.tabId),
+        ),
         map(([opportunity]) => opportunity),
       )
       .subscribe(({ tab, tabId, frameId, frameUrl }) =>
@@ -350,6 +367,11 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
       const target =
         request.kind === "pageLoad" ? await this.resolveFreshTarget(request) : request.tab;
       if (target == null) {
+        return;
+      }
+
+      if (request.kind === "pageLoad" && this.otpContinuation.has(request.tabId)) {
+        await this.continueLocalOtp(request, target);
         return;
       }
 
@@ -582,8 +604,93 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     const result = await this.autofillService.doAutoFill(options);
     if (result.outcome === AutofillOutcome.Filled) {
       await this.recordActiveAccountActivity();
+      if (
+        requireForeground &&
+        options.allowTotpAutofill &&
+        options.cipher.type === CipherType.Login &&
+        options.cipher.login?.password &&
+        options.cipher.login.totp &&
+        !options.pageDetails.some((pd) => pd.details.fields.some(isLocalOtpField)) &&
+        options.cipher.reprompt === CipherRepromptType.None &&
+        options.cipher.viewPassword === true &&
+        liveTab.id != null &&
+        liveTab.url &&
+        (await this.localOtpMayContinue())
+      ) {
+        const userId = await this.activeUserId();
+        if (userId) {
+          this.otpContinuation.remember(liveTab.id, liveTab.url, userId, options.cipher.id);
+        }
+      }
     }
     return result;
+  }
+
+  /** Continue an explicitly selected login once, on its same-origin OTP step, for two minutes. */
+  private async continueLocalOtp(
+    request: Extract<FillRequest, { kind: "pageLoad" }>,
+    tab: chrome.tabs.Tab,
+  ): Promise<void> {
+    const userId = await this.activeUserId();
+    const cipherId = this.otpContinuation.resolve(request.tabId, tab.url ?? "", userId);
+    if (!cipherId || !userId || !tab.url || !(await this.localOtpMayContinue())) {
+      this.otpContinuation.forget(request.tabId);
+      return;
+    }
+    // Automatic continuation is top-frame only. Keep the live-target and field-origin checks.
+    if (request.frameId != null && request.frameId !== 0) {
+      return;
+    }
+    const pageDetails = (await this.read(tab, 0))
+      .filter((pd) => pd.frameId === 0 && pd.details.url === request.frameUrl)
+      .map((pd) => ({
+        ...pd,
+        details: {
+          ...pd.details,
+          fields: pd.details.fields.filter((field) => !field.value && isLocalOtpField(field)),
+        },
+      }))
+      .filter((pd) => pd.details.fields.length > 0);
+    if (!pageDetails.length) {
+      return;
+    }
+    // Re-resolve through normal URL matching and the unlocked account; never retain a seed.
+    const cipher = (
+      await this.fillCipherPolicy.ciphersForUrl(tab.url, userId, CipherUse.AutomaticFill)
+    ).find((candidate) => candidate.id === cipherId);
+    if (
+      !cipher?.login?.totp ||
+      cipher.viewPassword !== true ||
+      cipher.reprompt !== CipherRepromptType.None ||
+      !(await this.localOtpMayContinue()) ||
+      this.otpContinuation.resolve(request.tabId, tab.url, await this.activeUserId()) !== cipherId
+    ) {
+      this.otpContinuation.forget(request.tabId);
+      return;
+    }
+    const otpOnly = Object.assign(new CipherView(), cipher, {
+      login: Object.assign(new LoginView(), cipher.login, { username: null, password: null }),
+    });
+    // Consume before awaiting the fill: repeated DOM events must not release a second code.
+    this.otpContinuation.forget(request.tabId);
+    await this.commit({
+      tab,
+      cipher: otpOnly,
+      pageDetails,
+      allowTotpAutofill: true,
+      onlyEmptyFields: true,
+      allowUntrustedIframe: false,
+      autoSubmitLogin: false,
+    });
+  }
+
+  private async localOtpMayContinue(): Promise<boolean> {
+    return (
+      !!this.authService &&
+      (await firstValueFrom(this.authService.activeAccountStatus$)) ===
+        AuthenticationStatus.Unlocked &&
+      (await this.autofillService.localOtpEnabled())
+    );
   }
 
   /**

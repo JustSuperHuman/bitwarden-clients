@@ -132,24 +132,12 @@ describe("ProductSwitcherService", () => {
     });
 
     describe("Secret Manager", () => {
-      it("is included in other when there are no organizations with SM", async () => {
+      it("never offers Secrets Manager in other (JustVault hides marketing entries)", async () => {
         initiateService();
 
         const products = await firstValueFrom(service.products$);
 
-        expect(products.other.find((p) => p.name === "Secrets Manager")).toBeDefined();
-      });
-
-      it("overrides the other section name when the VFO1 flag is enabled", async () => {
-        vfo1Enabled = true;
-
-        initiateService();
-
-        const products = await firstValueFrom(service.products$);
-
-        expect(
-          products.other.find((p) => p.name === "Secrets Manager")!.otherProductOverrides!.name,
-        ).toBe("getSecretsManager");
+        expect(products.other).toEqual([]);
       });
 
       it("is included in bento when there is an organization with SM", async () => {
@@ -172,34 +160,12 @@ describe("ProductSwitcherService", () => {
     });
 
     describe("Admin/Organizations", () => {
-      it("includes Organizations with the internal route in other when there are organizations on cloud", async () => {
+      it("never offers Organizations in other (JustVault hides marketing entries)", async () => {
         initiateService();
 
         const products = await firstValueFrom(service.products$);
 
-        const organizations = products.other.find((p) => p.name === "Organizations");
-        expect(organizations).toBeDefined();
-        expect(organizations!.marketingRoute!.route).toBe("/create-organization");
-        expect(organizations!.marketingRoute!.external).toBe(false);
-
-        expect(products.other.find((p) => p.name === "Organizations")).toBeDefined();
-        expect(products.bento.find((p) => p.name === "Admin Console")).toBeUndefined();
-      });
-
-      it("includes Organizations with the external route in other when there are organizations on Self-Host", async () => {
-        platformUtilsService.isSelfHost.mockReturnValue(true);
-        initiateService();
-
-        const products = await firstValueFrom(service.products$);
-
-        const organizations = products.other.find((p) => p.name === "Organizations");
-        expect(organizations).toBeDefined();
-        expect(organizations!.marketingRoute!.route).toBe(
-          "https://bitwarden.com/products/business/",
-        );
-        expect(organizations!.marketingRoute!.external).toBe(true);
-
-        expect(products.other.find((p) => p.name === "Organizations")).toBeDefined();
+        expect(products.other).toEqual([]);
         expect(products.bento.find((p) => p.name === "Admin Console")).toBeUndefined();
       });
 
@@ -272,18 +238,6 @@ describe("ProductSwitcherService", () => {
       const products = await firstValueFrom(service.products$);
 
       const { isActive } = products.bento.find((p) => p.name === "Password Manager")!;
-
-      expect(isActive).toBe(true);
-    });
-
-    it("marks Secret Manager as active", async () => {
-      router.url = "/sm/";
-
-      initiateService();
-
-      const products = await firstValueFrom(service.products$);
-
-      const { isActive } = products.other.find((p) => p.name === "Secrets Manager")!;
 
       expect(isActive).toBe(true);
     });
@@ -380,30 +334,14 @@ describe("ProductSwitcherService", () => {
       expect(shouldShow).toBe(false);
     });
 
-    it("returns true when account exists and user has no premium", async () => {
+    it("returns false even when the user has no premium (JustVault)", async () => {
       billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(false));
 
       initiateService();
 
       const shouldShow = await firstValueFrom(service.shouldShowPremiumUpgradeButton$);
 
-      expect(shouldShow).toBe(true);
-      expect(billingAccountProfileStateService.hasPremiumFromAnySource$).toHaveBeenCalledWith(
-        userId,
-      );
-    });
-
-    it("returns false when account exists but user has premium", async () => {
-      billingAccountProfileStateService.hasPremiumFromAnySource$.mockReturnValue(of(true));
-
-      initiateService();
-
-      const shouldShow = await firstValueFrom(service.shouldShowPremiumUpgradeButton$);
-
       expect(shouldShow).toBe(false);
-      expect(billingAccountProfileStateService.hasPremiumFromAnySource$).toHaveBeenCalledWith(
-        userId,
-      );
     });
   });
 });

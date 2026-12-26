@@ -65,7 +65,7 @@ const actionButtonStyles = ({
   align-items: center;
   justify-content: center;
   border: 1px solid transparent;
-  border-radius: ${border.radius.full};
+  border-radius: ${border.radius.large};
   padding: ${spacing["1"]} ${spacing["3"]};
   width: ${fullWidth ? "100%" : "auto"};
   overflow: hidden;

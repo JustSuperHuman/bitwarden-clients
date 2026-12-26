@@ -198,7 +198,7 @@ describe("FamiliesForEnterpriseSetupComponent", () => {
       expect(nav.querySelector("a .bwi-cog")).not.toBeNull();
       expect(nav.textContent).toContain("Settings");
       expect(nav.textContent).toContain("Accept Sponsored Families Plan");
-      expect(text()).not.toContain("Accept Free Bitwarden Families");
+      expect(text()).not.toContain("Accept Free JustVault Families");
     });
 
     it("renders the legacy bare h1 and no header when the VFO1 flag is off", async () => {
@@ -208,7 +208,7 @@ describe("FamiliesForEnterpriseSetupComponent", () => {
 
       const h1 = fixture.nativeElement.querySelector("h1");
       expect(h1).not.toBeNull();
-      expect(h1.textContent.trim()).toBe("Accept Free Bitwarden Families");
+      expect(h1.textContent.trim()).toBe("Accept Free JustVault Families");
     });
 
     // The flag signal starts false and flips once server config arrives.
@@ -235,7 +235,7 @@ describe("FamiliesForEnterpriseSetupComponent", () => {
       await setup(true, { sponsoringOrganizationName: "Acme corporation" });
 
       expect(text()).toContain(
-        "Acme corporation has sponsored a free Bitwarden Families plan for you!",
+        "Acme corporation has sponsored a free JustVault Families plan for you!",
       );
     });
 
@@ -244,7 +244,7 @@ describe("FamiliesForEnterpriseSetupComponent", () => {
 
       const paragraph = fixture.nativeElement.querySelector("p").textContent.trim();
       expect(paragraph).toBe(
-        "You've been sponsored a free Bitwarden Families plan! You can apply your complimentary plan to an existing family vault or create a new one.",
+        "You've been sponsored a free JustVault Families plan! You can apply your complimentary plan to an existing family vault or create a new one.",
       );
     });
 

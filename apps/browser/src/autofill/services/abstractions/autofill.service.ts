@@ -80,6 +80,8 @@ export const COLLECT_PAGE_DETAILS_RESPONSE_COMMAND =
   );
 
 export abstract class AutofillService {
+  /** Whether this deployment supports the independently implemented local authenticator. */
+  localOtpEnabled!: () => Promise<boolean>;
   enableInlineMenuAnimation$!: Observable<boolean>;
   enableNotificationAnimation$!: Observable<boolean>;
   /** Non-null asserted. */

@@ -51,6 +51,9 @@ export class BrowserEnvironmentService extends DefaultEnvironmentService {
   }
 
   getManagedEnvironment(): Promise<GroupPolicyEnvironment> {
+    if (process.env.LOCAL_OTP_VAULT) {
+      return Promise.resolve({ base: process.env.LOCAL_OTP_VAULT });
+    }
     return devFlagEnabled("managedEnvironment")
       ? new Promise((resolve) => resolve(devFlagValue("managedEnvironment")))
       : new Promise((resolve, reject) => {

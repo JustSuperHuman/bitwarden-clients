@@ -2,6 +2,8 @@ import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, defer, filter, map, of, Subject, throwError } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
+import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { AutofillSettingsServiceAbstraction } from "@bitwarden/common/autofill/services/autofill-settings.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
@@ -42,6 +44,8 @@ describe("DefaultAutofillOrchestrator", () => {
   let cipherService: MockProxy<CipherService>;
   let autofillSettingsService: MockProxy<AutofillSettingsServiceAbstraction>;
   let accountService: MockProxy<AccountService>;
+  let authService: MockProxy<AuthService>;
+  let authStatus$: BehaviorSubject<AuthenticationStatus>;
   let platformUtilsService: MockProxy<PlatformUtilsService>;
   let updateOverlayCiphers: jest.Mock<Promise<void>, []>;
   let fillCipherPolicy: DefaultFillCipherPolicy;
@@ -130,6 +134,7 @@ describe("DefaultAutofillOrchestrator", () => {
       logService,
       fillCipherPolicy,
       now,
+      authService,
     );
 
   beforeEach(() => {
@@ -183,6 +188,9 @@ describe("DefaultAutofillOrchestrator", () => {
     autofillSettingsService.autofillOnPageLoad$ = autofillOnPageLoad$;
 
     accountService = mock<AccountService>();
+    authStatus$ = new BehaviorSubject(AuthenticationStatus.Unlocked);
+    authService = mock<AuthService>();
+    authService.activeAccountStatus$ = authStatus$;
     (accountService as any).activeAccount$ = new BehaviorSubject({ id: "user-1" });
 
     platformUtilsService = mock<PlatformUtilsService>();
@@ -198,6 +206,107 @@ describe("DefaultAutofillOrchestrator", () => {
   // `logService` is a module-level mock reused across tests; clear it (and the
   // per-test spies) so counts and call history don't bleed between cases.
   afterEach(() => jest.clearAllMocks());
+
+  describe("local OTP continuation", () => {
+    const chosen = () =>
+      makeCipher(CipherType.Login, {
+        viewPassword: true,
+        login: {
+          username: "dummy-user",
+          password: "dummy-password",
+          totp: "test-seed",
+        } as CipherView["login"],
+      });
+
+    async function startLogin() {
+      const pd = pageDetail(1, 0);
+      const cipher = chosen();
+      autofillService.localOtpEnabled.mockResolvedValue(true);
+      autofillService.doAutoFill.mockResolvedValue({ outcome: AutofillOutcome.Filled });
+      await autofillOrchestrator.fillCipher({
+        tab: pd.tab,
+        cipher,
+        pageDetails: [pd],
+        allowTotpAutofill: true,
+      });
+      autofillService.doAutoFill.mockClear();
+      autofillOnPageLoad$.next(false);
+      const otpPage = {
+        ...pd,
+        details: {
+          ...pd.details,
+          fields: [
+            createAutofillFieldMock({
+              type: "text",
+              autoCompleteType: "one-time-code",
+              viewable: true,
+              value: "",
+            }),
+          ],
+        },
+      };
+      autofillService.collectPageDetailsFromTab$.mockReturnValue(of([otpPage]));
+      cipherService.getAllDecryptedForUrl.mockResolvedValue([cipher]);
+      return otpPage;
+    }
+
+    it("fills only the selected login's OTP once with page-load autofill off", async () => {
+      const pd = await startLogin();
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).toHaveBeenCalledTimes(1);
+      const options = autofillService.doAutoFill.mock.calls[0][0];
+      expect(options.cipher.id).toBe("c1");
+      expect(options.cipher.login.username).toBeNull();
+      expect(options.cipher.login.password).toBeNull();
+      expect(options.cipher.login.totp).toBe("test-seed");
+      expect(options.autoSubmitLogin).toBe(false);
+      expect(platformUtilsService.copyToClipboard).not.toHaveBeenCalled();
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not fill a login that no longer matches the page", async () => {
+      const pd = await startLogin();
+      cipherService.getAllDecryptedForUrl.mockResolvedValue([]);
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).not.toHaveBeenCalled();
+    });
+
+    it("does not fill hidden fields or recovery codes", async () => {
+      const pd = await startLogin();
+      pd.details.fields[0].viewable = false;
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).not.toHaveBeenCalled();
+      pd.details.fields[0].viewable = true;
+      pd.details.fields[0].htmlName = "recovery-code";
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).not.toHaveBeenCalled();
+    });
+
+    it("cancels after logout even when the same account signs back in", async () => {
+      const pd = await startLogin();
+      const account$ = accountService.activeAccount$ as BehaviorSubject<unknown>;
+      account$.next(null);
+      account$.next({ id: "user-1" });
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).not.toHaveBeenCalled();
+    });
+
+    it("cancels when the vault locks, including after unlocking again", async () => {
+      const pd = await startLogin();
+      authStatus$.next(AuthenticationStatus.Locked);
+      authStatus$.next(AuthenticationStatus.Unlocked);
+      emitPageTransition(pd);
+      await flushPromises();
+      expect(autofillService.doAutoFill).not.toHaveBeenCalled();
+    });
+  });
 
   describe("page-load fills", () => {
     it("properly sequences target resolution, validation, data collection, activity reporting, autofill operations, and UI updates", async () => {

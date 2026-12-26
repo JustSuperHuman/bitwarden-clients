@@ -47,7 +47,7 @@ export class VaultManageNavComponent {
     { initialValue: true },
   );
 
-  protected readonly showArchivePremiumBadge = computed(() => !this.userCanArchive());
+  protected readonly showArchivePremiumBadge = computed(() => false); // JustVault: no premium upgrade badge
 
   /**
    * Archive is a button rather than a link (see {@link selectArchive}), so it gets no

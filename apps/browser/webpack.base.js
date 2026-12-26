@@ -6,6 +6,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const { AngularWebpackPlugin } = require("@ngtools/webpack");
 const TerserPlugin = require("terser-webpack-plugin");
 const { TsconfigPathsPlugin } = require("tsconfig-paths-webpack-plugin");
+const { justVaultOrigin } = require("../../deploy/justvault/deployment");
 const configurator = require("./config/config");
 const manifest = require("./webpack/manifest");
 const AngularCheckPlugin = require("./webpack/angular-check");
@@ -135,6 +136,7 @@ module.exports.buildConfig = function buildConfig(params) {
     new webpack.DefinePlugin({
       "process.env": {
         ENV: JSON.stringify(ENV),
+        LOCAL_OTP_VAULT: JSON.stringify(justVaultOrigin()),
         BW_INCLUDE_CONTENT_SCRIPT_MEASUREMENTS: JSON.stringify(
           process.env.BW_INCLUDE_CONTENT_SCRIPT_MEASUREMENTS === "true",
         ),
@@ -172,6 +174,7 @@ module.exports.buildConfig = function buildConfig(params) {
       filename: "popup/index.html",
       chunks: ["popup/polyfills", "popup/vendor-angular", "popup/vendor", "popup/main"],
       browser: browser,
+      localVault: justVaultOrigin(),
     }),
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, "src/autofill/notification/bar.html"),

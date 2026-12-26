@@ -30,7 +30,6 @@ import { PremiumSubscriptionRoutingService } from "@bitwarden/web-vault/app/bill
 import { BulkDeleteDialogWebAdapter } from "@bitwarden/web-vault/app/vault/individual-vault/bulk-action-dialogs/bulk-delete-dialog-web.adapter";
 import { CollectionWebDialogAdapter } from "@bitwarden/web-vault/app/vault/individual-vault/shared-folders/collection-web-dialog.adapter";
 
-import { BillingFreeFamiliesNavItemComponent } from "../billing/shared/billing-free-families-nav-item.component";
 import { PamUserNavSlotComponent } from "../pam/user-nav-slot/pam-user-nav-slot.component";
 
 import { WebLayoutModule } from "./web-layout.module";
@@ -48,7 +47,6 @@ import { WebLayoutModule } from "./web-layout.module";
     SvgModule,
     VaultManageNavComponent,
     VaultNavSectionComponent,
-    BillingFreeFamiliesNavItemComponent,
     PamUserNavSlotComponent,
     PopoverModule,
     CoachmarkComponent,

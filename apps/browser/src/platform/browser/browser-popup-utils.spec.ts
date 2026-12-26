@@ -149,6 +149,19 @@ describe("BrowserPopupUtils", () => {
   });
 
   describe("backgroundInitializationRequired", () => {
+    it("does not query legacy background pages for Manifest V3", () => {
+      const manifestVersion = jest.spyOn(BrowserApi, "isManifestVersion").mockReturnValue(true);
+      const backgroundPage = jest.spyOn(BrowserApi, "getBackgroundPage").mockImplementation(() => {
+        throw new Error("Background pages are unavailable");
+      });
+      try {
+        expect(BrowserPopupUtils.backgroundInitializationRequired()).toBe(true);
+        expect(backgroundPage).not.toHaveBeenCalled();
+      } finally {
+        manifestVersion.mockRestore();
+        backgroundPage.mockRestore();
+      }
+    });
     it("return true if the background page is a null value", () => {
       jest.spyOn(BrowserApi, "getBackgroundPage").mockReturnValue(null);
 

@@ -1,6 +1,8 @@
 import { AutofillerCommand, AutofillMessageCommand } from "../enums/autofill-message.enums";
 import { setupExtensionDisconnectAction } from "../utils";
 
+import { LocalOtpTransition } from "./local-otp-transition";
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", loadAutofiller);
 } else {
@@ -10,6 +12,7 @@ if (document.readyState === "loading") {
 function loadAutofiller() {
   let pageHref: null | string = null;
   let filledThisHref = false;
+  const localOtpTransition = new LocalOtpTransition(document);
   let delayFillTimeout: number;
   let doFillInterval: number | NodeJS.Timeout;
   const handleExtensionDisconnect = () => {
@@ -19,6 +22,7 @@ function loadAutofiller() {
   const handleExtensionMessage = (message: any) => {
     if (message.command === "fillForm" && pageHref === message.url) {
       filledThisHref = true;
+      localOtpTransition.arm();
       return;
     }
     if (message.command === AutofillerCommand.disable) {
@@ -35,7 +39,7 @@ function loadAutofiller() {
   }
 
   function doFillIfNeeded(force = false) {
-    if (force || pageHref !== window.location.href) {
+    if (force || pageHref !== window.location.href || localOtpTransition.detect()) {
       if (!force) {
         // Some websites are slow and rendering all page content. Try to fill again later
         // if we haven't already.

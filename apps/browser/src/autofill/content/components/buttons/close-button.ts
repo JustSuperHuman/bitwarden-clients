@@ -39,7 +39,7 @@ const closeButtonStyles = (theme: Theme) => css`
   }
 
   > svg {
-    width: 20px;
+    width: 16px;
     height: 20px;
     vertical-align: middle;
   }

@@ -21,7 +21,7 @@
     "message": "Alle kritieke applicaties"
   },
   "appLogoLabel": {
-    "message": "Bitwarden-logo"
+    "message": "JustVault-logo"
   },
   "criticalApplications": {
     "message": "Belangrijke applicaties"
@@ -236,7 +236,7 @@
     "message": "Zicht houden op verbeteringen in je team"
   },
   "membersAreAutomaticallyNotified": {
-    "message": "Leden worden automatisch op de hoogte gebracht van risico-wachtwoorden in hun Bitwarden-extensie. Geen najagen meer nodig."
+    "message": "Leden worden automatisch op de hoogte gebracht van risico-wachtwoorden in hun JustVault-extensie. Geen najagen meer nodig."
   },
   "importYourOrgDataToGetStarted": {
     "message": "Importeer je organisatie-gegevens om te beginnen"
@@ -399,7 +399,7 @@
     }
   },
   "membersWillReceiveSecurityTask": {
-    "message": "Leden van jew organisatie krijgen een taak om kwetsbare wachtwoorden te wijzigen. Ze ontvangen een melding binnen hun Bitwarden-browserextensie."
+    "message": "Leden van jew organisatie krijgen een taak om kwetsbare wachtwoorden te wijzigen. Ze ontvangen een melding binnen hun JustVault-browserextensie."
   },
   "membersAtRiskCount": {
     "message": "$COUNT$ leden lopen risico",
@@ -849,10 +849,10 @@
     "message": "Maak tweestapsaanmelding naadloos"
   },
   "totpHelper": {
-    "message": "Bitwarden kan tweestapsaanmeldingscodes opslaan en invullen. Kopieer en plak de sleutel in dit veld."
+    "message": "JustVault kan tweestapsaanmeldingscodes opslaan en invullen. Kopieer en plak de sleutel in dit veld."
   },
   "totpHelperWithCapture": {
-    "message": "Bitwarden kan tweestapsaanmeldingscodes opslaan en invullen. Selecteer het camerapictogram om een schermafbeelding van de QR-code van deze website te maken of kopieer en plak de sleutel in dit veld."
+    "message": "JustVault kan tweestapsaanmeldingscodes opslaan en invullen. Selecteer het camerapictogram om een schermafbeelding van de QR-code van deze website te maken of kopieer en plak de sleutel in dit veld."
   },
   "totpCapture": {
     "message": "Scan de authenticatie-QR-code van de huidige webpagina"
@@ -2283,7 +2283,7 @@
     "message": "Inloggen met apparaat"
   },
   "loginWithDeviceEnabledNote": {
-    "message": "Je moet Inloggen met apparaat instellen in de instellingen van de Bitwarden-app. Behoefte aan een andere mogelijkheid?"
+    "message": "Je moet Inloggen met apparaat instellen in de instellingen van de JustVault-app. Behoefte aan een andere mogelijkheid?"
   },
   "needAnotherOptionV1": {
     "message": "Nog een optie nodig?"
@@ -2400,7 +2400,7 @@
     "message": "Account aanmaken"
   },
   "newToBitwarden": {
-    "message": "Nieuw bij Bitwarden?"
+    "message": "Nieuw bij JustVault?"
   },
   "setAStrongPassword": {
     "message": "Sterk wachtwoord instellen"
@@ -2418,7 +2418,7 @@
     "message": "Inloggen"
   },
   "loginPageEmailEntryScreenTitle": {
-    "message": "Inloggen op Bitwarden"
+    "message": "Inloggen op JustVault"
   },
   "enterTheCodeSentToYourEmail": {
     "message": "Voer de code in die naar je e-mailadres is verstuurd"
@@ -2448,7 +2448,7 @@
     "message": "Wat is een apparaat?"
   },
   "aDeviceIs": {
-    "message": "Een apparaat is een unieke installatie van de Bitwarden-app waar je bent ingelogd. Het opnieuw installeren, verwijderen van app-gegevens of het wissen van uw cookies kan zorgen voor het meerdere keren weergeven van dat apparaat."
+    "message": "Een apparaat is een unieke installatie van de JustVault-app waar je bent ingelogd. Het opnieuw installeren, verwijderen van app-gegevens of het wissen van uw cookies kan zorgen voor het meerdere keren weergeven van dat apparaat."
   },
   "logInInitiated": {
     "message": "Inloggen gestart"
@@ -2804,7 +2804,7 @@
     "message": "Er is een bericht naar je apparaat verstuurd."
   },
   "notificationSentDevicePart1": {
-    "message": "Ontgrendel Bitwarden op je apparaat of op de "
+    "message": "Ontgrendel JustVault op je apparaat of op de "
   },
   "accessAttemptBy": {
     "message": "Inlogpoging door $EMAIL$",
@@ -2828,7 +2828,7 @@
     "message": "Zorg ervoor dat de vingerafdrukzin overeenkomt met de onderstaande voor je deze goedkeurt."
   },
   "notificationSentDeviceComplete": {
-    "message": "Ontgrendel Bitwarden op je apparaat. Zorg ervoor dat de vingerafdrukzin overeenkomt met de onderstaande voor je deze goedkeurt."
+    "message": "Ontgrendel JustVault op je apparaat. Zorg ervoor dat de vingerafdrukzin overeenkomt met de onderstaande voor je deze goedkeurt."
   },
   "aNotificationWasSentToYourDevice": {
     "message": "Er is een melding naar je apparaat verzonden"
@@ -2889,7 +2889,7 @@
     "message": "Authenticatie-app"
   },
   "authenticatorAppDescV2": {
-    "message": "Door een authenticatie-app zoals Bitwarden Authenticator gegenereerde code invoeren.",
+    "message": "Door een authenticatie-app zoals JustVault Authenticator gegenereerde code invoeren.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -3042,7 +3042,7 @@
     "message": "Deze export versleutelt je gegevens met de encryptiesleutel van je account. Als je je encryptiesleutel verandert moet je opnieuw exporteren, omdat je deze export dan niet meer kunt ontcijferen."
   },
   "encExportAccountWarningDesc": {
-    "message": "Encryptiesleutels zijn uniek voor elk Bitwarden-gebruikersaccount, je kun kunt een versleutelde niet in een ander account importeren."
+    "message": "Encryptiesleutels zijn uniek voor elk JustVault-gebruikersaccount, je kun kunt een versleutelde niet in een ander account importeren."
   },
   "exportNoun": {
     "message": "Exporteren",
@@ -3131,7 +3131,7 @@
     "message": "This KeePass database is too large to import."
   },
   "accountRestrictedOptionDescription": {
-    "message": "Gebruik de encryptiesleutel van je account, afgeleid van je gebruikersnaam en hoodfwachtwoord, om de export te versleutelen en importeren te beperken tot het huidige Bitwarden-account."
+    "message": "Gebruik de encryptiesleutel van je account, afgeleid van je gebruikersnaam en hoodfwachtwoord, om de export te versleutelen en importeren te beperken tot het huidige JustVault-account."
   },
   "passwordProtectedOptionDescription": {
     "message": "Maak een door de gebruiker gegenereerd wachtwoord aan om de export te beschermen. Gebruik dit om een export te maken die je in andere accounts kunt gebruiken."
@@ -3317,7 +3317,7 @@
     "message": "Verzoek in behandeling"
   },
   "logBackInOthersToo": {
-    "message": "Svp opnieuw inloggen. Als je andere Bitwarden-applicaties gebruikt, dan moet je daar ook uit- en inloggen."
+    "message": "Svp opnieuw inloggen. Als je andere JustVault-applicaties gebruikt, dan moet je daar ook uit- en inloggen."
   },
   "changeMasterPassword": {
     "message": "Hoofdwachtwoord wijzigen"
@@ -3350,7 +3350,7 @@
     }
   },
   "kdfIterationsWarning": {
-    "message": "Je KDF-iteraties te hoog instellen leidt tot een vertraging bij het inloggen (en ontgrendelen) van Bitwarden op apparaten met langzamere processoren. We raden aan de waarde in stappen van $INCREMENT$ te verhogen en steeds al je apparaten te testen.",
+    "message": "Je KDF-iteraties te hoog instellen leidt tot een vertraging bij het inloggen (en ontgrendelen) van JustVault op apparaten met langzamere processoren. We raden aan de waarde in stappen van $INCREMENT$ te verhogen en steeds al je apparaten te testen.",
     "placeholders": {
       "increment": {
         "content": "$1",
@@ -3363,7 +3363,7 @@
     "description": "Memory refers to computer memory (RAM). MB is short for megabytes."
   },
   "argon2Warning": {
-    "message": "Je KDF-iteraties, geheugen en parallellisatie te hoog instellen kan leiden tot slechte prestaties bij het inloggen (en ontgrendelen) van Bitwarden op langzamere of oudere apparaten. We adviseren je deze waarden individueel in kleine stappen op te hogen en vervolgens al je apparaten te testen."
+    "message": "Je KDF-iteraties, geheugen en parallellisatie te hoog instellen kan leiden tot slechte prestaties bij het inloggen (en ontgrendelen) van JustVault op langzamere of oudere apparaten. We adviseren je deze waarden individueel in kleine stappen op te hogen en vervolgens al je apparaten te testen."
   },
   "kdfParallelism": {
     "message": "KDF-parallellisatie"
@@ -3396,10 +3396,10 @@
     "message": "Inlogbescherming nieuwe apparaten inschakelen"
   },
   "turnOffNewDeviceLoginProtectionModalDesc": {
-    "message": "Ga hieronder verder voor het uitschakelen van de verificatie e-mails die Bitwarden stuurt wanneer je inlogt vanaf een nieuw apparaat."
+    "message": "Ga hieronder verder voor het uitschakelen van de verificatie e-mails die JustVault stuurt wanneer je inlogt vanaf een nieuw apparaat."
   },
   "turnOnNewDeviceLoginProtectionModalDesc": {
-    "message": "Ga hieronder verder om Bitwarden verificatie e-mails te sturen wanneer je inlogt vanaf een nieuw apparaat."
+    "message": "Ga hieronder verder om JustVault verificatie e-mails te sturen wanneer je inlogt vanaf een nieuw apparaat."
   },
   "turnOffNewDeviceLoginProtectionWarning": {
     "message": "Als je inlogbescherming voor nieuwe apparaten uitschakelt, kan iedereen op ieder apparaat met je hoofdwachtwoord inloggen. Stel tweestapsaanmelding in om je account te beschermen zonder e-mailverificatieberichten."
@@ -3518,7 +3518,7 @@
     "message": "Importeren gelukt"
   },
   "importConfirmationBody": {
-    "message": "Je hebt $AMOUNT$ items met succes geïmporteerd in Bitwarden.",
+    "message": "Je hebt $AMOUNT$ items met succes geïmporteerd in JustVault.",
     "placeholders": {
       "amount": {
         "content": "$1",
@@ -3527,7 +3527,7 @@
     }
   },
   "importConfirmationBodySingular": {
-    "message": "Je hebt 1item met succes geïmporteerd in Bitwarden."
+    "message": "Je hebt 1item met succes geïmporteerd in JustVault."
   },
   "importConfirmationTipLabel": {
     "message": "Tip:"
@@ -4063,7 +4063,7 @@
     "message": "Veilig ontworpen"
   },
   "importDataSecureByDesignBody": {
-    "message": "End-to-end versleutelde overdracht. Bitwarden ziet je $VENDOR$-aanmeldgegevens niet.",
+    "message": "End-to-end versleutelde overdracht. JustVault ziet je $VENDOR$-aanmeldgegevens niet.",
     "placeholders": {
       "vendor": {
         "content": "$1",
@@ -4238,7 +4238,7 @@
     "description": "Followed by a literal filename (my_passwords.json) rendered as code."
   },
   "importGnomeInstructionsFileHere": {
-    "message": "file here to Bitwarden.",
+    "message": "file here to JustVault.",
     "description": "Follows the my_passwords.json filename."
   },
   "importPasswordagentInstructions": {
@@ -4371,7 +4371,7 @@
     "message": "Domeinregels"
   },
   "domainRulesDesc": {
-    "message": "Als je dezelfde inloggegevens over verschillende websitedomeinen gebruikt, kun je de website als \"equivalent\" kenmerken. \"Globale\" domeinen zijn al voor je aangemaakt door Bitwarden."
+    "message": "Als je dezelfde inloggegevens over verschillende websitedomeinen gebruikt, kun je de website als \"equivalent\" kenmerken. \"Globale\" domeinen zijn al voor je aangemaakt door JustVault."
   },
   "globalEqDomains": {
     "message": "Globale equivalente domeinen"
@@ -4419,7 +4419,7 @@
     "message": "Tweestapsaanmelding voor je organisatie activeren."
   },
   "twoStepLoginEnterpriseDescStart": {
-    "message": "Bitwarden-tweestapsaanmeldingsinstellingen afdwingen voor leden via het ",
+    "message": "JustVault-tweestapsaanmeldingsinstellingen afdwingen voor leden via het ",
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Enforce Bitwarden Two-step Login options for members by using the Two-step Login Policy.'"
   },
   "twoStepLoginPolicy": {
@@ -4432,7 +4432,7 @@
     "message": "Als je SSO hebt ingesteld of dat van plan bent, is tweestapsaanmelding misschien al afgedwongen via je Identity Provider."
   },
   "twoStepLoginRecoveryWarning": {
-    "message": "Door aanmelden in twee stappen in te schakelen, kun je jezelf definitief buitensluiten van je Bitwarden-account. Een herstelcode geeft je toegang tot je account in het geval dat je je normale tweestapsaanmelding niet meer kunt gebruiken (bijv. als je je apparaat verliest). De Bitwarden-klantondersteuning kan je niet helpen als je de toegang tot je account verliest. We raden je met klem aan de herstelcode op te schrijven of af te drukken en op een veilige plaats te bewaren."
+    "message": "Door aanmelden in twee stappen in te schakelen, kun je jezelf definitief buitensluiten van je JustVault-account. Een herstelcode geeft je toegang tot je account in het geval dat je je normale tweestapsaanmelding niet meer kunt gebruiken (bijv. als je je apparaat verliest). De JustVault-klantondersteuning kan je niet helpen als je de toegang tot je account verliest. We raden je met klem aan de herstelcode op te schrijven of af te drukken en op een veilige plaats te bewaren."
   },
   "restrictedItemTypePolicy": {
     "message": "Kaart item type verwijderen"
@@ -4454,7 +4454,7 @@
     "message": "Een beleid ingesteld door 1 of meer organisaties voorkomt dat je kaarten naar je kluizen kunt importeren."
   },
   "yourSingleUseRecoveryCode": {
-    "message": "Met je herstelcode voor eenmalig gebruik kun je tweestapsaanmelding uitschakelen in het geval dat je toegang verliest tot je tweestapsaanmeldingsprovider. Bitwarden adviseert de herstelcode op te schrijven en op een veilige plaats te bewaren."
+    "message": "Met je herstelcode voor eenmalig gebruik kun je tweestapsaanmelding uitschakelen in het geval dat je toegang verliest tot je tweestapsaanmeldingsprovider. JustVault adviseert de herstelcode op te schrijven en op een veilige plaats te bewaren."
   },
   "viewRecoveryCode": {
     "message": "Herstelcode weergeven"
@@ -4552,13 +4552,13 @@
     }
   },
   "continueToExternalUrlDesc": {
-    "message": "Je verlaat Bitwarden en start een externe website in een nieuw venster."
+    "message": "Je verlaat JustVault en start een externe website in een nieuw venster."
   },
   "twoStepContinueToBitwardenUrlTitle": {
     "message": "Doorgaan naar bitwarden.com?"
   },
   "twoStepContinueToBitwardenUrlDesc": {
-    "message": "Met Bitwarden Authenticator kunt je authenticatiesleutels opslaan en TOTP-codes voor tweestapsaanmelding genereren. Lees meer op de website bitwarden.com."
+    "message": "Met JustVault Authenticator kunt je authenticatiesleutels opslaan en TOTP-codes voor tweestapsaanmelding genereren. Lees meer op de website bitwarden.com."
   },
   "twoStepAuthenticatorScanCodeV2": {
     "message": "Scan de onderstaande QR-code met je authenticator-app of voer de sleutel in."
@@ -4600,7 +4600,7 @@
     "message": "Formulier opslaan."
   },
   "twoFactorYubikeyWarning": {
-    "message": "Vanwege platformbeperkingen kun je YubiKeys niet in alle Bitwarden-applicaties gebruiken. Stel een andere tweestapsaanmeldingsaanbieder in voor situaties waar YubiKeys niet gebruikt kunnen worden. De volgende platformen worden ondersteund:"
+    "message": "Vanwege platformbeperkingen kun je YubiKeys niet in alle JustVault-applicaties gebruiken. Stel een andere tweestapsaanmeldingsaanbieder in voor situaties waar YubiKeys niet gebruikt kunnen worden. De volgende platformen worden ondersteund:"
   },
   "twoFactorYubikeySupportUsb": {
     "message": "Webkluis, desktop-applicatie, CLI en alle browser-extensies op een apparaat met een USB-poort welke YubiKey accepteert."
@@ -4651,7 +4651,7 @@
     "message": "Alle sleutels uitschakelen"
   },
   "twoFactorDuoDesc": {
-    "message": "Vul de informatie van de Bitwarden-applicatie van uw Duo Admin-scherm in."
+    "message": "Vul de informatie van de JustVault-applicatie van uw Duo Admin-scherm in."
   },
   "twoFactorDuoClientId": {
     "message": "Client Id"
@@ -4702,7 +4702,7 @@
     "message": "Formulier opslaan."
   },
   "twoFactorU2fWarning": {
-    "message": "Vanwege platformbeperkingen kun je FIDO U2F niet in alle Bitwarden-applicaties gebruiken. Stel een andere tweestapsaanmeldingsaanbieder in voor situaties waar FIDO U2F niet gebruikt kan worden. De volgende platformen worden ondersteund:"
+    "message": "Vanwege platformbeperkingen kun je FIDO U2F niet in alle JustVault-applicaties gebruiken. Stel een andere tweestapsaanmeldingsaanbieder in voor situaties waar FIDO U2F niet gebruikt kan worden. De volgende platformen worden ondersteund:"
   },
   "twoFactorU2fSupportWeb": {
     "message": "Webkluis en browser-extensies op een desktop/laptop met browserondersteuning voor U2F (Chrome, Opera, Vivaldi of Firefox met FIDO U2F ingeschakeld)."
@@ -4717,7 +4717,7 @@
     "message": "Er was een probleem met het lezen van de beveiligingssleutel. Probeer het nogmaals."
   },
   "twoFactorRecoveryYourCode": {
-    "message": "Je herstelcode voor Bitwarden-tweestapsaanmelding"
+    "message": "Je herstelcode voor JustVault-tweestapsaanmelding"
   },
   "twoFactorRecoveryNoCode": {
     "message": "Je hebt nog geen tweestapsaanmeldingsaanbieders ingeschakeld. Nadat je een tweestapsaanmeldingsaanbieder hebt ingeschakeld kun je hier je herstelcode vinden."
@@ -4807,7 +4807,7 @@
     "message": "en "
   },
   "passkeyLoginReportHowToUse": {
-    "message": "hoe ze te gebruiken in Bitwarden."
+    "message": "hoe ze te gebruiken in JustVault."
   },
   "passkeyLoginFound": {
     "message": "Logins die passkeys ondersteunen"
@@ -4880,7 +4880,7 @@
     "message": "Zwakke wachtwoorden"
   },
   "weakPasswordsReportDesc": {
-    "message": "Hackers en geautomatiseerde gereedschappen die wachtwoorden kraken kunnen zwakke wachtwoorden eenvoudig raden. De wachtwoordgenerator van Bitwarden helpt je bij het maken van sterke wachtwoorden."
+    "message": "Hackers en geautomatiseerde gereedschappen die wachtwoorden kraken kunnen zwakke wachtwoorden eenvoudig raden. De wachtwoordgenerator van JustVault helpt je bij het maken van sterke wachtwoorden."
   },
   "weakPasswordsFound": {
     "message": "Zwakke wachtwoorden gevonden"
@@ -5075,7 +5075,7 @@
     }
   },
   "bitwardenFamiliesPlan": {
-    "message": "Bitwarden Families."
+    "message": "JustVault Families."
   },
   "addons": {
     "message": "Add-ons"
@@ -5278,7 +5278,7 @@
     }
   },
   "churnOfferDiscountBody": {
-    "message": "Als dank voor je lange tijd als Bitwarden-klant, willen we je $DISCOUNT$ korting aanbieden op je volgende $DURATION$ service.",
+    "message": "Als dank voor je lange tijd als JustVault-klant, willen we je $DISCOUNT$ korting aanbieden op je volgende $DURATION$ service.",
     "description": "Body copy on the churn-mitigation offer card. DISCOUNT = discount amount; DURATION = service duration (e.g. 'year' or '6 months')",
     "placeholders": {
       "discount": {
@@ -5340,7 +5340,7 @@
     }
   },
   "churnOfferDiscountBodyRecurringAmount": {
-    "message": "Als dank voor je lange tijd als Bitwarden-klant, willen we je $AMOUNT$ korting aanbieden voor iedere $INTERVAL$ op voor de volgende $DURATION$.",
+    "message": "Als dank voor je lange tijd als JustVault-klant, willen we je $AMOUNT$ korting aanbieden voor iedere $INTERVAL$ op voor de volgende $DURATION$.",
     "description": "Body copy on the churn-mitigation offer card for a fixed-amount discount that repeats each billing period. AMOUNT = discount amount (e.g. '$15.00'); INTERVAL = billing interval unit (e.g. 'month'); DURATION = discount duration (e.g. 'year' or '6 months')",
     "placeholders": {
       "amount": {
@@ -5780,7 +5780,7 @@
     }
   },
   "trialSecretsManagerThankYou": {
-    "message": "Bedankt voor het aanmelden voor Bitwarden Secrets Manager voor $PLAN$!",
+    "message": "Bedankt voor het aanmelden voor JustVault Secrets Manager voor $PLAN$!",
     "placeholders": {
       "plan": {
         "content": "$1",
@@ -5792,13 +5792,13 @@
     "message": "Je proefperiode bevat Privileged Controls."
   },
   "trialPrivilegedControlsThroughSales": {
-    "message": "Privileged Controls is available through the Bitwarden sales team and isn't included with this organization."
+    "message": "Privileged Controls is available through the JustVault sales team and isn't included with this organization."
   },
   "contactSales": {
     "message": "Contact sales"
   },
   "privilegedControlsAddThroughSales": {
-    "message": "Privileged Controls is available through the Bitwarden sales team. Contact sales to add it to your organization."
+    "message": "Privileged Controls is available through the JustVault sales team. Contact sales to add it to your organization."
   },
   "privilegedControlsChangeThroughSales": {
     "message": "To change your Privileged Controls seats, contact sales."
@@ -5988,7 +5988,7 @@
     "message": "SSO extern ID"
   },
   "ssoExternalIdDesc": {
-    "message": "SSO Extern ID is een niet-versleutelde referentie tussen Bitwarden en je geconfigureerde SSO-provider."
+    "message": "SSO Extern ID is een niet-versleutelde referentie tussen JustVault en je geconfigureerde SSO-provider."
   },
   "nestCollectionUnder": {
     "message": "Plaats collectie onder"
@@ -6045,13 +6045,13 @@
     "message": "Uitnodigen"
   },
   "inviteUserDesc": {
-    "message": "Nodig een nieuwe gebruiker uit voor je organisatie door het e-mailadres van hun Bitwarden-account hieronder in te vullen. Als ze nog geen Bitwarden-account hebben, kunnen ze een nieuw account aanmaken."
+    "message": "Nodig een nieuwe gebruiker uit voor je organisatie door het e-mailadres van hun JustVault-account hieronder in te vullen. Als ze nog geen JustVault-account hebben, kunnen ze een nieuw account aanmaken."
   },
   "inviteUserDescription": {
     "message": "Nodig nieuwe gebruikers uit voor je organisatie door hun e-mailadres hieronder in te vullen."
   },
   "inviteUserDescSharedFolders": {
-    "message": "Nodig een nieuwe gebruiker uit voor je organisatie door het e-mailadres van hun Bitwarden-account hieronder in te vullen. Wanneer ze nog geen Bitwarden-account hebben wordt ze gevraagd om een nieuw account aan te maken.",
+    "message": "Nodig een nieuwe gebruiker uit voor je organisatie door het e-mailadres van hun JustVault-account hieronder in te vullen. Wanneer ze nog geen JustVault-account hebben wordt ze gevraagd om een nieuw account aan te maken.",
     "description": "VFO1 (shared folder terminology) variant of inviteUserDesc, shown when the vfo1-foundation flag is enabled."
   },
   "inviteMultipleEmailDesc": {
@@ -6194,10 +6194,10 @@
     "message": "CLI"
   },
   "bitWebVault": {
-    "message": "Bitwarden Webkluis"
+    "message": "JustVault Webkluis"
   },
   "bitSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "JustVault Secrets Manager"
   },
   "loggedIn": {
     "message": "Ingelogd"
@@ -7591,7 +7591,7 @@
     "message": "Klik hier voor het toevoegen van een betaalmethode."
   },
   "freeTrialSalesAssistedContactRep": {
-    "message": "Neem contact op met je Bitwarden-verkoopvertegenwoordiger voor het instellen van facturatie."
+    "message": "Neem contact op met je JustVault-verkoopvertegenwoordiger voor het instellen van facturatie."
   },
   "joinOrganization": {
     "message": "Lid worden van organisatie"
@@ -7624,7 +7624,7 @@
     "message": "Terug naar registratie"
   },
   "joinOrganizationDesc": {
-    "message": "Je bent uitgenodigd om lid te worden van bovenstaande organisatie. Om de uitnodiging te accepteren, moet je inloggen of een nieuw Bitwarden-account aanmaken."
+    "message": "Je bent uitgenodigd om lid te worden van bovenstaande organisatie. Om de uitnodiging te accepteren, moet je inloggen of een nieuw JustVault-account aanmaken."
   },
   "finishJoiningThisOrganizationBySettingAMasterPassword": {
     "message": "Voltooi je lidmaatschap aan deze organisatie door een hoofdwachtwoord in te stellen."
@@ -7774,10 +7774,10 @@
     "message": "Als je account bestaat, hebben we je een e-mailbericht met nadere instructies gestuurd."
   },
   "deleteRecoverConfirmDesc": {
-    "message": "Je hebt een aanvraag gedaan om je Bitwarden-account te verwijderen. Klik op onderstaande knop om dit te bevestigen."
+    "message": "Je hebt een aanvraag gedaan om je JustVault-account te verwijderen. Klik op onderstaande knop om dit te bevestigen."
   },
   "deleteRecoverOrgConfirmDesc": {
-    "message": "Je hebt het verwijderen van je Bitwarden-organisatie aangevraagd."
+    "message": "Je hebt het verwijderen van je JustVault-organisatie aangevraagd."
   },
   "myOrganization": {
     "message": "Mijn organisatie"
@@ -8131,7 +8131,7 @@
     }
   },
   "updateEncryptionKeyWarning": {
-    "message": "Na het bijwerken van je encryptiesleutel moet je je afmelden en weer aanmelden bij alle Bitwarden-applicaties die je gebruikt (zoals de mobiele app of browserextensies). Als je niet opnieuw inlogt (wat je nieuwe encryptiesleutel downloadt), kan dit gegevensbeschadiging tot gevolg hebben. We proberen je automatisch uit te loggen, maar het kan zijn dat dit met enige vertraging gebeurt."
+    "message": "Na het bijwerken van je encryptiesleutel moet je je afmelden en weer aanmelden bij alle JustVault-applicaties die je gebruikt (zoals de mobiele app of browserextensies). Als je niet opnieuw inlogt (wat je nieuwe encryptiesleutel downloadt), kan dit gegevensbeschadiging tot gevolg hebben. We proberen je automatisch uit te loggen, maar het kan zijn dat dit met enige vertraging gebeurt."
   },
   "updateEncryptionKeyAccountExportWarning": {
     "message": "Alle account-beperkte bewaarde exports die je hebt opgeslagen worden ongeldig."
@@ -8167,7 +8167,7 @@
     "message": "Je hebt niets geselecteerd."
   },
   "receiveMarketingEmails": {
-    "message": "Updates van Bitwarden in je inbox ontvangen."
+    "message": "Updates van JustVault in je inbox ontvangen."
   },
   "subscribe": {
     "message": "Abonneren"
@@ -8268,7 +8268,7 @@
     "message": "De link kopiëren en plakken waar je team deze kan vinden: je onboarding-checklist, een Slack-kanaal #new-joiners, Notion-documenten, of een e-mailtemplate."
   },
   "viewBitwardenOnboardingGuide": {
-    "message": "Bitwarden-onboardinggids bekijken"
+    "message": "JustVault-onboardinggids bekijken"
   },
   "coachMarkStepOfTotal": {
     "message": "$CURRENT$ van $TOTAL$",
@@ -8478,7 +8478,7 @@
     "message": "Zwak hoofdwachtwoord"
   },
   "weakMasterPasswordDesc": {
-    "message": "Je hebt een zwak hoofdwachtwoord gekozen. Gebruik een sterk hoofdwachtwoord (of wachtwoordzin) om jouw Bitwarden-account goed te beschermen. Weet je zeker dat je dit hoofdwachtwoord wilt gebruiken?"
+    "message": "Je hebt een zwak hoofdwachtwoord gekozen. Gebruik een sterk hoofdwachtwoord (of wachtwoordzin) om jouw JustVault-account goed te beschermen. Weet je zeker dat je dit hoofdwachtwoord wilt gebruiken?"
   },
   "rotateAccountEncKey": {
     "message": "De encryptiesleutel van mijn account ook roteren"
@@ -8543,7 +8543,7 @@
     "message": "API-sleutel"
   },
   "apiKeyDesc": {
-    "message": "Je kunt je API-sleutel gebruiken om in te loggen op de openbare API van Bitwarden."
+    "message": "Je kunt je API-sleutel gebruiken om in te loggen op de openbare API van JustVault."
   },
   "apiKeyRotateDesc": {
     "message": "Het roteren van de API-sleutel maakt de vorige sleutel ongeldig. Je kunt je API-sleutel roteren als je denkt dat de huidige sleutel niet langer veilig is om te gebruiken."
@@ -8552,7 +8552,7 @@
     "message": "Je API-sleutel heeft volledige toegang tot de organisatie. Houd het geheim."
   },
   "userApiKeyDesc": {
-    "message": "Met je API-sleutel kun je inloggen in de Bitwarden CLI."
+    "message": "Met je API-sleutel kun je inloggen in de JustVault CLI."
   },
   "userApiKeyWarning": {
     "message": "Je API-sleutel is een alternatieve manier van inloggen. Het moet geheim blijven."
@@ -8905,7 +8905,7 @@
     "description": "VFO1 terminology variant of 'singleOrgPolicyDescV2'"
   },
   "singleOrgBlockCreateMessage": {
-    "message": "Jouw huidige organisatie heeft een beleid dat je niet toestaat om deel te nemen aan meer dan één organisatie. Neem contact op met de beheerders van jouw organisatie of meld je aan met een ander Bitwarden-account."
+    "message": "Jouw huidige organisatie heeft een beleid dat je niet toestaat om deel te nemen aan meer dan één organisatie. Neem contact op met de beheerders van jouw organisatie of meld je aan met een ander JustVault-account."
   },
   "singleOrgPolicyMemberWarning": {
     "message": "Niet-conforme leden krijgen de status ingetrokken totdat ze alle andere organisaties hebben verlaten. Beheerders zijn uitgezonderd en kunnen leden herstellen zodra ze aan de naleving voldoen."
@@ -9180,7 +9180,7 @@
     "message": "Probleem ervaren? Download het diagnostische rapport en deel het met"
   },
   "bitwardenSupport": {
-    "message": "Bitwarden-ondersteuning",
+    "message": "JustVault-ondersteuning",
     "description": "Link text that follows the troubleshooting description sentence. 'Bitwarden' should not be translated."
   },
   "download": {
@@ -9241,7 +9241,7 @@
     "message": "Noodcontact bewerken"
   },
   "inviteEmergencyContactDesc": {
-    "message": "Nodig een nieuw noodcontact uit door hieronder het e-mailadres van hun Bitwarden-account in te vullen. Als ze nog geen Bitwarden-account hebben, krijgen ze de mogelijkheid direct een account aan te maken."
+    "message": "Nodig een nieuw noodcontact uit door hieronder het e-mailadres van hun JustVault-account in te vullen. Als ze nog geen JustVault-account hebben, krijgen ze de mogelijkheid direct een account aan te maken."
   },
   "emergencyAccessRecoveryInitiated": {
     "message": "Noodtoegang geïnitieerd"
@@ -9280,7 +9280,7 @@
     "message": "Uitgenodigde gebruiker."
   },
   "acceptEmergencyAccess": {
-    "message": "Je bent uitgenodigd als noodcontact voor bovenstaande gebruiker. Om de uitnodiging te accepteren, moet je inloggen of een nieuw Bitwarden-account aanmaken."
+    "message": "Je bent uitgenodigd als noodcontact voor bovenstaande gebruiker. Om de uitnodiging te accepteren, moet je inloggen of een nieuw JustVault-account aanmaken."
   },
   "emergencyInviteAcceptFailed": {
     "message": "Kon de uitnodiging niet accepteren. Vraag de gebruiker om een nieuwe uitnodiging te versturen."
@@ -9466,7 +9466,7 @@
     "message": "Automatische bevestiging van gebruikers inschakelen"
   },
   "autoConfirmExtension1": {
-    "message": "Bitwarden-extensie openen"
+    "message": "JustVault-extensie openen"
   },
   "autoConfirmExtension2": {
     "message": "Selecteer",
@@ -9477,7 +9477,7 @@
     "description": "This is a fragment of a larger sencence. The whole sentence will read: 'Select Turn on'"
   },
   "autoConfirmExtensionOpened": {
-    "message": "De Bitwarden-browserextensie is succesvol geopend. Je kunt nu de automatische bevestiging van de gebruiker activeren."
+    "message": "De JustVault-browserextensie is succesvol geopend. Je kunt nu de automatische bevestiging van de gebruiker activeren."
   },
   "autoConfirmPolicyEditDescription": {
     "message": "Nieuwe uitgenodigde gebruikers in de organisatie worden automatisch bevestigd wanneer het apparaat van een beheerder is ontgrendeld. Voordat je dit beleid gaat inschakelt, graag het volgende lezen en instemmen: ",
@@ -9644,7 +9644,7 @@
     "message": "Leden kunnen deze sneltoets op elk moment wijzigen."
   },
   "autotypeDefaultShortcutDesc": {
-    "message": "Gebruik de Bitwarden-standaardsneltoets: $SHORTCUT$.",
+    "message": "Gebruik de JustVault-standaardsneltoets: $SHORTCUT$.",
     "placeholders": {
       "shortcut": {
         "content": "$1",
@@ -9671,7 +9671,7 @@
     "message": "Send uitschakelen"
   },
   "disableSendPolicyDesc": {
-    "message": "Gebruikers mogen geen Bitwarden Send maken of bewerken. Het verwijderen van een bestaande Send is nog steeds toegestaan.",
+    "message": "Gebruikers mogen geen JustVault Send maken of bewerken. Het verwijderen van een bestaande Send is nog steeds toegestaan.",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "disableSendExemption": {
@@ -9750,7 +9750,7 @@
     "description": "VFO1 terminology variant of 'uriMatchDetectionPolicyDesc', shown in the policies list"
   },
   "uriMatchDetectionPolicyDescV2": {
-    "message": "Stel een standaard in voor welke delen van een website adres (URI) moeten overeenkomen met Bitwarden om een login voor automatisch invullen voor te stellen. Dit beleid zal niet worden gehandhaafd voor eigenaren en beheerders."
+    "message": "Stel een standaard in voor welke delen van een website adres (URI) moeten overeenkomen met JustVault om een login voor automatisch invullen voor te stellen. Dit beleid zal niet worden gehandhaafd voor eigenaren en beheerders."
   },
   "uriMatchDetectionOptionsLabel": {
     "message": "Standaard URI-overeenkomstdetectie"
@@ -9777,7 +9777,7 @@
     "message": "Standaard"
   },
   "fillAssistRuleSourceDefaultDesc": {
-    "message": "De door Bitwarden beoordeelde regelset voor automatisch invullen gebruiken."
+    "message": "De door JustVault beoordeelde regelset voor automatisch invullen gebruiken."
   },
   "fillAssistRuleSourceCustom": {
     "message": "Aangepast"
@@ -9918,7 +9918,7 @@
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "sendAccessTaglineProductDesc": {
-    "message": "Bitwarden Send verstuurt gevoelige, tijdelijke informatie naar anderen op een gemakkelijke en veilige manier.",
+    "message": "JustVault Send verstuurt gevoelige, tijdelijke informatie naar anderen op een gemakkelijke en veilige manier.",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "sendAccessTaglineLearnMore": {
@@ -9945,7 +9945,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Learn more, see how it works, **or** try it now.'"
   },
   "developmentDevOpsAndITTeamsChooseBWSecret": {
-    "message": "Ontwikkeling-, DevOps- en IT-teams kiezen voor Bitwarden Secrets Manager om hun infrastructuur en secrets veilig te beheren en te implementeren."
+    "message": "Ontwikkeling-, DevOps- en IT-teams kiezen voor JustVault Secrets Manager om hun infrastructuur en secrets veilig te beheren en te implementeren."
   },
   "centralizeSecretsManagement": {
     "message": "Beheer van secrets centraliseren."
@@ -9981,10 +9981,10 @@
     "message": "Notitie toevoegen"
   },
   "bitwardenSecretsManager": {
-    "message": "Bitwarden Secrets Manager"
+    "message": "JustVault Secrets Manager"
   },
   "moreProductsFromBitwarden": {
-    "message": "Meer producten van Bitwarden"
+    "message": "Meer producten van JustVault"
   },
   "requestAccessToSecretsManager": {
     "message": "Toegang tot Secrets Manager aanvragen"
@@ -9996,7 +9996,7 @@
     "message": "Toegangsverzoek voor secrets manager via e-mail verzonden naar beheerders."
   },
   "requestAccessSMDefaultEmailContent": {
-    "message": "Hallo,\n\nIk vraag hierbij om een abonnement op Bitwarden Secrets Manager voor ons team. Jouw steun zou heel wat betekenen!\n\nBitwarden Secrets Manager is een end-to-end versleutelingsoplossing voor secrets management voor het veilig opslaan, delen en implementeren van inloggegevens zoals API-sleutels, database-wachtwoorden en authenticatiecertificaten.\n\nSecrets Manager zal ons helpen met:\n\n- Veiligheid verbeteren\n- Operatie stroomlijnen\n- Kostbare lekken van secrets voorkomen\n\nNeem contact op met Bitwarden voor het aanvragen van een gratis proefperiode voor ons team.\n\nBedankt voor je hulp!"
+    "message": "Hallo,\n\nIk vraag hierbij om een abonnement op JustVault Secrets Manager voor ons team. Jouw steun zou heel wat betekenen!\n\nJustVault Secrets Manager is een end-to-end versleutelingsoplossing voor secrets management voor het veilig opslaan, delen en implementeren van inloggegevens zoals API-sleutels, database-wachtwoorden en authenticatiecertificaten.\n\nSecrets Manager zal ons helpen met:\n\n- Veiligheid verbeteren\n- Operatie stroomlijnen\n- Kostbare lekken van secrets voorkomen\n\nNeem contact op met JustVault voor het aanvragen van een gratis proefperiode voor ons team.\n\nBedankt voor je hulp!"
   },
   "giveMembersAccess": {
     "message": "Toegang geven aan leden:"
@@ -10030,7 +10030,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Learn more about Bitwarden Send or sign up to **try it today.**'"
   },
   "sendAccessCreatorIdentifier": {
-    "message": "Bitwarden-lid $USER_IDENTIFIER$ heeft het volgende met je gedeeld",
+    "message": "JustVault-lid $USER_IDENTIFIER$ heeft het volgende met je gedeeld",
     "placeholders": {
       "user_identifier": {
         "content": "$1",
@@ -10055,7 +10055,7 @@
     "description": "Toast message shown when a user clicks the resend code link on the Send access page. 'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "viewSendHiddenEmailWarning": {
-    "message": "De Bitwarden-gebruiker die deze Send heeft gemaakt heeft ervoor gekozen het e-mailadres te verbergen. Je moet je ervan verzekeren dat je de bron van deze link vertrouwt voordat je de inhoud gebruikt of downloadt.",
+    "message": "De JustVault-gebruiker die deze Send heeft gemaakt heeft ervoor gekozen het e-mailadres te verbergen. Je moet je ervan verzekeren dat je de bron van deze link vertrouwt voordat je de inhoud gebruikt of downloadt.",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "expirationDateIsInvalid": {
@@ -10427,10 +10427,10 @@
     "message": "Ontsleutelingsfout"
   },
   "couldNotDecryptVaultItem": {
-    "message": "Bitwarden kon het onderstaande kluisitem niet ontsleutelen. Neem contact op met Bitwarden Customer Support en geef het item ID hieronder om te zien of het kan worden hersteld."
+    "message": "JustVault kon het onderstaande kluisitem niet ontsleutelen. Neem contact op met JustVault Customer Support en geef het item ID hieronder om te zien of het kan worden hersteld."
   },
   "couldNotDecryptVaultItems": {
-    "message": "Bitwarden kon de onderstaande kluisitems niet ontsleutelen. Neem contact op met Bitwarden Customer Support en geef het item ID hieronder om te zien of het kan worden hersteld."
+    "message": "JustVault kon de onderstaande kluisitems niet ontsleutelen. Neem contact op met JustVault Customer Support en geef het item ID hieronder om te zien of het kan worden hersteld."
   },
   "itemId": {
     "message": "Item ID",
@@ -10453,7 +10453,7 @@
     "message": "Providerinstellingen"
   },
   "setupProviderLoginDesc": {
-    "message": "Je bent uitgenodigd om een nieuwe provider in te stellen. Om door te gaan, moet je inloggen of een nieuw Bitwarden-account aanmaken."
+    "message": "Je bent uitgenodigd om een nieuwe provider in te stellen. Om door te gaan, moet je inloggen of een nieuw JustVault-account aanmaken."
   },
   "setupProviderDesc": {
     "message": "Vul de gegevens hieronder in om de configuratie van de provider te voltooien. Neem contact op met de klantenservice als je vragen hebt."
@@ -10484,13 +10484,13 @@
     "message": "Servicegebruikers hebben toegang tot alle clientorganisaties en kunnen deze beheren."
   },
   "providerInviteUserDesc": {
-    "message": "Nodig een nieuw gebruikers uit voor je provider door hun Bitwarden-account e-mailadres hieronder in te vullen. Wanneer ze nog geen Bitwarden-account hebben worden ze gevraagd om een nieuw account aan te maken."
+    "message": "Nodig een nieuw gebruikers uit voor je provider door hun JustVault-account e-mailadres hieronder in te vullen. Wanneer ze nog geen JustVault-account hebben worden ze gevraagd om een nieuw account aan te maken."
   },
   "joinProvider": {
     "message": "Aansluiten bij provider"
   },
   "joinProviderDesc": {
-    "message": "Je bent uitgenodigd om je aan te sluiten bij de bovenstaande provider. Om de uitnodiging te accepteren, moet je inloggen of een nieuw Bitwarden-account aanmaken."
+    "message": "Je bent uitgenodigd om je aan te sluiten bij de bovenstaande provider. Om de uitnodiging te accepteren, moet je inloggen of een nieuw JustVault-account aanmaken."
   },
   "providerInviteAcceptFailed": {
     "message": "Kan de uitnodiging niet accepteren. Vraag een providerbeheerder om een nieuwe uitnodiging te versturen."
@@ -10642,7 +10642,7 @@
     "message": "Actie voor sessie time-out"
   },
   "sessionTimeoutSuppressedByConnectedDevice": {
-    "message": "Beheerd door de Bitwarden browser-extensie-app. Open de browser-app om te bewerken."
+    "message": "Beheerd door de JustVault browser-extensie-app. Open de browser-app om te bewerken."
   },
   "immediately": {
     "message": "Onmiddellijk"
@@ -10900,7 +10900,7 @@
     "message": "Single sign-on configuratie opgeslagen"
   },
   "sponsoredFamilies": {
-    "message": "Gratis Bitwarden Families"
+    "message": "Gratis JustVault Families"
   },
   "sponsoredBitwardenFamilies": {
     "message": "Gesponsorde families"
@@ -10921,28 +10921,28 @@
     "message": "Geen niet-leden hebben het gesponsorde Familie-abonnement verzilverd."
   },
   "sponsorshipFreeBitwardenFamilies": {
-    "message": "Leden van je organisatie komen in aanmerking voor gratis Bitwarden Familie. Je kunt de gratis Bitwarden Familie sponsoren voor medewerkers die geen lid zijn van je Bitwarden-organisatie. Het sponsoren van een niet-lid vereist een beschikbare zitplaats binnen je organisatie."
+    "message": "Leden van je organisatie komen in aanmerking voor gratis JustVault Familie. Je kunt de gratis JustVault Familie sponsoren voor medewerkers die geen lid zijn van je JustVault-organisatie. Het sponsoren van een niet-lid vereist een beschikbare zitplaats binnen je organisatie."
   },
   "sponsorshipFreeBitwardenFamiliesV2": {
-    "message": "Je leden komen in aanmerking om een gesponsord familie-abonnement te verzilveren. Je kunt een familie-abonnement sponsoren voor medewerkers die geen lid zijn van je Bitwarden-organisatie, maar dit vereist wel beschikbare zetels binnen je organisatie."
+    "message": "Je leden komen in aanmerking om een gesponsord familie-abonnement te verzilveren. Je kunt een familie-abonnement sponsoren voor medewerkers die geen lid zijn van je JustVault-organisatie, maar dit vereist wel beschikbare zetels binnen je organisatie."
   },
   "sponsoredFamiliesRemoveActiveSponsorship": {
     "message": "Als je een actieve sponsoring verwijdert, komt er een plaats binnen je organisatie beschikbaar na de verlengingsdatum van de gesponsorde organisatie."
   },
   "sponsoredFamiliesEligible": {
-    "message": "Jij en je familie komen in aanmerking voor gratis Bitwarden Families. Verzilver met je persoonlijke e-mail om je gegevens veilig te houden, zelfs als je niet op het werk bent."
+    "message": "Jij en je familie komen in aanmerking voor gratis JustVault Families. Verzilver met je persoonlijke e-mail om je gegevens veilig te houden, zelfs als je niet op het werk bent."
   },
   "sponsoredFamiliesEligibleV2": {
-    "message": "Jij en je familie komen in aanmerking voor een kosteloos gesponsord Families-abonnement. Verzilver dit abonnement met je persoonlijke e-mailadres om je gegevens veilig en gescheiden van je Bitwarden-werkaccount te houden."
+    "message": "Jij en je familie komen in aanmerking voor een kosteloos gesponsord Families-abonnement. Verzilver dit abonnement met je persoonlijke e-mailadres om je gegevens veilig en gescheiden van je JustVault-werkaccount te houden."
   },
   "sponsoredFamiliesEligibleCard": {
-    "message": "Verzilver je gratis Bitwarden Families vandaag om je gegevens veilig te houden, zelfs wanneer je niet aan het werk bent."
+    "message": "Verzilver je gratis JustVault Families vandaag om je gegevens veilig te houden, zelfs wanneer je niet aan het werk bent."
   },
   "sponsoredFamiliesIncludeMessage": {
-    "message": "Bitwarden Families omvat"
+    "message": "JustVault Families omvat"
   },
   "sponsoredFamiliesIncludeMessageV2": {
-    "message": "Bitwarden Families omvat"
+    "message": "JustVault Families omvat"
   },
   "sponsoredFamiliesPremiumAccess": {
     "message": "Premium-toegang voor maximaal 6 gebruikers"
@@ -10963,7 +10963,7 @@
     "message": "Leden die familieplannen hebben geclaimd worden hier weergegeven"
   },
   "membersWithSponsoredFamilies": {
-    "message": "Leden van jouw organisatie komen in aanmerking voor gratis gebruik van Bitwarden Familie. Hier kunt je leden zien die een Familie-organisatie hebben gesponsord."
+    "message": "Leden van jouw organisatie komen in aanmerking voor gratis gebruik van JustVault Familie. Hier kunt je leden zien die een Familie-organisatie hebben gesponsord."
   },
   "organizationHasMemberMessage": {
     "message": "Kan geen sponsoring naar $EMAIL$ verzenden omdat ze lid van je organisatie zijn.",
@@ -10993,7 +10993,7 @@
     "message": "Welke gratis Families wil je inwisselen?"
   },
   "sponsoredFamiliesEmail": {
-    "message": "Voer je persoonlijke e-mailadres in om Bitwarden Families te verzilveren"
+    "message": "Voer je persoonlijke e-mailadres in om JustVault Families te verzilveren"
   },
   "sponsoredFamiliesLeaveCopy": {
     "message": "Als je vertrekt of verwijderd wordt uit deze organisatie, vervalt je Families-plan aan het einde van de factureringsperiode."
@@ -11002,7 +11002,7 @@
     "message": "Accepteer aanbod voor een bestaande organisatie of maak een nieuwe Families-organisatie aan."
   },
   "acceptSponsoredFamiliesPlanHelp": {
-    "message": "$ORGANIZATION$ heeft een gratis Bitwarden Families-abonnement voor jou gesponsord! Je kunt je gratis abonnement toepassen op een bestaande familiekluis of een nieuwe aanmaken.",
+    "message": "$ORGANIZATION$ heeft een gratis JustVault Families-abonnement voor jou gesponsord! Je kunt je gratis abonnement toepassen op een bestaande familiekluis of een nieuwe aanmaken.",
     "description": "Sponsored Families redemption page. The single 'or' is the approved copy.",
     "placeholders": {
       "organization": {
@@ -11012,11 +11012,11 @@
     }
   },
   "acceptSponsoredFamiliesPlanHelpNoOrg": {
-    "message": "Je bent gesponsord met een gratis Bitwarden Families-abonnement! Je kunt je gratis abonnement toepassen op een bestaande familiekluis of een nieuwe aanmaken.",
+    "message": "Je bent gesponsord met een gratis JustVault Families-abonnement! Je kunt je gratis abonnement toepassen op een bestaande familiekluis of een nieuwe aanmaken.",
     "description": "Fallback for the redemption page when the sponsoring organization name is unavailable. The single 'or' is the approved copy."
   },
   "setupSponsoredFamiliesLoginDesc": {
-    "message": "Je hebt een gratis Bitwarden Families Plan-organisatie aangeboden gekregen. Om door te gaan, moet je inloggen op het account dat de aanbieding heeft ontvangen."
+    "message": "Je hebt een gratis JustVault Families Plan-organisatie aangeboden gekregen. Om door te gaan, moet je inloggen op het account dat de aanbieding heeft ontvangen."
   },
   "sponsoredFamiliesAcceptFailed": {
     "message": "Kan aanbieding niet accepteren. Verstuur de aanbieding opnieuw via je bedrijfsaccount en probeer het opnieuw."
@@ -11031,7 +11031,7 @@
     }
   },
   "sponsoredFamiliesOffer": {
-    "message": "Gratis Bitwarden Families-organisatieaanbod verzilveren"
+    "message": "Gratis JustVault Families-organisatieaanbod verzilveren"
   },
   "acceptSponsoredFamiliesPlan": {
     "message": "Gesponsord Familie-abonnement accepteren"
@@ -11040,7 +11040,7 @@
     "message": "Details gesponsord abonnement"
   },
   "sponsoredFamiliesOfferRedeemed": {
-    "message": "Gratis Bitwarden Families-aanbod succesvol verzilverd"
+    "message": "Gratis JustVault Families-aanbod succesvol verzilverd"
   },
   "redeemed": {
     "message": "Verzilverd"
@@ -11171,7 +11171,7 @@
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Connect login with SSO to your self-hosted decryption key server. Using this option, members won’t need to use their master passwords to decrypt vault data. The require SSO authentication and single organization policies are required to set up Key Connector decryption. Contact Bitwarden Support for set up assistance.'"
   },
   "memberDecryptionKeyConnectorDescEnd": {
-    "message": "is vereist om Key Connector decryptie in te stellen. Contacteer Bitwarden support voor assistentie.",
+    "message": "is vereist om Key Connector decryptie in te stellen. Contacteer JustVault support voor assistentie.",
     "description": "This will be used as part of a larger sentence, broken up to include links. The full sentence will read 'Connect login with SSO to your self-hosted decryption key server. Using this option, members won’t need to use their master passwords to decrypt vault data. The require SSO authentication and single organization policies are required to set up Key Connector decryption. Contact Bitwarden Support for set up assistance.'"
   },
   "keyConnectorPolicyRestriction": {
@@ -11281,7 +11281,7 @@
     "message": "Aangepaste omgeving"
   },
   "selfHostedBaseUrlHint": {
-    "message": "Geef de basis URL op van je on-premises gehoste Bitwarden installatie. Voorbeeld: https://bitwarden.company.com"
+    "message": "Geef de basis URL op van je on-premises gehoste JustVault installatie. Voorbeeld: https://bitwarden.company.com"
   },
   "selfHostedCustomEnvHeader": {
     "message": "Voor geavanceerde configuratie kun je de basis URL van elke service onafhankelijk opgeven."
@@ -11329,7 +11329,7 @@
     "message": "Factureringssynchronisatietoken"
   },
   "automaticBillingSyncDesc": {
-    "message": "Automatisch synchroniseren ontgrendelt Families-sponsorships en zodat je je licentie kunt synchroniseren zonder een bestand te uploaden. Kies na wijzigingen op de Bitwarden-cloud-server voor Licentie synchroniseren om wijzigingen toe te passen."
+    "message": "Automatisch synchroniseren ontgrendelt Families-sponsorships en zodat je je licentie kunt synchroniseren zonder een bestand te uploaden. Kies na wijzigingen op de JustVault-cloud-server voor Licentie synchroniseren om wijzigingen toe te passen."
   },
   "active": {
     "message": "Actief"
@@ -11692,11 +11692,11 @@
     }
   },
   "forwarderGeneratedBy": {
-    "message": "Gegenereerd door Bitwarden.",
+    "message": "Gegenereerd door JustVault.",
     "description": "Displayed with the address on the forwarding service's configuration screen."
   },
   "forwarderGeneratedByWithWebsite": {
-    "message": "Website: $WEBSITE$. Gegenereerd door Bitwarden.",
+    "message": "Website: $WEBSITE$. Gegenereerd door JustVault.",
     "description": "Displayed with the address on the forwarding service's configuration screen.",
     "placeholders": {
       "WEBSITE": {
@@ -12968,7 +12968,7 @@
     "message": "Meer instellingen"
   },
   "moreFromBitwarden": {
-    "message": "Meer van Bitwarden"
+    "message": "Meer van JustVault"
   },
   "switchProducts": {
     "message": "Producten wisselen"
@@ -13170,7 +13170,7 @@
     "description": "'Privileged Controls' is a product name and should not be translated."
   },
   "privilegedControlsPurchaseDesc": {
-    "message": "Quickly and easily protect your privileged and business-critical accounts with this add-on for Bitwarden Password Manager.",
+    "message": "Quickly and easily protect your privileged and business-critical accounts with this add-on for JustVault Password Manager.",
     "description": "'Bitwarden Password Manager' is a product name and should not be translated."
   },
   "privilegedControlsFeatureCredentialLeasing": {
@@ -13969,7 +13969,7 @@
     "message": "Gebruiker geeft een hoofdwachtwoord ingesteld tijdens TDE-offboarding."
   },
   "startYour7DayFreeTrialOfBitwardenFor": {
-    "message": "Begin je 7-daagse gratis Bitwarden-proefperiode voor $ORG$",
+    "message": "Begin je 7-daagse gratis JustVault-proefperiode voor $ORG$",
     "placeholders": {
       "org": {
         "content": "$1",
@@ -13978,7 +13978,7 @@
     }
   },
   "startYour7DayFreeTrialOfBitwardenSecretsManagerFor": {
-    "message": "Begin je gratis 7-daagse proefperiode van Bitwarden Secrets Manager voor $ORG$",
+    "message": "Begin je gratis 7-daagse proefperiode van JustVault Secrets Manager voor $ORG$",
     "placeholders": {
       "org": {
         "content": "$1",
@@ -14373,7 +14373,7 @@
     "message": "Aan de slag met je kluis"
   },
   "onboardingChecklistSubtitle": {
-    "message": "Voltooi deze stappen om je persoonlijke gegevens te beveiligen en het meeste uit Bitwarden te halen"
+    "message": "Voltooi deze stappen om je persoonlijke gegevens te beveiligen en het meeste uit JustVault te halen"
   },
   "dismissThisChecklist": {
     "message": "Deze checklist afsluiten"
@@ -14470,7 +14470,7 @@
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
-    "message": "URI-matche-detectie is hoe Bitwarden invulsuggesties herkent.",
+    "message": "URI-matche-detectie is hoe JustVault invulsuggesties herkent.",
     "description": "Explains to the user that URI match detection determines how Bitwarden suggests autofill options, and clarifies that this default strategy applies when no specific match detection is set for a login item."
   },
   "regExAdvancedOptionWarning": {
@@ -14517,7 +14517,7 @@
     "message": "We hebben een bevestiging gestuurd naar je e-mailadres "
   },
   "sorryToSeeYouGo": {
-    "message": "Jammer dat je weggaat! Help Bitwarden te verbeteren door te vertellen waarom je opzegt.",
+    "message": "Jammer dat je weggaat! Help JustVault te verbeteren door te vertellen waarom je opzegt.",
     "description": "A message shown to users as part of an offboarding survey asking them to provide more information on their subscription cancelation."
   },
   "selectCancellationReason": {
@@ -15063,20 +15063,20 @@
     "message": "Integraties"
   },
   "integrationsDesc": {
-    "message": "Automatisch secrets synchroniseren van Bitwarden Secrets Manager met een dienst van derden."
+    "message": "Automatisch secrets synchroniseren van JustVault Secrets Manager met een dienst van derden."
   },
   "sdks": {
     "message": "SDKs"
   },
   "sdksDesc": {
-    "message": "Gebruik Bitwarden Secrets Manager SDK in de volgende programmeertalen om je eigen applicaties te bouwen."
+    "message": "Gebruik JustVault Secrets Manager SDK in de volgende programmeertalen om je eigen applicaties te bouwen."
   },
   "ssoDescStart": {
     "message": "Configureren",
     "description": "This represents the beginning of a sentence, broken up to include links. The full sentence will be 'Configure single sign-on for Bitwarden using the implementation guide for your Identity Provider."
   },
   "ssoDescEnd": {
-    "message": "voor Bitwarden met de implementatiehandleiding voor je Identity Provider.",
+    "message": "voor JustVault met de implementatiehandleiding voor je Identity Provider.",
     "description": "This represents the end of a sentence, broken up to include links. The full sentence will be 'Configure single sign-on for Bitwarden using the implementation guide for your Identity Provider."
   },
   "userProvisioning": {
@@ -15090,26 +15090,26 @@
     "description": "This represents the beginning of a sentence, broken up to include links. The full sentence will be 'Configure SCIM (System for Cross-domain Identity Management) to automatically provision users and groups to Bitwarden using the implementation guide for your Identity Provider"
   },
   "scimIntegrationDescEnd": {
-    "message": "(Systeem voor Cross-domain Identity Management) om Bitwarden automatisch van gebruikers en groepen te voorzien met behulp van de implementatiehandleiding voor je Identity Provider.",
+    "message": "(Systeem voor Cross-domain Identity Management) om JustVault automatisch van gebruikers en groepen te voorzien met behulp van de implementatiehandleiding voor je Identity Provider.",
     "description": "This represents the end of a sentence, broken up to include links. The full sentence will be 'Configure SCIM (System for Cross-domain Identity Management) to automatically provision users and groups to Bitwarden using the implementation guide for your Identity Provider"
   },
   "bwdc": {
-    "message": "Bitwarden Directory Connector"
+    "message": "JustVault Directory Connector"
   },
   "bwdcDesc": {
-    "message": "Configureer Bitwarden Directory Connector om gebruikers en groepen automatisch te voorzien van het gebruik van de implementatiehandleiding voor jouw Identity Provider."
+    "message": "Configureer JustVault Directory Connector om gebruikers en groepen automatisch te voorzien van het gebruik van de implementatiehandleiding voor jouw Identity Provider."
   },
   "eventManagement": {
     "message": "Evenementbeheer"
   },
   "eventManagementDesc": {
-    "message": "Integreer Bitwarden eventlogs met je SIEM (systeeminformatie en evenementbeheer)-systeem door gebruik te maken van de implementatiehandleiding voor je platform."
+    "message": "Integreer JustVault eventlogs met je SIEM (systeeminformatie en evenementbeheer)-systeem door gebruik te maken van de implementatiehandleiding voor je platform."
   },
   "deviceManagement": {
     "message": "Apparaatbeheer"
   },
   "deviceManagementDesc": {
-    "message": "Apparaatbeheer voor Bitwarden configureren met behulp van de implementatiehandleiding voor jouw platform."
+    "message": "Apparaatbeheer voor JustVault configureren met behulp van de implementatiehandleiding voor jouw platform."
   },
   "crowdstrikeEventIntegrationDesc": {
     "message": "Stuur eventgegevens naar je Logscale-instantie"
@@ -15331,22 +15331,22 @@
     "message": "Facturering beheren vanuit het aanbiederportaal"
   },
   "continueSettingUp": {
-    "message": "Doorgaan met het instellen van Bitwarden"
+    "message": "Doorgaan met het instellen van JustVault"
   },
   "continueSettingUpFreeTrial": {
-    "message": "Doorgaan met het instellen van je gratis proefperiode van Bitwarden"
+    "message": "Doorgaan met het instellen van je gratis proefperiode van JustVault"
   },
   "continueSettingUpPasswordManager": {
-    "message": "Doorgaan met het instellen van Bitwarden Password Manager"
+    "message": "Doorgaan met het instellen van JustVault"
   },
   "continueSettingUpFreeTrialPasswordManager": {
-    "message": "Doorgaan met het instellen van je gratis proefperiode van Bitwarden Password Manager"
+    "message": "Doorgaan met het instellen van je gratis proefperiode van JustVault"
   },
   "continueSettingUpSecretsManager": {
-    "message": "Doorgaan met het instellen van Bitwarden Secrets Manager"
+    "message": "Doorgaan met het instellen van JustVault Secrets Manager"
   },
   "continueSettingUpFreeTrialSecretsManager": {
-    "message": "Doorgaan met het instellen van je gratis proefperiode van Bitwarden Secrets Manager"
+    "message": "Doorgaan met het instellen van je gratis proefperiode van JustVault Secrets Manager"
   },
   "enterTeamsOrgInfo": {
     "message": "Voer je organisatie-informatie voor Teams in"
@@ -15647,11 +15647,11 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'."
   },
   "contactBitwardenSupport": {
-    "message": "contact op Bitwarden support.",
+    "message": "contact op JustVault support.",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'Notice: Later this month, client vault privacy will be improved and provider members will no longer have direct access to client vault items. For questions, please contact Bitwarden support'. 'Bitwarden' should not be translated"
   },
   "licenseAndBillingManagementDesc": {
-    "message": "Na het bijwerken in de Bitwarden-cloud-server, upload je je licentiebestand voor het toepassen van de meest recente wijzigingen."
+    "message": "Na het bijwerken in de JustVault-cloud-server, upload je je licentiebestand voor het toepassen van de meest recente wijzigingen."
   },
   "addToFolder": {
     "message": "Aan map toevoegen"
@@ -15769,7 +15769,7 @@
     "message": "Wat is een CVV-nummer?"
   },
   "learnMoreAboutApi": {
-    "message": "Lees meer over Bitwarden's API"
+    "message": "Lees meer over JustVault's API"
   },
   "fileSends": {
     "message": "Bestand-Sends"
@@ -15943,7 +15943,7 @@
     "message": "Je Secrets Manager-abonnement zal upgraden naar het geselecteerde abonnement"
   },
   "bitwardenPasswordManager": {
-    "message": "Bitwarden Wachtwoordbeheerder"
+    "message": "JustVault Wachtwoordbeheerder"
   },
   "secretsManagerComplimentaryPasswordManager": {
     "message": "Je gratis eenjarige Password Manager-abonnement zal veranderen naar het geselecteerde abonnement. Er worden pas kosten in rekening gebracht als de gratis periode voorbij is."
@@ -16021,7 +16021,7 @@
     "description": "This represents the beginning of a sentence. The full sentence will be 'Manage subscription from the Provider Portal', but 'Provider Portal' will be a link and thus cannot be included in the translation file."
   },
   "toHostBitwardenOnYourOwnServer": {
-    "message": "Om Bitwarden op je eigen server te hosten, moet je je licentiebestand uploaden. Om gratis familie-abonnementen en geavanceerde factureringsmogelijkheden voor je zelfgehoste organisatie te ondersteunen, moet je automatische synchronisatie instellen in je zelfgehoste organisatie."
+    "message": "Om JustVault op je eigen server te hosten, moet je je licentiebestand uploaden. Om gratis familie-abonnementen en geavanceerde factureringsmogelijkheden voor je zelfgehoste organisatie te ondersteunen, moet je automatische synchronisatie instellen in je zelfgehoste organisatie."
   },
   "selfHostingTitleProper": {
     "message": "Zelf hosten"
@@ -16145,7 +16145,7 @@
     "message": "Succesvol verwijderd"
   },
   "freeFamiliesSponsorship": {
-    "message": "Gratis Bitwarden Families-sponsoring verwijderen"
+    "message": "Gratis JustVault Families-sponsoring verwijderen"
   },
   "freeFamiliesSponsorshipPolicyTitleV2": {
     "message": "Gesponsord Familie-abonnement verwijderen"
@@ -16223,10 +16223,10 @@
     "message": "Automatisch geverifieerde domeinen"
   },
   "automaticDomainClaimProcess": {
-    "message": "Bitwarden probeert het domein gedurende de eerste 72 uur driemaal te verifiëren. Als het domein niet geverifieerd kan worden, controleer dan het DNS-record bij je host en verifieer handmatig. Het domein wordt binnen 7 dagen verwijderd uit je organisatie als het niet geverifieerd is."
+    "message": "JustVault probeert het domein gedurende de eerste 72 uur driemaal te verifiëren. Als het domein niet geverifieerd kan worden, controleer dan het DNS-record bij je host en verifieer handmatig. Het domein wordt binnen 7 dagen verwijderd uit je organisatie als het niet geverifieerd is."
   },
   "automaticDomainClaimProcess1": {
-    "message": "Bitwarden probeert het domein binnen 72 uur te claimen. Als het domein niet kan worden geclaimd, controleer dan je DNS-record en claim handmatig. Niet-geclaimde domeinen worden na 7 dagen verwijderd."
+    "message": "JustVault probeert het domein binnen 72 uur te claimen. Als het domein niet kan worden geclaimd, controleer dan je DNS-record en claim handmatig. Niet-geclaimde domeinen worden na 7 dagen verwijderd."
   },
   "automaticDomainClaimProcess2": {
     "message": "Eenmaal geclaimd, zullen bestaande leden met geclaimde domeinen gemaild worden over de "
@@ -16394,19 +16394,19 @@
     "message": "Privésleutel kopiëren"
   },
   "openingExtension": {
-    "message": "Bitwarden-browserextensie openen"
+    "message": "JustVault-browserextensie openen"
   },
   "somethingWentWrong": {
     "message": "Er is iets fout gegaan…"
   },
   "openingExtensionError": {
-    "message": "We konden de Bitwarden-browserextensie niet openen. Klik op de knop om deze nu te openen."
+    "message": "We konden de JustVault-browserextensie niet openen. Klik op de knop om deze nu te openen."
   },
   "openExtension": {
     "message": "Extensie openen"
   },
   "doNotHaveExtension": {
-    "message": "Heb je de Bitwarden-browserextensie niet?"
+    "message": "Heb je de JustVault-browserextensie niet?"
   },
   "installExtension": {
     "message": "Extensie installeren"
@@ -16415,7 +16415,7 @@
     "message": "Browserextensie geopend"
   },
   "openedExtensionViewAtRiskPasswords": {
-    "message": "De Bitwarden-browserextensie is geopend. Je kunt nu je risicovolle wachtwoorden bekijken."
+    "message": "De JustVault-browserextensie is geopend. Je kunt nu je risicovolle wachtwoorden bekijken."
   },
   "resellerRenewalWarningMsg": {
     "message": "Je abonnement wordt binnenkort verlengd. Neem voor $RENEWAL_DATE$ contact op met $RESELLER$ om je verlenging te bevestigen en een ononderbroken service te verzekeren.",
@@ -16431,7 +16431,7 @@
     }
   },
   "resellerRenewalWarningMsgV2": {
-    "message": "Je abonnement wordt binnenkort verlengd. Neem voor $RENEWAL_DATE$ contact op met je Bitwarden-provider om je verlenging te bevestigen en een ononderbroken service te verzekeren.",
+    "message": "Je abonnement wordt binnenkort verlengd. Neem voor $RENEWAL_DATE$ contact op met je JustVault-provider om je verlenging te bevestigen en een ononderbroken service te verzekeren.",
     "placeholders": {
       "renewal_date": {
         "content": "$1",
@@ -16470,7 +16470,7 @@
     }
   },
   "resellerPastDueWarningMsgV2": {
-    "message": "De factuur voor je abonnement is niet betaald. Neem contact op met je Bitwarden-provider voor $GRACE_PERIOD_END$ om je verlenging te bevestigen en een ononderbroken service te verzekeren.",
+    "message": "De factuur voor je abonnement is niet betaald. Neem contact op met je JustVault-provider voor $GRACE_PERIOD_END$ om je verlenging te bevestigen en een ononderbroken service te verzekeren.",
     "placeholders": {
       "grace_period_end": {
         "content": "$1",
@@ -16619,7 +16619,7 @@
     "message": "Upgrade om eventlogs van je organisatie te zien."
   },
   "upgradeEventLogMessage": {
-    "message": "Deze evenementen zijn alleen voorbeelden en weerspiegelen geen echte evenementen binnen je Bitwarden organisatie."
+    "message": "Deze evenementen zijn alleen voorbeelden en weerspiegelen geen echte evenementen binnen je JustVault organisatie."
   },
   "viewEvents": {
     "message": "Gebeurtenissen bekijken"
@@ -16807,7 +16807,7 @@
     "message": "Automatisch je wachtwoorden veilig aanvullen met één klik"
   },
   "setupExtensionPageDescription": {
-    "message": "Download de Bitwarden-browserextensie en begin vandaag met automatisch invullen"
+    "message": "Download de JustVault-browserextensie en begin vandaag met automatisch invullen"
   },
   "getTheExtension": {
     "message": "Download de extensie"
@@ -16825,19 +16825,19 @@
     "message": "Ga naar webapp"
   },
   "bitwardenExtensionInstalled": {
-    "message": "Bitwarden extensie geïnstalleerd!"
+    "message": "JustVault extensie geïnstalleerd!"
   },
   "bitwardenExtensionIsInstalled": {
-    "message": "Bitwarden-extensie geïnstalleerd!"
+    "message": "JustVault-extensie geïnstalleerd!"
   },
   "openExtensionToAutofill": {
     "message": "Open de extensie om in te loggen en te beginnen met automatisch invullen."
   },
   "openBitwardenExtension": {
-    "message": "Bitwarden-extensie openen"
+    "message": "JustVault-extensie openen"
   },
   "gettingStartedWithBitwardenPart1": {
-    "message": "Bezoek voor tips over het beginnen met Bitwarden het",
+    "message": "Bezoek voor tips over het beginnen met JustVault het",
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "gettingStartedWithBitwardenPart2": {
@@ -16845,7 +16845,7 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "openExtensionFromToolbarPart1": {
-    "message": "Als de extensie niet is geopend, moet je misschien Bitwarden via het pictogram ",
+    "message": "Als de extensie niet is geopend, moet je misschien JustVault via het pictogram ",
     "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'If the extension didn't open, you may need to open Bitwarden from the icon [Bitwarden Icon] on the toolbar.'"
   },
   "openExtensionFromToolbarPart2": {
@@ -16857,7 +16857,7 @@
     "description": "This will be displayed as part of a larger sentence. The whole sentence reads: 'For tips on getting started with Bitwarden visit the Learning Center and Help Center'"
   },
   "setupExtensionContentAlt": {
-    "message": "Met de Bitwarden-browserextensie kun je eenvoudig nieuwe inloggegevens aanmaken, je opgeslagen logins rechtstreeks vanuit je browser toolbar benaderen en je snel aanmelden bij accounts met Bitwarden automatisch invullen."
+    "message": "Met de JustVault-browserextensie kun je eenvoudig nieuwe inloggegevens aanmaken, je opgeslagen logins rechtstreeks vanuit je browser toolbar benaderen en je snel aanmelden bij accounts met JustVault automatisch invullen."
   },
   "restart": {
     "message": "Herstarten"
@@ -16889,7 +16889,7 @@
     "message": "Over deze instelling"
   },
   "permitCipherDetailsDescription": {
-    "message": "Bitwarden gebruikt opgeslagen login-URI's om te bepalen welk pictogram of URL voor het wijzigen van het wachtwoord moet worden gebruikt om je ervaring te verbeteren. Er wordt geen informatie verzameld of opgeslagen wanneer je deze service gebruikt."
+    "message": "JustVault gebruikt opgeslagen login-URI's om te bepalen welk pictogram of URL voor het wijzigen van het wachtwoord moet worden gebruikt om je ervaring te verbeteren. Er wordt geen informatie verzameld of opgeslagen wanneer je deze service gebruikt."
   },
   "showQuickCopyActionsDetailsDescription": {
     "message": "3 sneltoetsen toevoegen naast items om je gebruikersnaam, wachtwoord of verificatiecode naar het klembord te kopiëren."
@@ -16959,7 +16959,7 @@
     }
   },
   "restoreProviderPortalAccessViaCustomerSupport": {
-    "message": "Neem contact op met de Bitwarden Klantenservice om de toegang tot je providersportaal te herstellen om je abonnement te vernieuwen.",
+    "message": "Neem contact op met de JustVault Klantenservice om de toegang tot je providersportaal te herstellen om je abonnement te vernieuwen.",
     "description": "A message shown in a non-dismissible dialog to any user of a suspended providers."
   },
   "restoreProviderPortalAccessViaPaymentMethod": {
@@ -17001,7 +17001,7 @@
     "message": "Abonnement opgezegd"
   },
   "providersubCanceledmessage": {
-    "message": "Neem contact op met Bitwarden Customer Support om je opnieuw te abonneren."
+    "message": "Neem contact op met JustVault Customer Support om je opnieuw te abonneren."
   },
   "showAll": {
     "message": "Alles weergeven"
@@ -17144,7 +17144,7 @@
     "message": "Aangepast abonnement"
   },
   "planDescCustom": {
-    "message": "Bitwarden schaalt met bedrijven van ieder formaat om wachtwoorden en gevoelige informatie te beveiligen. Als je deel uitmaakt van een grote onderneming, neem dan contact op met verkoop om een offerte aan te vragen."
+    "message": "JustVault schaalt met bedrijven van ieder formaat om wachtwoorden en gevoelige informatie te beveiligen. Als je deel uitmaakt van een grote onderneming, neem dan contact op met verkoop om een offerte aan te vragen."
   },
   "builtInAuthenticator": {
     "message": "Ingebouwde authenticator"
@@ -17258,7 +17258,7 @@
     "message": "Je hebt opgewaardeerd naar Families!"
   },
   "individualUpgradeWelcomeMessage": {
-    "message": "Welkom bij Bitwarden"
+    "message": "Welkom bij JustVault"
   },
   "individualUpgradeDescriptionMessage": {
     "message": "Ontgrendel meer beveiligingsfuncties met Premium, of begin met het delen van items met Families"
@@ -17279,7 +17279,7 @@
     "message": "Nu upgraden"
   },
   "getAdvancedOnlineSecurityWithBitwardenPremiumCapitalized": {
-    "message": "Geavanceerde online beveiliging met Bitwarden Premium."
+    "message": "Geavanceerde online beveiliging met JustVault Premium."
   },
   "formWillCreateNewFamiliesOrgMessage": {
     "message": "Met het invullen van dit formulier maak je een nieuwe Familie-organisatie. Je kunt je gratis organisatie upgraden vanuit de Admin Console."
@@ -17288,7 +17288,7 @@
     "message": "Er is een fout opgetreden tijdens het verwerken van het opwaarderen. Probeer het opnieuw."
   },
   "bitwardenFreeplanMessage": {
-    "message": "Je hebt het gratis Bitwarden-abonnement"
+    "message": "Je hebt het gratis JustVault-abonnement"
   },
   "upgradeCompleteSecurity": {
     "message": "Upgrade voor volledige beveiliging"
@@ -17306,7 +17306,7 @@
     "message": "Algoritme"
   },
   "encryptionKeySettingsHowShouldWeEncryptYourData": {
-    "message": "Kies hoe Bitwarden je kluisgegevens moet versleutelen. Alle opties zijn veilig, maar sterkere methoden bieden betere bescherming - vooral tegen brute-force aanvallen. Bitwarden beveelt de standaardinstelling voor de meeste gebruikers aan."
+    "message": "Kies hoe JustVault je kluisgegevens moet versleutelen. Alle opties zijn veilig, maar sterkere methoden bieden betere bescherming - vooral tegen brute-force aanvallen. JustVault beveelt de standaardinstelling voor de meeste gebruikers aan."
   },
   "encryptionKeySettingsIncreaseImproveSecurity": {
     "message": "Het verhogen van de waarden boven de standaard zal de veiligheid verbeteren, maar het ontgrendelen van je kluis kan langer duren."
@@ -17337,10 +17337,10 @@
     "description": "VFO1 terminology variant of 'blockClaimedDomainAccountCreationDesc', shown in the policies list"
   },
   "blockClaimedDomainAccountCreationDescV2": {
-    "message": "Leden blokkeren om je geclaimde domein te gebruiken om Bitwarden-accounts buiten je organisatie te maken."
+    "message": "Leden blokkeren om je geclaimde domein te gebruiken om JustVault-accounts buiten je organisatie te maken."
   },
   "blockClaimedDomainAccountCreationDescV2Vfo1": {
-    "message": "Block members from using your claimed domain to create Bitwarden accounts outside of your organization vault.",
+    "message": "Block members from using your claimed domain to create JustVault accounts outside of your organization vault.",
     "description": "VFO1 terminology variant of 'blockClaimedDomainAccountCreationDescV2'"
   },
   "blockClaimedDomainAccountCreationPrerequisiteV2": {
@@ -17378,7 +17378,7 @@
     }
   },
   "removeMasterPasswordForOrgUserKeyConnector": {
-    "message": "Je organisatie maakt niet langer gebruik van hoofdwachtwoorden om in te loggen op Bitwarden. Controleer de organisatie en het domein om door te gaan."
+    "message": "Je organisatie maakt niet langer gebruik van hoofdwachtwoorden om in te loggen op JustVault. Controleer de organisatie en het domein om door te gaan."
   },
   "continueWithLogIn": {
     "message": "Doorgaan met inloggen"
@@ -17578,7 +17578,7 @@
     "message": "Weigeren en verlaten"
   },
   "youHaveBitwardenPremium": {
-    "message": "Je hebt Bitwarden Premium"
+    "message": "Je hebt JustVault Premium"
   },
   "viewAndManagePremiumSubscription": {
     "message": "Premium-abonnement bekijken en beheren"
@@ -17617,13 +17617,13 @@
     "message": "Heb je al een abonnement?"
   },
   "alreadyHaveSubscriptionSelfHostedMessage": {
-    "message": "Open de abonnementspagina op je Bitwarden-cloudaccount en download je licentiebestand. Ga daarna terug naar dit scherm en upload het hieronder."
+    "message": "Open de abonnementspagina op je JustVault-cloudaccount en download je licentiebestand. Ga daarna terug naar dit scherm en upload het hieronder."
   },
   "alreadyHaveSubscriptionSelfHostedMessageV2": {
-    "message": "Open de abonnementspagina op je Bitwarden-account en download je licentiebestand. Ga daarna terug naar dit scherm en upload het hieronder."
+    "message": "Open de abonnementspagina op je JustVault-account en download je licentiebestand. Ga daarna terug naar dit scherm en upload het hieronder."
   },
   "alreadyHaveSubscriptionSelfHostedMessageV3": {
-    "message": "Log in op je Bitwarden-account in je cloudomgeving, open de abonnementspagina en download je licentiebestand. Ga vervolgens terug naar dit scherm en upload het."
+    "message": "Log in op je JustVault-account in je cloudomgeving, open de abonnementspagina en download je licentiebestand. Ga vervolgens terug naar dit scherm en upload het."
   },
   "viewAllPlans": {
     "message": "Alle abonnementen bekijken"
@@ -17709,10 +17709,10 @@
     "message": "Gebruik de extensie voor eenvoudige toegang tot je kluis"
   },
   "extensionPromptBody": {
-    "message": "Met de browserextensie kun je Bitwarden overal online gebruiken. Het invullen van wachtwoorden, zodat je met één klik op je accounts kunt inloggen."
+    "message": "Met de browserextensie kun je JustVault overal online gebruiken. Het invullen van wachtwoorden, zodat je met één klik op je accounts kunt inloggen."
   },
   "extensionPromptImageAlt": {
-    "message": "Een webbrowser die de Bitwarden-extensie toont met automatisch invullen voor de huidige webpagina."
+    "message": "Een webbrowser die de JustVault-extensie toont met automatisch invullen voor de huidige webpagina."
   },
   "skip": {
     "message": "Overslaan"
@@ -17760,10 +17760,10 @@
     "message": "Ongeldig Send-wachtwoord"
   },
   "vaultWelcomeDialogTitle": {
-    "message": "Je bent erbij! Welkom bij Bitwarden"
+    "message": "Je bent erbij! Welkom bij JustVault"
   },
   "vaultWelcomeDialogDescription": {
-    "message": "Sla al je wachtwoorden en persoonlijke informatie op in je Bitwarden-kluis. We laten je zien hoe het werkt."
+    "message": "Sla al je wachtwoorden en persoonlijke informatie op in je JustVault-kluis. We laten je zien hoe het werkt."
   },
   "vaultWelcomeDialogPrimaryCta": {
     "message": "Rondleiding starten"
@@ -17985,7 +17985,7 @@
     "message": "Tussen producten schakelen"
   },
   "coachmarkSwitchProductsDescription": {
-    "message": "Klik om andere Bitwarden-producten te zien waar je toegang toe hebt, of ontdek nieuwe producten en abonnementen."
+    "message": "Klik om andere JustVault-producten te zien waar je toegang toe hebt, of ontdek nieuwe producten en abonnementen."
   },
   "coachmarkVaultListTitle": {
     "message": "Al je kluizen op één plaats"
@@ -18021,7 +18021,7 @@
     "message": "Help leden te verbeteren"
   },
   "aiCoachmarkHelpMembersDescription": {
-    "message": "Zodra je kritieke applicaties hebt geselecteerd, vraag je leden om gevaarlijke wachtwoorden te wijzigen. Ze ontvangen een bericht in hun Bitwarden-extensie."
+    "message": "Zodra je kritieke applicaties hebt geselecteerd, vraag je leden om gevaarlijke wachtwoorden te wijzigen. Ze ontvangen een bericht in hun JustVault-extensie."
   },
   "aiCoachmarkRunReportTitle": {
     "message": "Blijf op de hoogte van nieuwe risico's"
@@ -18137,7 +18137,7 @@
     "message": "Inloggen met SSO"
   },
   "onePasswordSsoSwitchToSignInPage": {
-    "message": "Ga naar de SSO-inlogpagina om het importeren in Bitwarden te voltooien."
+    "message": "Ga naar de SSO-inlogpagina om het importeren in JustVault te voltooien."
   },
   "onePasswordSsoEncryptionKeyTransfer": {
     "message": "Overdracht encryptiesleutel"
@@ -20120,7 +20120,7 @@
     "message": "Betaling succesvol"
   },
   "paymentSuccessfulProcessingMessage": {
-    "message": "Je upgrade wordt verwerkt. Het kan een paar minuten duren voordat je de Premium-functies in Bitwarden ziet."
+    "message": "Je upgrade wordt verwerkt. Het kan een paar minuten duren voordat je de Premium-functies in JustVault ziet."
   },
   "planPurchased": {
     "message": "Abonnement aangeschaft"
@@ -20338,15 +20338,15 @@
     "message": "Kan item-ID niet bepalen"
   },
   "newExperienceDialogTitle": {
-    "message": "Bitwarden heeft een nieuw uiterlijk",
+    "message": "JustVault heeft een nieuw uiterlijk",
     "description": "Title of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogDesc": {
-    "message": "Betere ervaring, dezelfde vertrouwde veiligheid. De Bitwarden-kluis is opnieuw ontworpen op basis van jullie feedback, het is dus makkelijker om te vinden en te werken zoals je zou verwachten.",
+    "message": "Betere ervaring, dezelfde vertrouwde veiligheid. De JustVault-kluis is opnieuw ontworpen op basis van jullie feedback, het is dus makkelijker om te vinden en te werken zoals je zou verwachten.",
     "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
   },
   "newExperienceDialogImgAlt": {
-    "message": "Een voorbeeld van de herontworpen Bitwarden-kluis.",
+    "message": "Een voorbeeld van de herontworpen JustVault-kluis.",
     "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
   },
   "exploreTheNewVault": {
@@ -20595,7 +20595,7 @@
     "message": "Geen doelsystemen toegewezen"
   },
   "pamNoTargetSystemsYetDescription": {
-    "message": "Voeg het systeem toe waarvan de Bitwarden de inloggegevens moet roteren."
+    "message": "Voeg het systeem toe waarvan de JustVault de inloggegevens moet roteren."
   },
   "pamTargetSystemsStartFromTemplate": {
     "message": "Vanuit een sjabloon starten"
@@ -20604,16 +20604,16 @@
     "message": "Sjabloon gebruiken"
   },
   "pamTargetSystemTemplateManualSummary": {
-    "message": "Je roteert het inloggegeven zelf; Bitwarden houdt de planning bij en logt elke rotatie."
+    "message": "Je roteert het inloggegeven zelf; JustVault houdt de planning bij en logt elke rotatie."
   },
   "pamTargetSystemTemplateEntraSummary": {
-    "message": "Bitwarden roteert automatisch een Microsoft Entra ID-applicatiewachtwoord."
+    "message": "JustVault roteert automatisch een Microsoft Entra ID-applicatiewachtwoord."
   },
   "pamTargetSystemTemplateActiveDirectorySummary": {
-    "message": "Bitwarden automatically rotates a domain account password on an Active Directory server you run."
+    "message": "JustVault automatically rotates a domain account password on an Active Directory server you run."
   },
   "pamTargetSystemTemplateCustomScriptSummaryConnector": {
-    "message": "Bitwarden roteert het inloggegegeven automatisch door het uitvoeren van je script op een geregistreerde toegangsconnector."
+    "message": "JustVault roteert het inloggegegeven automatisch door het uitvoeren van je script op een geregistreerde toegangsconnector."
   },
   "pamTargetSystemEditTarget": {
     "message": "Doelsysteem bewerken"
@@ -20989,7 +20989,7 @@
     "message": "Choose target systems"
   },
   "pamAccessConnectorDisconnectedCallout": {
-    "message": "This access connector isn't connected, so it can't rotate passwords. Check that it's running on its machine and can reach Bitwarden."
+    "message": "This access connector isn't connected, so it can't rotate passwords. Check that it's running on its machine and can reach JustVault."
   },
   "pamAccessConnectorNeverConnectedCallout": {
     "message": "Finish setting up. Add the token and each target system's connection details to this access connector's configuration, then start it."
@@ -21181,7 +21181,7 @@
     "message": "Rotation is paused, so this credential won't rotate on its schedule or when someone's access ends."
   },
   "pamRotationDetailCalloutRetrying": {
-    "message": "The first attempt failed, so Bitwarden is retrying. No action is needed unless all attempts fail."
+    "message": "The first attempt failed, so JustVault is retrying. No action is needed unless all attempts fail."
   },
   "pamRotationDetailCalloutNoConnector": {
     "message": "This target system has no access connector, so this credential can't rotate."
@@ -21223,7 +21223,7 @@
     "message": "The value your script uses to identify the account, for example its username."
   },
   "pamRotationDetailUsernameHintManual": {
-    "message": "The account's username on the target system, for your records. Bitwarden doesn't use it to rotate."
+    "message": "The account's username on the target system, for your records. JustVault doesn't use it to rotate."
   },
   "pamRotationDetailUsernameHintDefault": {
     "message": "The account's username on the target system, entered exactly as that system expects it."

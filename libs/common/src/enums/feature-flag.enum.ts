@@ -204,7 +204,8 @@ export const DefaultFeatureFlagValue = {
   [FeatureFlag.PamAccessConnector]: FALSE,
 
   /* VFO */
-  [FeatureFlag.VFO1Foundation]: FALSE,
+  // JustVault: on by default. Upstream has since made this layout permanent and removed the flag.
+  [FeatureFlag.VFO1Foundation]: true as boolean,
 } satisfies Record<FeatureFlag, AllowedFeatureFlagTypes>;
 
 export type DefaultFeatureFlagValueType = typeof DefaultFeatureFlagValue;

@@ -8,7 +8,13 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
 import { RiskCategory } from "@bitwarden/common/dirt/vault-health/models";
+import { ClientType } from "@bitwarden/common/enums";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
+import {
+  Environment,
+  EnvironmentService,
+  Region,
+} from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { mockAccountInfoWith } from "@bitwarden/common/spec";
@@ -26,11 +32,14 @@ import {
   ToastService,
 } from "@bitwarden/components";
 
+import { LOCAL_OTP_FACTORY } from "../../components/local-otp/local-otp.component";
+
 import { LoginCredentialsViewComponent } from "./login-credentials-view.component";
 
 describe("LoginCredentialsViewComponent", () => {
   let component: LoginCredentialsViewComponent;
   let fixture: ComponentFixture<LoginCredentialsViewComponent>;
+  let environment: ReturnType<typeof mock<Environment>>;
 
   const hasPremiumFromAnySource$ = new BehaviorSubject<boolean>(true);
   const mockAccount = {
@@ -62,6 +71,9 @@ describe("LoginCredentialsViewComponent", () => {
 
   beforeEach(async () => {
     collect.mockClear();
+    environment = mock<Environment>();
+    const environmentService = mock<EnvironmentService>();
+    environmentService.environment$ = new BehaviorSubject(environment);
 
     await TestBed.configureTestingModule({
       providers: [
@@ -78,6 +90,14 @@ describe("LoginCredentialsViewComponent", () => {
         { provide: ToastService, useValue: mock<ToastService>() },
         { provide: I18nService, useValue: { t: (...keys: string[]) => keys.join(" ") } },
         { provide: ConfigService, useValue: mock<ConfigService>() },
+        {
+          provide: EnvironmentService,
+          useValue: environmentService,
+        },
+        {
+          provide: LOCAL_OTP_FACTORY,
+          useValue: async () => ({ period: 30, codeAt: async () => "123456" }),
+        },
       ],
     }).compileComponents();
 
@@ -271,6 +291,66 @@ describe("LoginCredentialsViewComponent", () => {
       const fido2Input = fido2Field.query(By.css("input")).nativeElement;
 
       expect(fido2Input.value).toBe("dateCreated 2/2/24 6:00PM");
+    });
+  });
+
+  describe("self-hosted web verification codes", () => {
+    const LOCAL_OTP_VAULT_ORIGIN = "https://vault.example.test:10001";
+
+    beforeEach(() => {
+      process.env.LOCAL_OTP_VAULT = LOCAL_OTP_VAULT_ORIGIN;
+    });
+
+    afterEach(() => {
+      delete process.env.LOCAL_OTP_VAULT;
+      cipher.login.totp = undefined;
+      hasPremiumFromAnySource$.next(true);
+      jest.restoreAllMocks();
+    });
+
+    function openSelfHostedItem(canView: boolean, clientType: ClientType = ClientType.Web) {
+      const platform = TestBed.inject(PlatformUtilsService);
+      jest.spyOn(platform, "getClientType").mockReturnValue(clientType);
+      jest.spyOn(platform, "isSelfHost").mockReturnValue(true);
+      environment.getRegion.mockReturnValue(Region.SelfHosted);
+      environment.getWebVaultUrl.mockReturnValue(LOCAL_OTP_VAULT_ORIGIN);
+      environment.getApiUrl.mockReturnValue(`${LOCAL_OTP_VAULT_ORIGIN}/api`);
+      environment.getIdentityUrl.mockReturnValue(`${LOCAL_OTP_VAULT_ORIGIN}/identity`);
+      hasPremiumFromAnySource$.next(false);
+      fixture.destroy();
+      fixture = TestBed.createComponent(LoginCredentialsViewComponent);
+      component = fixture.componentInstance;
+      component.cipher = Object.assign(new CipherView(), cipher, { viewPassword: canView });
+      component.cipher.login.totp = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+      fixture.detectChanges();
+    }
+
+    it("uses the independent generator without changing the account entitlement", () => {
+      openSelfHostedItem(true);
+      expect(fixture.nativeElement.querySelector("bit-local-otp")).not.toBeNull();
+      expect(fixture.nativeElement.querySelector("app-premium-badge")).toBeNull();
+      expect(hasPremiumFromAnySource$.value).toBe(false);
+    });
+
+    it("does not reveal verification codes when view permission is denied", () => {
+      openSelfHostedItem(false);
+      expect(fixture.nativeElement.querySelector('[data-testid="local-otp-code"]')).toBeNull();
+    });
+
+    it("also renders independent codes inside this deployment's browser extension", () => {
+      openSelfHostedItem(true, ClientType.Browser);
+      expect(fixture.nativeElement.querySelector("bit-local-otp")).not.toBeNull();
+      expect(fixture.nativeElement.querySelector("app-premium-badge")).toBeNull();
+    });
+
+    it("does not enable browser local codes for other server environments", () => {
+      openSelfHostedItem(true, ClientType.Browser);
+      environment.getApiUrl.mockReturnValue("https://api.bitwarden.com");
+      fixture.destroy();
+      fixture = TestBed.createComponent(LoginCredentialsViewComponent);
+      fixture.componentInstance.cipher = cipher;
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector("bit-local-otp")).toBeNull();
     });
   });
 });

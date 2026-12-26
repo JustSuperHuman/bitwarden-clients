@@ -490,7 +490,7 @@ export class BrowserApi {
    * a result, it will return null when called from that context.
    */
   static getBackgroundPage(): any {
-    if (typeof chrome.extension.getBackgroundPage === "undefined") {
+    if (typeof chrome.extension?.getBackgroundPage !== "function") {
       return null;
     }
 
@@ -515,7 +515,7 @@ export class BrowserApi {
    * @param fetchProperties - The properties used to filter extension views.
    */
   static getExtensionViews(fetchProperties?: chrome.extension.FetchProperties): Window[] {
-    if (typeof chrome.extension.getViews === "undefined") {
+    if (typeof chrome.extension?.getViews !== "function") {
       return [];
     }
 

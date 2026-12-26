@@ -15,9 +15,19 @@ if (process.env.ENV === "production") {
 }
 
 function init() {
-  void platformBrowser().bootstrapModule(AppModule, {
+  const startup = platformBrowser().bootstrapModule(AppModule, {
     applicationProviders: [provideZoneChangeDetection()],
   });
+  if (process.env.LOCAL_OTP_VAULT) {
+    void startup.then(
+      () => window.dispatchEvent(new Event("just-vault:ready")),
+      (error: unknown) => {
+        const name = error instanceof Error ? error.name : "StartupError";
+        window.dispatchEvent(new CustomEvent("just-vault:failed", { detail: { name } }));
+        throw error;
+      },
+    );
+  }
 }
 
 init();

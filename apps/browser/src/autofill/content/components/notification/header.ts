@@ -62,7 +62,7 @@ const notificationHeaderStyles = ({
     standalone
       ? css``
       : css`
-          border-bottom: 0.5px solid ${themes[theme].secondary["300"]};
+          border-bottom: 1px solid ${themes[theme].secondary["300"]};
         `
   }
 `;

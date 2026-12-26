@@ -2,126 +2,131 @@ import { Theme } from "@bitwarden/common/platform/enums";
 
 import { IconProps } from "../common-types";
 
+/*
+ * JustVault: the JustUI palette. These surfaces are drawn inside other sites' pages, where the
+ * component library's CSS variables are not available, so the values are repeated from
+ * libs/components/src/justvault-theme.css.
+ */
 const lightTheme = {
   transparent: {
-    hover: `rgb(0 0 0 / 0.02)`,
+    hover: `rgba(11, 13, 16, 0.03)`,
   },
-  shadow: `rgba(168 179 200)`,
+  shadow: `rgba(11, 13, 16, 0.16)`,
   primary: {
-    100: `rgba(219, 229, 246)`,
-    300: `rgba(121, 161, 233)`,
-    600: `rgba(23, 93, 220)`,
-    700: `rgba(26, 65, 172)`,
+    100: `#e9eeff`,
+    300: `#a3b5ff`,
+    600: `#2f5bff`,
+    700: `#2349e6`,
   },
   secondary: {
-    100: `rgba(230, 233, 239)`,
-    300: `rgba(168, 179, 200)`,
-    500: `rgba(90, 109, 145)`,
-    600: `rgba(83, 99, 131)`,
-    700: `rgba(63, 75, 99)`,
+    100: `#e9ecf1`,
+    300: `#d2d7df`,
+    500: `#9aa1ad`,
+    600: `#68707d`,
+    700: `#363d47`,
   },
   success: {
-    100: `rgba(219, 229, 246)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(26, 65, 172)`,
+    100: `#e5f5ec`,
+    600: `#138a4a`,
+    700: `#0b5a30`,
   },
   danger: {
-    100: `rgba(255, 236, 239)`,
-    600: `rgba(203, 38, 58)`,
-    700: `rgba(149, 27, 42)`,
+    100: `#fdeceb`,
+    600: `#cc2f27`,
+    700: `#a01f1a`,
   },
   warning: {
-    100: `rgba(255, 248, 228)`,
-    600: `rgba(255, 191, 0)`,
-    700: `rgba(172, 88, 0)`,
+    100: `#fdf2dc`,
+    600: `#f0b03c`,
+    700: `#a66700`,
   },
   info: {
-    100: `rgba(219, 229, 246)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(26, 65, 172)`,
+    100: `#e9eeff`,
+    600: `#7c93ff`,
+    700: `#2547d9`,
   },
   art: {
-    primary: `rgba(2, 15, 102)`,
-    accent: `rgba(44, 221, 223)`,
+    primary: `#131f5c`,
+    accent: `#7c93ff`,
   },
   text: {
-    main: `rgba(27, 32, 41)`,
-    muted: `rgba(90, 109, 145)`,
-    contrast: `rgba(255, 255, 255)`,
-    alt2: `rgba(255, 255, 255)`,
-    code: `rgba(192, 17, 118)`,
+    main: `#0b0d10`,
+    muted: `#68707d`,
+    contrast: `#ffffff`,
+    alt2: `#ffffff`,
+    code: `#2547d9`,
   },
   background: {
-    DEFAULT: `rgba(255, 255, 255)`,
-    alt: `rgba(243, 246, 249)`,
-    alt2: `rgba(23, 92, 219)`,
-    alt3: `rgba(26, 65, 172)`,
-    alt4: `rgba(2, 15, 102)`,
+    DEFAULT: `#ffffff`,
+    alt: `#f7f8fa`,
+    alt2: `#2f5bff`,
+    alt3: `#2349e6`,
+    alt4: `#131f5c`,
   },
-  brandLogo: `rgba(23, 93, 220)`,
-  passwordSpecial: `rgba(184, 0, 23)`,
-  passwordNumber: `rgba(20, 82, 193)`,
+  brandLogo: `#2f5bff`,
+  passwordSpecial: `#cc2f27`,
+  passwordNumber: `#2547d9`,
 };
 
 const darkTheme = {
   transparent: {
-    hover: `rgb(255 255 255 / 0.02)`,
+    hover: `rgba(255, 255, 255, 0.03)`,
   },
-  shadow: `rgba(0, 0, 0)`,
+  shadow: `rgba(0, 0, 0, 0.55)`,
   primary: {
-    100: `rgba(26, 39, 78)`,
-    300: `rgba(26, 65, 172)`,
-    600: `rgba(101, 171, 255)`,
-    700: `rgba(170, 195, 239)`,
+    100: `#18204a`,
+    300: `#2f5bff`,
+    600: `#4d72ff`,
+    700: `#6a89ff`,
   },
   secondary: {
-    100: `rgba(48, 57, 70)`,
-    300: `rgba(82, 91, 106)`,
-    500: `rgba(121, 128, 142)`,
-    600: `rgba(143, 152, 166)`,
-    700: `rgba(158, 167, 181)`,
+    100: `#1a1d23`,
+    300: `#2f343c`,
+    500: `#5c6370`,
+    600: `#8b93a1`,
+    700: `#c5cad3`,
   },
   success: {
-    100: `rgba(11, 111, 21)`,
-    600: `rgba(107, 241, 120)`,
-    700: `rgba(191, 236, 195)`,
+    100: `#0f2a1b`,
+    600: `#3ccf7e`,
+    700: `#bef0d6`,
   },
   danger: {
-    100: `rgba(149, 27, 42)`,
-    600: `rgba(255, 78, 99)`,
-    700: `rgba(255, 236, 239)`,
+    100: `#33130f`,
+    600: `#ff6b63`,
+    700: `#ffd6d3`,
   },
   warning: {
-    100: `rgba(172, 88, 0)`,
-    600: `rgba(255, 191, 0)`,
-    700: `rgba(255, 248, 228)`,
+    100: `#2e2209`,
+    600: `#f0b03c`,
+    700: `#fde9be`,
   },
   info: {
-    100: `rgba(26, 65, 172)`,
-    600: `rgba(121, 161, 233)`,
-    700: `rgba(219, 229, 246)`,
+    100: `#18204a`,
+    600: `#8fa4ff`,
+    700: `#cfd8ff`,
   },
   art: {
-    primary: `rgba(243, 246, 249)`,
-    accent: `rgba(44, 221, 233)`,
+    primary: `#eef0f4`,
+    accent: `#8fa4ff`,
   },
   text: {
-    main: `rgba(243, 246, 249)`,
-    muted: `rgba(136, 152, 181)`,
-    contrast: `rgba(18 26 39)`,
-    alt2: `rgba(255, 255, 255)`,
-    code: `rgba(255, 143, 208)`,
+    main: `#eef0f4`,
+    muted: `#8b93a1`,
+    contrast: `#ffffff`,
+    alt2: `#ffffff`,
+    code: `#8fa4ff`,
   },
   background: {
-    DEFAULT: `rgba(32, 39, 51)`,
-    alt: `rgba(18, 26, 39)`,
-    alt2: `rgba(47, 52, 61)`,
-    alt3: `rgba(48, 57, 70)`,
-    alt4: `rgba(18, 26, 39)`,
+    DEFAULT: `#121419`,
+    alt: `#0b0d10`,
+    alt2: `#1a1d23`,
+    alt3: `#22262d`,
+    alt4: `#0f1114`,
   },
-  brandLogo: `rgba(255, 255, 255)`,
-  passwordSpecial: `rgba(255, 141, 133)`,
-  passwordNumber: `rgba(111, 157, 241)`,
+  brandLogo: `#4d72ff`,
+  passwordSpecial: `#ff6b63`,
+  passwordNumber: `#8fa4ff`,
 };
 
 export const themes = {
@@ -147,20 +152,25 @@ export const border = {
   },
 };
 
+export const fontFamily = `Geist, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+
+/** Stays inside the notification frame's 10px margin; anything larger is cut off at its edge. */
+export const shadow = `0 1px 2px rgba(11, 13, 16, 0.08), 0 4px 10px -2px rgba(11, 13, 16, 0.18)`;
+
 export const typography = {
   body1: `
     line-height: 24px;
-    font-family: Inter, sans-serif;
-    font-size: 16px;
+    font-family: ${fontFamily};
+    font-size: 14px;
   `,
   body2: `
     line-height: 20px;
-    font-family: Inter, sans-serif;
-    font-size: 14px;
+    font-family: ${fontFamily};
+    font-size: 13px;
   `,
   helperMedium: `
     line-height: 16px;
-    font-family: Inter, sans-serif;
+    font-family: ${fontFamily};
     font-size: 12px;
   `,
 };

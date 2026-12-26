@@ -150,9 +150,11 @@ describe("Vault Nudges Service", () => {
   });
 
   describe("NudgesService", () => {
-    it("should return true, the proper value from the custom nudge service nudgeStatus$", async () => {
+    it("should report every nudge as dismissed from showNudgeStatus$ (JustVault)", async () => {
       TestBed.overrideProvider(HasItemsNudgeService, {
-        useValue: { nudgeStatus$: () => of(true) },
+        useValue: {
+          nudgeStatus$: () => of({ hasSpotlightDismissed: false, hasBadgeDismissed: false }),
+        },
       });
       const service = testBed.inject(NudgesService);
 
@@ -160,20 +162,25 @@ describe("Vault Nudges Service", () => {
         service.showNudgeStatus$(NudgeType.HasVaultItems, "user-id" as UserId),
       );
 
-      expect(result).toBe(true);
+      expect(result).toEqual({ hasBadgeDismissed: true, hasSpotlightDismissed: true });
     });
 
-    it("should return false, the proper value for the custom nudge service nudgeStatus$", async () => {
+    it("should never show a spotlight or badge (JustVault)", async () => {
       TestBed.overrideProvider(HasItemsNudgeService, {
-        useValue: { nudgeStatus$: () => of(false) },
+        useValue: {
+          nudgeStatus$: () => of({ hasSpotlightDismissed: false, hasBadgeDismissed: false }),
+        },
       });
       const service = testBed.inject(NudgesService);
 
-      const result = await firstValueFrom(
-        service.showNudgeStatus$(NudgeType.HasVaultItems, "user-id" as UserId),
-      );
-
-      expect(result).toBe(false);
+      expect(
+        await firstValueFrom(
+          service.showNudgeSpotlight$(NudgeType.HasVaultItems, "user-id" as UserId),
+        ),
+      ).toBe(false);
+      expect(
+        await firstValueFrom(service.showNudgeBadge$(NudgeType.HasVaultItems, "user-id" as UserId)),
+      ).toBe(false);
     });
 
     it("should return showNudgeSpotlight$ false if hasSpotLightDismissed is true", async () => {
@@ -208,7 +215,7 @@ describe("Vault Nudges Service", () => {
   });
 
   describe("HasActiveBadges", () => {
-    it("should return true if a nudgeType with hasBadgeDismissed === false", async () => {
+    it("should return false even if a nudgeType has hasBadgeDismissed === false (JustVault)", async () => {
       nudgeServices.forEach((service) => {
         TestBed.overrideProvider(service, {
           useValue: {
@@ -221,7 +228,7 @@ describe("Vault Nudges Service", () => {
 
       const result = await firstValueFrom(service.hasActiveBadges$("user-id" as UserId));
 
-      expect(result).toBe(true);
+      expect(result).toBe(false);
     });
     it("should return false if all nudgeTypes have hasBadgeDismissed === true", async () => {
       nudgeServices.forEach((service) => {

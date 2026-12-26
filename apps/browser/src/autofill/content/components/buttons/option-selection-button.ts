@@ -73,7 +73,7 @@ const selectionButtonStyles = ({
   align-items: center;
   justify-content: space-between;
   columns: ${iconSize} max-content ${iconSize};
-  border-radius: ${border.radius.full};
+  border-radius: ${border.radius.large};
   padding: ${spacing["1"]} ${spacing["2"]};
   max-height: fit-content;
   overflow: hidden;
@@ -90,13 +90,13 @@ const selectionButtonStyles = ({
       color: ${themes[theme].text.muted};
     `
       : `
-      border: 1px solid ${themes[theme].text.muted};
+      border: 1px solid ${themes[theme].secondary["300"]};
       background-color: ${toggledOn ? themes[theme].secondary["100"] : "transparent"};
       cursor: pointer;
-      color: ${themes[theme].text.muted};
+      color: ${themes[theme].secondary["700"]};
 
       :hover {
-        border-color: ${themes[theme].secondary["700"]};
+        border-color: ${themes[theme].secondary["500"]};
         background-color: ${themes[theme].secondary["100"]};
       }
     `

@@ -1,4 +1,5 @@
 @import "../../../../../../../../libs/components/src/theme.css";
+@import "../../../../../../../../libs/components/src/justvault-fonts.css";
 @import "../../../../shared/styles/webfonts";
 @import "../../../../shared/styles/variables";
 @import "../../../../../../../../libs/angular/src/scss/icons";
@@ -46,7 +47,7 @@ body * {
 
   &.no-items,
   &.save-login {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     &:has(:focus-visible) {
       outline-width: 0.2rem;
       outline-style: solid;
@@ -83,7 +84,7 @@ body * {
   justify-content: flex-start;
   width: 100%;
   font-family: $font-family-sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 500;
   text-align: left;
   background: transparent;
@@ -91,7 +92,7 @@ body * {
   padding: 0.7rem;
   margin: 0;
   cursor: pointer;
-  border-radius: 0.4rem;
+  border-radius: 0.6rem;
 
   @include themify($themes) {
     color: themed("primaryColor");
@@ -128,8 +129,10 @@ body * {
 }
 
 .add-new-item-button {
+  align-items: center;
+
   svg {
-    top: 0.25rem;
+    top: 0;
     width: 1.7rem;
     height: 1.7rem;
   }
@@ -245,7 +248,7 @@ body * {
     align-items: center;
     justify-content: flex-start;
     padding: 0.7rem 0.3rem 0.7rem 0.7rem;
-    border-radius: 0.4rem;
+    border-radius: 0.6rem;
 
     &:has(:focus-visible):not(.remove-outline) {
       outline-width: 0.2rem;
@@ -283,7 +286,7 @@ body * {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.4rem;
+    border-radius: 0.6rem;
 
     &:focus:focus-visible {
       outline-width: 0.2rem;
@@ -400,7 +403,7 @@ body * {
   }
 
   .cipher-name {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
 
     @include themify($themes) {
       color: themed("textColor");
@@ -490,7 +493,7 @@ body * {
   align-items: center;
   justify-content: flex-start;
   padding: 0.8rem 0.4rem 1.1rem 0.65rem;
-  border-radius: 0.4rem;
+  border-radius: 0.6rem;
   transition: background-color 0.2s ease-in-out;
 
   &:hover {
@@ -552,7 +555,7 @@ body * {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.4rem;
+    border-radius: 0.6rem;
 
     &:focus:focus-visible {
       outline-width: 0.2rem;

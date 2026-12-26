@@ -3,6 +3,8 @@
  */
 
 @import "./tw-theme.css";
+/* JustVault: JustUI palette, Geist and shape overrides. Must stay directly after tw-theme.css. */
+@import "./justvault-theme.css";
 
 @tailwind base;
 @tailwind components;

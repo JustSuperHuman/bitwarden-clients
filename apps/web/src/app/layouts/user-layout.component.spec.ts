@@ -30,7 +30,6 @@ import {
 } from "@bitwarden/vault";
 
 import { PremiumSubscriptionRoutingService } from "../billing/individual/services/premium-subscription-routing.service";
-import { BillingFreeFamiliesNavItemComponent } from "../billing/shared/billing-free-families-nav-item.component";
 
 import { UserLayoutComponent } from "./user-layout.component";
 import { WebLayoutModule } from "./web-layout.module";
@@ -48,13 +47,6 @@ class MockWebLayoutComponent {}
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class MockWebSideNavComponent {}
-
-@Component({
-  selector: "billing-free-families-nav-item",
-  template: "",
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-class MockBillingFreeFamiliesNavItemComponent {}
 
 @Component({
   selector: "vault-coachmark",
@@ -231,14 +223,13 @@ describe("UserLayoutComponent", () => {
     })
       .overrideComponent(UserLayoutComponent, {
         remove: {
-          imports: [WebLayoutModule, BillingFreeFamiliesNavItemComponent, CoachmarkComponent],
+          imports: [WebLayoutModule, CoachmarkComponent],
         },
         add: {
           imports: [
             NavigationModule,
             MockWebLayoutComponent,
             MockWebSideNavComponent,
-            MockBillingFreeFamiliesNavItemComponent,
             MockCoachmarkComponent,
           ],
         },
@@ -361,12 +352,11 @@ describe("UserLayoutComponent", () => {
       });
     });
 
-    it("renders Add plan after Appearance and before Domain rules", () => {
+    it("does not render Add plan or Subscription upsell items (JustVault)", () => {
       const children = childText(expandGroup("settings"));
 
-      expect(children).toContain("addPlan");
-      expect(children.indexOf("appearance")).toBeLessThan(children.indexOf("addPlan"));
-      expect(children.indexOf("addPlan")).toBeLessThan(children.indexOf("domainRules"));
+      expect(children).not.toContain("addPlan");
+      expect(children).not.toContain("subscription");
     });
   });
 });
